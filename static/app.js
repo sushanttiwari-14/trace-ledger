@@ -227,8 +227,14 @@ if ($("#import")) {
     drop = $(".drop");
   file.onchange = () => {
     const f = file.files[0];
+    const name = Array.from(f?.name || "");
+    const displayName =
+      name.length > 32
+        ? name.slice(0, 14).join("") + "…" + name.slice(-15).join("")
+        : name.join("");
+    file.title = f?.name || "Choose weekly file";
     $("#filename").textContent = f
-      ? f.name + " · " + Math.ceil(f.size / 1024) + " KB · Change"
+      ? displayName + " · " + Math.ceil(f.size / 1024) + " KB"
       : "Choose one file";
     $("form .primary").hidden = $("form .primary").disabled = !f;
     $(".choose").textContent = f ? "Change file" : "Choose file";

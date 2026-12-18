@@ -93,7 +93,7 @@ npm install --prefix tests --no-save playwright@1.66.1 axe-core@4.14.1
 python -m tests.browser
 ```
 
-The suite starts a temporary local server on an allocated port and uses a disposable database. It checks imports, ranking details, filters, tooltips, comparisons, pagination, keyboard navigation, accessibility, responsive layouts, historical snapshots, reset and re-import. The normal app needs no Node.js installation.
+The suite starts a temporary local server on an allocated port and uses a disposable database. It checks imports, ranking details, filters, tooltips, comparisons, pagination, keyboard navigation, accessibility, responsive layouts, historical snapshots, reset and re-import. It checks the first import, issue list, detail, comparison, reset and upload views at 33 viewport sizes from 280 to 3440 pixels wide, including landscape phones. The normal app needs no Node.js installation.
 
 ## Assumptions and boundaries
 

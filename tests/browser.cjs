@@ -1,3 +1,4 @@
+const layout = require("./layout.cjs");
 const { chromium } = require("playwright"),
   assert = require("node:assert");
 (async () => {
@@ -29,6 +30,7 @@ const { chromium } = require("playwright"),
       [],
       n,
     );
+    await layout(p, n);
     for (let width of [320, 390, 768, 1024, 1440]) {
       await p.setViewportSize({ width, height: 900 });
       await p.waitForTimeout(400);
@@ -91,6 +93,7 @@ const { chromium } = require("playwright"),
       await wait(".trace summary");
       await click(".trace summary");
       await wait(".diff");
+      await layout(p, "comparison");
       await click(".trace summary");
       await p.locator(".event").nth(1).click();
       await p.waitForURL(/key=/);
@@ -146,6 +149,7 @@ const { chromium } = require("playwright"),
   await p.reload();
   await wait(".issue");
   await p.click(".storage");
+  await layout(p, "reset");
   await p.click("#reset [data-close]");
   await p.click('a.tab:has-text("Next")');
   await p.waitForSelector('#reports:has-text("51")');
@@ -154,6 +158,13 @@ const { chromium } = require("playwright"),
   await p.click('.tab:has-text("W1")');
   await p.waitForSelector('.tab.active:has-text("W1")');
   await p.click(".orange");
+  await p.setInputFiles("input[type=file]", {
+    name: "very-long-weekly-export-".repeat(6) + "report.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("test"),
+  });
+  await layout(p, "upload");
+  assert.match(await p.innerText("#filename"), /report.txt/);
   async function drop(content) {
     await p.evaluate((content) => {
       const dt = new DataTransfer();
@@ -192,6 +203,17 @@ const { chromium } = require("playwright"),
   await reset();
   await wait("#notice:has-text('History cleared')");
   await upload(1);
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.locator(".issue").first().click();
+  await wait("#return");
+  await click(".trace summary");
+  await wait(".diff");
+  await click(".trace summary");
+  await click("#return");
+  await click('button.mobile[data-open="upload"]');
+  await p.setViewportSize({ width: 568, height: 320 });
+  await click("#upload [data-close]");
+  await wait(".issue");
   assert.deepEqual(errors, []);
   await browser.close();
 })().catch((e) => {
