@@ -1,6 +1,15 @@
 {% extends 'base.html' %}
 {% block content %}
 {% if w %}
+{% set meanings = {
+  'New': 'First reported in the selected week.',
+  'Ongoing': 'Reported in both the selected week and the week before it.',
+  'Back': 'Reported again in the selected week after one or more weeks without reports.',
+  'Quiet': 'Reported earlier, but no reports in the selected week. The issue may still exist.'
+} %}
+{% for name, meaning in meanings.items() %}
+<div role="tooltip" class="status-tip" id="tip-{{name}}" hidden><strong>{{name}}</strong> {{meaning}}</div>
+{% endfor %}
 <main class="workspace">
 <section class="ledger">
 <div class="line"><h1>Issues <sup id="count" aria-live="polite">{{issues|length}}</sup></h1>
@@ -8,7 +17,7 @@
 <button class="mobile" data-open="upload">Import +</button></div>
 <div class="filters">
 <input type="search" placeholder="Search issues, functions, exceptions…" aria-label="Search title, exception or ID">
-<select id="status" aria-label="Status"><option value="">All statuses</option>{% for s in ['New','Ongoing','Back','Quiet'] %}<option>{{s}}</option>{% endfor %}</select>
+<select id="status" aria-label="Status"><option value="">All statuses</option>{% for s, meaning in meanings.items() %}<option title="{{meaning}}">{{s}}</option>{% endfor %}</select>
 <select id="cause" aria-label="Exception"><option value="">All exceptions</option>{% for c in causes %}<option>{{c}}</option>{% endfor %}</select></div>
 <div class="line meta"><details class="receipt"><summary>{{r.added}} added · {{r.duplicates}} duplicates · {{r.invalid}} invalid</summary>
 <p>Week {{w}} · {{r.name}}</p>
@@ -19,10 +28,10 @@
 <div class="grid labels"><span>#</span><span>Function</span><span>Exception</span><span>Status</span><span>History (W{{start}}–{{w}})</span><span>Users</span></div>
 {% for item in issues %}
 {% set cause=item.cause.strip().split(' ')[0] %}
-<a class="grid issue" data-state="{{item.status}}" data-cause="{{cause}}" href="/issues/{{item.i}}?asof={{w}}" id="{{item.code}}" aria-current="{{'true' if item.i==a.i else 'false'}}">
+<a class="grid issue" aria-describedby="tip-{{item.status}}" data-state="{{item.status}}" data-cause="{{cause}}" href="/issues/{{item.i}}?asof={{w}}" id="{{item.code}}" aria-current="{{'true' if item.i==a.i else 'false'}}">
 <span>{{loop.index}}</span><div title="{{item.title}}"><strong>{{item.title}}</strong><small>{{item.code}}</small></div>
 <span title="{{item.cause}}">{{item.cause}}</span>
-<span class="{{item.status}}"><i>{{dict(New='✳',Back='↩',Quiet='○',Ongoing='◴')[item.status]}}</i> {{item.status}}</span>
+<span class="status-label {{item.status}}"><i>{{dict(New='✳',Back='↩',Quiet='○',Ongoing='◴')[item.status]}}</i> {{item.status}}</span>
 <span class="history">{% for j in range(start,w+1) %}{% set n=item.history.get(j,0) %}<span title="Week {{j}} · {{n}} reports"><svg viewBox="0 0 20 24" preserveAspectRatio="none"><rect y="{{24-23*n/(item.history.values()|max)}}" width="20" height="{{23*n/(item.history.values()|max)}}"/></svg>{{'–' if j<item.born else n}}</span>{% endfor %}</span>
 <b>{{item.reach}}</b></a>
 {% endfor %}

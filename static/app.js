@@ -206,3 +206,61 @@ if ($("#import")) {
     write("import", data);
   };
 }
+
+if ($("#status")) {
+  let tip, timer, target, topAtShow;
+  function hideTip() {
+    clearTimeout(timer);
+    if (tip) tip.hidden = true;
+    tip = null;
+  }
+  function showTip(anchor, state) {
+    hideTip();
+    if (!state) return;
+    tip = $("#tip-" + state);
+    tip.hidden = false;
+    const box = anchor.getBoundingClientRect();
+    target = anchor;
+    topAtShow = box.top;
+    const left = box.left + (box.width - tip.offsetWidth) / 2;
+    tip.style.left =
+      Math.max(12, Math.min(left, innerWidth - tip.offsetWidth - 12)) + "px";
+    tip.style.top =
+      (box.top > tip.offsetHeight + 16
+        ? box.top - tip.offsetHeight - 6
+        : box.bottom + 6) + "px";
+  }
+  function leave() {
+    timer = setTimeout(hideTip, 140);
+  }
+  for (const el of all(".status-tip")) {
+    el.onmouseenter = () => clearTimeout(timer);
+    el.onmouseleave = leave;
+  }
+  for (const row of all(".issue")) {
+    const label = row.querySelector(".status-label");
+    label.onmouseenter = () => showTip(label, row.dataset.state);
+    label.onmouseleave = leave;
+    row.onfocus = () => {
+      if (row.matches(":focus-visible")) showTip(label, row.dataset.state);
+    };
+    row.onblur = hideTip;
+  }
+  const menu = $("#status");
+  menu.onmouseenter = () => showTip(menu, menu.value);
+  menu.onmouseleave = leave;
+  menu.onblur = hideTip;
+  menu.addEventListener("change", () => showTip(menu, menu.value));
+  document.addEventListener("pointerdown", hideTip);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") hideTip();
+  });
+  document.addEventListener(
+    "scroll",
+    () => {
+      if (tip && target.getBoundingClientRect().top !== topAtShow) hideTip();
+    },
+    true,
+  );
+  window.addEventListener("resize", hideTip);
+}

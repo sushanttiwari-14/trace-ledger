@@ -839,3 +839,24 @@ article .receipt strong {
     display: none;
   }
 }
+
+.status-label {
+  cursor: help;
+}
+.status-tip {
+  position: fixed;
+  z-index: 10;
+  width: min(260px, 100vw - 24px);
+  background: #202020;
+  color: var(--paper);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 4px 14px #0002;
+  border-radius: 4px;
+}
+.status-tip strong {
+  display: block;
+  color: #ff914f;
+  margin-bottom: 3px;
+}
