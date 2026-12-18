@@ -14,3 +14,4 @@ __pycache__/
 reports-week*.txt
 labelled-sample.txt
 sample-data.zip
+node_modules/

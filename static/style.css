@@ -844,6 +844,7 @@ article .receipt strong {
   cursor: help;
 }
 .status-tip {
+  pointer-events: none;
   position: fixed;
   z-index: 10;
   width: min(260px, 100vw - 24px);
@@ -912,12 +913,6 @@ article .receipt strong {
 }
 .meta .receipt p {
   margin: 8px 0;
-}
-.issue:hover strong,
-.issue:focus-visible strong,
-.issue:hover > :nth-child(3),
-.issue:focus-visible > :nth-child(3) {
-  white-space: normal;
 }
 @media (max-width: 480px) {
   .totals {
