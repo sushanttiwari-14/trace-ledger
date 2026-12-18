@@ -38,25 +38,46 @@ def percent(numerator, denominator):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("sample", type=Path, nargs="?",
-                        default=Path("data/labelled-sample.txt"))
+    parser.add_argument(
+        "sample", type=Path, nargs="?", default=Path("data/labelled-sample.txt")
+    )
     args = parser.parse_args()
     try:
         labels, traces = read_sample(args.sample)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
+    from matcher import signature, Matcher
+
+    engine = Matcher()
     actual = pair_count(labels)
     print(f"{len(labels)} reports, {len(set(labels))} issues, {actual} true pairs")
     print("Frames  Groups  Correct  Wrong  Missed  Precision  Recall      F1")
-    for depth in (1, 3, 4, 8, 100, None):
-        keys = [fingerprint(trace, depth) for trace in traces]
+    for depth in (1, 3, 4, 8, 100, None, "model"):
+        keys = (
+            [] if depth == "model" else [fingerprint(trace, depth) for trace in traces]
+        )
+        if depth == "model":
+            keys = [engine.assign(signature(t), i)[0] for i, t in enumerate(traces)]
         predicted = pair_count(keys)
         correct = pair_count(zip(labels, keys))
-        print(f"{depth or 'all':>6}  {len(set(keys)):6}  {correct:7}  "
-              f"{predicted - correct:5}  {actual - correct:6}  "
-              f"{percent(correct, predicted):>9}  {percent(correct, actual):>6}  "
-              f"{percent(2 * correct, predicted + actual):>6}")
+        print(
+            f"{depth or 'all':>6}  {len(set(keys)):6}  {correct:7}  "
+            f"{predicted - correct:5}  {actual - correct:6}  "
+            f"{percent(correct, predicted):>9}  {percent(correct, actual):>6}  "
+            f"{percent(2 * correct, predicted + actual):>6}"
+        )
+
+    small = [l for l, c in Counter(labels).items() if c <= 5]
+    print(
+        "Issues with at most five reports:",
+        len(small),
+        "• contaminated or split issues of any size follow",
+    )
+    for l, count in Counter(labels).items():
+        groups = {k for k, y in zip(keys, labels) if y == l}
+        if len(groups) > 1 or sum(k in groups for k in keys) != count:
+            print(l, count, groups)
 
 
 if __name__ == "__main__":
