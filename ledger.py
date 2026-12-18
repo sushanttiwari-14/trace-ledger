@@ -22,6 +22,7 @@ def setup(db):
  create table if not exists traces(k integer primary key references reports,trace text);
  create table if not exists signatures(k integer primary key references reports,s text);
  create index if not exists timeline on reports(i,w,time);
+ create index if not exists examples on reports(example);
  """
     )
 

@@ -21,13 +21,15 @@ LIB = (
 
 
 def signature(trace):
-    parts = re.split(r"(?m)^[ \t]*Caused by:\s*", trace)
+    parts = [
+        part for part in re.split(r"(?m)^[ \t]*Caused by:\s*", trace) if part.strip()
+    ] or [trace]
     cause, _, message = parts[-1].splitlines()[0].partition(":")
     calls = []
     for part in reversed(parts):
         calls.extend(re.findall(r"(?m)^[ \t]*at\s+([^\s(]+)", part))
     app = [x for x in calls if not x.startswith(LIB)]
-    frames = tuple(dict.fromkeys(app or calls))[:10] or tuple(trace.splitlines()[1:5])
+    frames = tuple(dict.fromkeys(app or calls))[:10] or tuple(trace.splitlines()[:5])
     message = re.sub(r"\?\S+|[\da-fA-F-]{16,}|0x[\da-fA-F]+|\d+", "#", message.strip())
     operation = re.findall(
         r"\b(?:HTTP\s+\d{3}|(?:GET|POST|PUT|PATCH|DELETE)\s+\S+)",
