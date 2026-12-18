@@ -6,7 +6,7 @@ A fixed stack depth makes two mistakes. Shared infrastructure hides distinct fai
 
 I use the deepest explicit cause and the innermost stack with application calls, falling back to library frames or trace text. This lets an outer wrapper change without changing a useful inner path. I retain ten distinct functions in order, ignoring source offsets and repetition. Prefix filtering is approximate. Numeric values, UUIDs and query strings are noisy, but HTTP status, method, route and action-object phrases such as “load profile” can distinguish operations.
 
-An exact signature reuses its issue. Otherwise candidates must share cause, operation and a call. Identical paths allow similar messages. Equal messages permit changes supported by shared leading calls, the failing class and caller, or two overlapping calls in a similar sequence. A short rename can retain one distinctive caller with the same nonempty message. For message-free paths a matching non-generic failure function with callers can suffice. A shared validator alone cannot.
+An exact signature reuses its issue. Otherwise candidates must share cause, operation and a call. Identical paths allow similar messages. Equal messages permit changes supported by shared leading calls, the failing class and caller, or two overlapping calls in a similar sequence. For two-frame moves between classes I require a shared distinctive caller, equal nonempty messages and compatible operation and class names. A distinctive shorter prefix may match an extended stack. For message-free paths a matching non-generic failure function with callers can suffice. A shared validator alone cannot.
 
 I compared SequenceMatcher cutoffs on the first 160 message characters and on ordered calls with `python evaluate.py --sweep`.
 
@@ -17,7 +17,7 @@ I compared SequenceMatcher cutoffs on the first 160 message characters and on or
 | 0.75 | 0 | 28 |
 | 0.85 | 0 | 87 |
 
-I kept 0.65 as the stricter tested choice retaining all 6,922 pairs. The separate 18-report transit fixture exposed nine wrong and two missed pairs in the previous matcher. Operation checks, caller checks and wrapper handling reduced both to zero across 30 shuffles. Both datasets informed development. Similar operations, numeric error codes and obfuscated calls remain risks.
+I kept 0.65 as the stricter tested choice retaining all 6,922 pairs. A second evaluation used 88 synthetic reports frozen before this revision. The earlier matcher lost status codes after URL queries and merged unrelated timeouts. Extracting status separately, checking rename evidence and retaining symbols across location changes raised pairwise F1 from 86.90% to 100% (141 correct pairs). These authored cases target known risks. Similar operations, numeric error codes and obfuscated calls remain risks.
 
 ## Which issue comes first?
 
