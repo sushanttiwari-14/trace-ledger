@@ -21,16 +21,68 @@ LIB = (
 )
 
 
+HTTP_METHOD = re.compile(r"\b(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+(\S+)")
+HTTP_STATUS = re.compile(
+    r"\b(?:HTTP(?:/\d(?:\.\d)?)?|status(?:\s*code)?)\s*[:=]?\s*([1-5]\d\d)\b", re.I
+)
+DYNAMIC = re.compile(r"\?\S+|[\da-fA-F-]{16,}|0x[\da-fA-F]+|\d+")
+
+
+def normalize(headline):
+    """Extract status before stripping query values, independent of word order."""
+    cause, _, body = headline.partition(":")
+    method = HTTP_METHOD.search(body)
+    status = HTTP_STATUS.search(re.sub(r"\?\S+", "", body))
+    if method or status:
+        operation = []
+        if status:
+            operation.append("HTTP " + status[1])
+        if method:
+            route = method[2].partition("?")[0].rstrip(",;")
+            route = re.sub(r"/(?:\d+|[\da-fA-F-]{16,})(?=/|$)", "/#", route)
+            operation.extend((method[1], route))
+            body = body[: method.start()] + " " + body[method.end() :]
+        body = HTTP_STATUS.sub(" ", body)
+        return cause, DYNAMIC.sub("#", " ".join(body.split())), " ".join(operation)
+    message = DYNAMIC.sub("#", body.strip())
+    action = re.search(
+        r"\b(load|save|fetch|delete|read|write|parse|open|update|create|upload|download)\s+(?:the\s+)?([a-z][\w.-]*)",
+        message,
+        re.I,
+    )
+    return cause, message, " ".join(action.groups()).lower() if action else ""
+
+
+def frame_name(line):
+    """Keep available symbols and discard volatile locations on known formats."""
+    line = line.strip()
+    if line.startswith(("at ", "at\t")):
+        name = line[3:].strip().split("(", 1)[0].strip()
+        return re.sub(r":\d+(?::\d+)?$", "", name)
+    if m := re.match(r"(\S+)@\S+:\d+", line):
+        return m[1]
+    if m := re.match(r'File "([^"]+)", line \d+(?:, in (\S+))?', line):
+        return m[1].split("/")[-1] + "." + (m[2] or "<module>")
+    if m := re.match(r"\d+\s+(\S+)\s+0x[\da-fA-F]+\s+(.+?)(?:\s+\+\s+\d+)?$", line):
+        return m[1] + "." + m[2]
+    if m := re.match(r"#\d+\s+(?:pc\s+)?(?:0x)?[\da-fA-F]+\s+(\S+)\s+\(([^+)]*)", line):
+        return m[1].split("/")[-1] + "." + m[2]
+    return None
+
+
 def signature(trace):
     parts = [
         part for part in re.split(r"(?m)^[ \t]*Caused by:\s*", trace) if part.strip()
     ] or [trace]
-    cause, _, message = parts[-1].splitlines()[0].partition(":")
+    headline = parts[-1].splitlines()[0]
+    cause, message, operation = (
+        ("Stack", "", "") if frame_name(headline) else normalize(headline)
+    )
     # Prefer the deepest application path. Outer frames supply context
     # only when the cause has no application frame of its own.
     fallback = []
     for part in reversed(parts):
-        calls = re.findall(r"(?m)^[ \t]*at\s+([^\s(]+)", part)
+        calls = [name for line in part.splitlines() if (name := frame_name(line))]
         if not fallback:
             fallback = calls
         app = [x for x in calls if not x.startswith(LIB)]
@@ -39,25 +91,33 @@ def signature(trace):
     frames = tuple(dict.fromkeys(app or fallback))[:10] or tuple(
         parts[-1].splitlines()[:5]
     )
-    message = re.sub(r"\?\S+|[\da-fA-F-]{16,}|0x[\da-fA-F]+|\d+", "#", message.strip())
-    operation = re.findall(
-        r"\b(?:HTTP\s+\d{3}|(?:GET|POST|PUT|PATCH|DELETE)\s+\S+)",
-        parts[-1].splitlines()[0],
+    return cause, message, frames, operation
+
+
+def compatible_rename(left, right):
+    """Require evidence of a shared operation beyond one common caller."""
+
+    def words(frame):
+        cls, method = frame.split(".")[-2:] if "." in frame else ("", frame)
+        return cls, method
+
+    a, x = words(left)
+    b, y = words(right)
+    if a == b:
+        return False
+    families = (
+        {"load", "read", "fetch", "get"},
+        {"store", "write", "save", "persist"},
+        {"decode", "parse", "deserialize"},
     )
-    # Preserve action and object even when a shared client and almost
-    # identical boilerplate make the message similarity misleading.
-    action = re.search(
-        r"\b(load|save|fetch|delete|read|write|parse|open|update|create|upload|download)\s+(?:the\s+)?([a-z][\w.-]*)",
-        message,
-        re.I,
+    role = re.compile(
+        r"(?:Client|Transport|Network|Service|Gateway|Repository|Store|Adapter)$"
     )
-    if action:
-        operation.append(" ".join(action.groups()).lower())
     return (
-        cause,
-        message,
-        frames,
-        re.sub(r"/\d+\b", "/#", " ".join(operation).split("?")[0]),
+        any(x in family and y in family for family in families)
+        and role.search(a) is not None
+        and role.search(b) is not None
+        and role.sub("", a) == role.sub("", b)
     )
 
 
@@ -79,6 +139,17 @@ def related(a, b, threshold=DEFAULT_SIMILARITY):
         return "Same call path and similar message"
     if m != n:
         return
+    short, long = sorted((f, g), key=len)
+    if (
+        m
+        and len(short) < len(long)
+        and long[: len(short)] == short
+        and not GENERIC.search(short[0])
+        and not short[0].startswith(LIB)
+        and "." in short[0]
+        and m.lower() not in {"timeout", "failed", "error", "#"}
+    ):
+        return "Same failure and message with additional caller frames"
     if f[0] == g[0] and GENERIC.search(f[0]) and f[1:2] != g[1:2]:
         return
     if (
@@ -86,7 +157,7 @@ def related(a, b, threshold=DEFAULT_SIMILARITY):
         and len(f) == len(g) == 2
         and f[1] == g[1]
         and not GENERIC.search(f[1])
-        and f[0].rpartition(".")[0] != g[0].rpartition(".")[0]
+        and compatible_rename(f[0], g[0])
     ):
         return "Same caller and message after a change in the failure location"
     if (
