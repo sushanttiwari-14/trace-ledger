@@ -41,6 +41,9 @@ def main():
     parser.add_argument(
         "sample", type=Path, nargs="?", default=Path("data/labelled-sample.txt")
     )
+    parser.add_argument(
+        "--sweep", action="store_true", help="Compare fuzzy similarity thresholds"
+    )
     args = parser.parse_args()
     try:
         labels, traces = read_sample(args.sample)
@@ -49,16 +52,18 @@ def main():
 
     from matcher import signature, Matcher
 
-    engine = Matcher()
     actual = pair_count(labels)
     print(f"{len(labels)} reports, {len(set(labels))} issues, {actual} true pairs")
     print("Frames  Groups  Correct  Wrong  Missed  Precision  Recall      F1")
-    for depth in (1, 3, 4, 8, 100, None, "model"):
-        keys = (
-            [] if depth == "model" else [fingerprint(trace, depth) for trace in traces]
-        )
-        if depth == "model":
+    trials = [1, 3, 4, 8, 100, None]
+    if args.sweep:
+        trials.extend([0.50, 0.65, 0.75, 0.85, 0.95])
+    for depth in [*trials, "model"]:
+        if depth == "model" or isinstance(depth, float):
+            engine = Matcher() if depth == "model" else Matcher(depth)
             keys = [engine.assign(signature(t), i)[0] for i, t in enumerate(traces)]
+        else:
+            keys = [fingerprint(trace, depth) for trace in traces]
         predicted = pair_count(keys)
         correct = pair_count(zip(labels, keys))
         print(

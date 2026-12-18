@@ -67,12 +67,15 @@ GENERIC = re.compile(
 )
 
 
-def related(a, b):
+DEFAULT_SIMILARITY = 0.65
+
+
+def related(a, b, threshold=DEFAULT_SIMILARITY):
     _, m, f, _ = a
     _, n, g, _ = b
     if f == g and m == n:
         return "Identical normalized signature"
-    if f == g and SequenceMatcher(None, m[:160], n[:160]).ratio() >= 0.65:
+    if f == g and SequenceMatcher(None, m[:160], n[:160]).ratio() >= threshold:
         return "Same call path and similar message"
     if m != n:
         return
@@ -97,7 +100,11 @@ def related(a, b):
         return "Same failing class, caller and message"
     if f[:2] == g[:2] and len(f) >= 2 and len(g) >= 2 and (len(f) <= 3 or len(g) <= 3):
         return "Same leading calls and message"
-    if m and SequenceMatcher(None, f, g).ratio() >= 0.65 and len(set(f) & set(g)) >= 2:
+    if (
+        m
+        and SequenceMatcher(None, f, g).ratio() >= threshold
+        and len(set(f) & set(g)) >= 2
+    ):
         return "Same message and overlapping ordered calls"
     if (
         not m
@@ -124,7 +131,8 @@ class Matcher:
     agreement with the founder, so a weak chain cannot grow indefinitely.
     """
 
-    def __init__(self):
+    def __init__(self, threshold=DEFAULT_SIMILARITY):
+        self.threshold = threshold
         self.exact = {}
         self.postings = defaultdict(set)
         self.founders = {}
@@ -139,7 +147,7 @@ class Matcher:
         if founder:
             self.founders[i] = s
             self.count = max(self.count, i)
-        elif self.variants[i] >= 2 or not related(s, self.founders[i]):
+        elif self.variants[i] >= 2 or not related(s, self.founders[i], self.threshold):
             return
         else:
             self.variants[i] += 1
@@ -156,7 +164,7 @@ class Matcher:
         for k, i, t in sorted(candidates):
             if i in hits:
                 continue
-            why = related(s, t)
+            why = related(s, t, self.threshold)
             if why:
                 hits[i] = (k, why)
                 if len(hits) > 1:
