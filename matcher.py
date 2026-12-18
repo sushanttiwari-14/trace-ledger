@@ -109,6 +109,14 @@ def related(a, b):
         return "Same failure function without a message"
 
 
+def anchors(frames):
+    # A generic top frame alone cannot qualify under related(). Keep it
+    # for single-frame traces so similar messages still have a candidate.
+    if len(frames) > 1 and GENERIC.search(frames[0]):
+        return frames[1:]
+    return frames
+
+
 class Matcher:
     """Only compare paths sharing cause, operation and at least one call.
 
@@ -135,14 +143,14 @@ class Matcher:
             return
         else:
             self.variants[i] += 1
-        for frame in s[2]:
+        for frame in anchors(s[2]):
             self.postings[s[0], s[3], frame].add((key, i, s))
 
     def assign(self, s, key):
         if s in self.exact:
             return (*self.exact[s], "Identical normalized signature")
         candidates = set()
-        for frame in s[2]:
+        for frame in anchors(s[2]):
             candidates.update(self.postings.get((s[0], s[3], frame), ()))
         hits = {}
         for k, i, t in sorted(candidates):
