@@ -1,0 +1,107 @@
+import json, sqlite3, uuid
+from reader import records
+from matcher import Matcher, signature
+
+
+def connect(path):
+    db = sqlite3.connect(path, timeout=10)
+    db.row_factory = sqlite3.Row
+    db.execute("pragma foreign_keys=on")
+    return db
+
+
+def setup(db):
+    db.executescript(
+        """
+ create table if not exists state(token text);
+ insert into state select lower(hex(randomblob(16))) where not exists(select * from state);
+ create table if not exists weeks(w integer primary key, receipt text);
+ create table if not exists issues(i integer primary key autoincrement,title text,cause text);
+ create table if not exists reports(k integer primary key,id text unique,time text,release text,user text,device text,crash integer,
+ w integer references weeks,i integer references issues,example integer references reports,reason text);
+ create table if not exists traces(k integer primary key references reports,trace text);
+ create table if not exists signatures(k integer primary key references reports,s text);
+ create index if not exists timeline on reports(i,w,time);
+ """
+    )
+
+
+def token(db):
+    return db.execute("select token from state").fetchone()[0]
+
+
+def reset(db):
+    for name in ("signatures", "traces", "reports", "issues", "weeks"):
+        db.execute("delete from " + name)
+    db.execute("update state set token=?", (uuid.uuid4().hex,))
+
+
+def ingest(db, stream, name):
+    engine = Matcher()
+    engine.count = db.execute(
+        "select coalesce(max(seq),0) from sqlite_sequence where name='issues'"
+    ).fetchone()[0]
+    for k, s, i, example in db.execute(
+        "select k,s,i,example from signatures join reports using(k) order by k"
+    ):
+        a, b, c, d = json.loads(s)
+        engine.remember((a, b, tuple(c), d), i, k, example is None)
+    w = db.execute("insert into weeks default values").lastrowid
+    k = db.execute("select coalesce(max(k),0) from reports").fetchone()[0]
+    stats = dict(name=name, w=w, added=0, duplicates=0, invalid=0, reasons={})
+    for line, row in records(stream):
+        reason = row if isinstance(row, str) else None
+        if (
+            not reason
+            and db.execute("select 1 from reports where id=?", (row[0],)).fetchone()
+        ):
+            reason = "Duplicate"
+        if reason:
+            stats["duplicates" if reason == "Duplicate" else "invalid"] += 1
+            stats["reasons"].setdefault(reason, [0, line])[0] += 1
+            continue
+        k += 1
+        s = signature(row[-1])
+        novel = s not in engine.exact
+        i, example, why = engine.assign(s, k)
+        if example is None:
+            title = ".".join(s[2][0].split(".")[-2:]) if s[2] else "Unknown location"
+            db.execute(
+                "insert into issues values(?,?,?)",
+                (
+                    i,
+                    title[:120],
+                    s[0].split(".")[-1][:90] + " " + s[3].split(" https")[0][:24],
+                ),
+            )
+        db.execute(
+            "insert into reports values(?,?,?,?,?,?,?,?,?,?,?)",
+            (k, *row[:-1], w, i, example, why),
+        )
+        db.execute("insert into traces values(?,?)", (k, row[-1]))
+        if novel:
+            db.execute("insert into signatures values(?,?)", (k, json.dumps(s)))
+        stats["added"] += 1
+    if not stats["added"] and not stats["reasons"]:
+        raise ValueError("Choose an extracted weekly report file.")
+    db.execute("update weeks set receipt=? where w=?", (json.dumps(stats), w))
+    db.execute("update state set token=?", (uuid.uuid4().hex,))
+    return stats
+
+
+def overview(db, w):
+    rows = db.execute(
+        """select i,title,cause,count(*) total,count(distinct user) people,
+ sum(w=:w) current,count(distinct case when w=:w then user end) reach,
+ count(distinct case when w=:w and crash then user end) severe,
+ min(time) first,max(time) last,min(w) born,
+ case when max(w)<:w then 'Quiet' when min(w)=:w then 'New'
+ when max(w=:w-1) then 'Ongoing' else 'Back' end status
+ from reports join issues using(i) group by i
+ order by reach desc,severe desc,current desc,i""",
+        dict(w=w),
+    )
+    result = {r["i"]: dict(r, code=f"ISS-{r['i']:06}", history={}) for r in rows}
+    for i, week, n in db.execute("select i,w,count(*) from reports group by i,w"):
+        result[i]["history"][week] = n
+    return result
