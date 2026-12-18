@@ -1,0 +1,16 @@
+/research/
+/data/
+/instance/
+/work/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+reports-week*.txt
+labelled-sample.txt
+sample-data.zip
