@@ -1,4 +1,5 @@
 import json, sqlite3, uuid
+from collections import defaultdict, Counter
 from reader import records
 from matcher import Matcher, signature
 
@@ -108,7 +109,7 @@ def ingest(db, stream, name):
 def overview(db, w):
     rows = db.execute(
         """select i,title,cause,count(*) total,count(distinct user) people,
- sum(w=:w) current,count(distinct case when w=:w then user end) reach,
+ sum(w=:w) current,sum(case when w=:w then crash else 0 end) crashes,sum(crash) lifetime_crashes,count(distinct case when w=:w then user end) reach,
  count(distinct case when w=:w and crash then user end) severe,
  min(time) first,max(time) last,min(w) born,
  case when max(w)<:w then 'Quiet' when min(w)=:w then 'New'
@@ -122,4 +123,32 @@ def overview(db, w):
         "select i,w,count(*) from reports where w<=? group by i,w", (w,)
     ):
         result[i]["history"][week] = n
+    for rank, item in enumerate(result.values(), 1):
+        item["rank"] = rank
+    distinguish_titles(db, result)
     return result
+
+
+def distinguish_titles(db, result):
+    """Use distinctive caller names when multiple issues share a failure site."""
+    groups = defaultdict(list)
+    for item in result.values():
+        groups[item["title"]].append(item)
+    for title, items in groups.items():
+        if len(items) < 2:
+            continue
+        paths = {}
+        for item in items:
+            row = db.execute(
+                "select s from reports join signatures using(k) where i=? and example is null",
+                (item["i"],),
+            ).fetchone()
+            calls = json.loads(row[0])[2]
+            paths[item["i"]] = [".".join(f.split(".")[-2:]) for f in calls[1:]]
+        frequencies = Counter(name for names in paths.values() for name in set(names))
+        for item in items:
+            choices = [name for name in paths[item["i"]] if frequencies[name] == 1]
+            # Prefer hand-written entry points over generated adapters.
+            site = next((x for x in choices if "$" not in x), next(iter(choices), None))
+            if site:
+                item["title"] = f"{site} → {title}"

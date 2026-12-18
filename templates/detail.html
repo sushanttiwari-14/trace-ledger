@@ -2,14 +2,27 @@
 <div class="code">{{a.code}}</div>
 <h2>{{a.title}}</h2>
 <div class="exception">{{a.cause}}</div>
-<p class="impact"><b>{{'{:,}'.format(a.reach)}}</b> users　│　<b>{{'{:,}'.format(a.current)}}</b> reports</p>
+<table class="totals">
+<caption>Impact through week {{w}}</caption>
+<thead><tr><th scope="col">Period</th><th scope="col">Users</th><th scope="col">Reports</th><th scope="col">Crashes</th><th scope="col">Caught</th></tr></thead>
+<tbody>{% for period,users,total,crashes in [('Week ' ~ w,a.reach,a.current,a.crashes),('All time',a.people,a.total,a.lifetime_crashes)] %}
+<tr><th scope="row">{{period}}</th>{% for n in (users,total,crashes,total-crashes) %}<td>{{'{:,}'.format(n)}}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table>
+<details class="ranking"><summary>Why ranked #{{a.rank}}?</summary>
+<p>Week {{w}} affected {{a.reach}} known users, including {{a.severe}} who experienced a crash. We rank by distinct users, then users with crashes, then reports. Issue ID breaks remaining ties.</p>
+<p>Unknown users count toward reports only. Each known user counts once per period.</p></details>
 {% if chart %}
 <figure aria-label="Report frequency in UTC">
 <div class="bars"><span class="axis">{{chart.peak}}<span>{{chart.peak//2}}</span>0</span>
 {% for n in chart.bins %}<svg viewBox="0 0 10 100" preserveAspectRatio="none" role="img" aria-label="{{chart.labels[loop.index0]}} UTC · {{n}} reports"><title>{{chart.labels[loop.index0]}} UTC · {{n}} reports</title><rect y="{{100-100*n/chart.peak}}" width="10" height="{{100*n/chart.peak}}"/></svg>{% endfor %}</div>
 <figcaption class="line">{{chart.labels[0]}}<span>{{chart.hours}}h · UTC</span>{% if chart.labels|length>1 %}{{chart.labels[-1]}}{% endif %}</figcaption></figure>
 {% else %}<p>No reports in week {{w}}. Showing an earlier example.</p>{% endif %}
-<div class="why"><strong>Why grouped?</strong><span>{{s.reason}}. {{'Matched ' ~ b.id ~ ' on the same root cause.' if b else 'This report started the issue.'}}</span></div>
+<div class="why"><strong>Why grouped?</strong><span>
+{% if s.reason=='Ambiguous candidates' %}Several issues matched, so this report started a separate issue.
+{% elif not b %}No earlier signature matched. This report started the issue.
+{% elif s.reason=='Identical normalized signature' %}Same root cause, normalized message and call path as {{b.id }}.
+{% else %}{{s.reason}}. Only one issue qualified, through report {{b.id}}.
+{% endif %}</span></div>
 <div class="trace" id="example"><strong>Stack trace</strong> · W{{s.w}}<a href="#reports">Reports ↓</a>
 {% if b %}<details><summary>Compare traces</summary>
 <div class="diff"><b>Clue</b><b>Earlier · {{b.id}}</b><b>Selected · {{s.id}}</b></div>
@@ -20,7 +33,7 @@
 <pre tabindex="0" aria-label="Selected stack trace">{% for line in s.trace.splitlines() %}<span class="{{'hit' if s.sig[2] and s.sig[2][0] in line}}" data-line="{{'%02d'|format(loop.index)}}">{{line}}</span>
 {% endfor %}</pre></div>
 <section class="receipt">
-<div class="flex"><span><strong>This week</strong>{{a.reach}} users · {{a.current}} reports</span> <span><strong>All time</strong>{{a.people}} users · {{a.total}} reports</span></div>
+<h3>Issue history through week {{w}}</h3>
 <p>First {{a.first|replace('.000000Z','Z')}} · Last {{a.last|replace('.000000Z','Z')}}</p>Releases {{releases|join(' · ')}}
 </section>
 <h2>Reports by week</h2>

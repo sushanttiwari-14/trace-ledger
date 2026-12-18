@@ -860,3 +860,73 @@ article .receipt strong {
   color: #ff914f;
   margin-bottom: 3px;
 }
+.totals {
+  width: 100%;
+  margin: 18px 0 8px;
+  font: clamp(13px, 1.06vw, 18px) var(--mono);
+  border-collapse: collapse;
+  text-align: right;
+}
+.totals th:first-child {
+  text-align: left;
+}
+.totals th,
+.totals td {
+  padding: 5px 0;
+  font-weight: 400;
+}
+.totals thead {
+  font-size: 0.85em;
+  color: #d0cac4;
+  border-bottom: 1px solid #62605e;
+}
+.totals tbody tr:first-child td:first-of-type {
+  color: #ff995c;
+  font-weight: bold;
+}
+.totals caption {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.ranking {
+  margin: 6px 0 16px;
+}
+.ranking summary {
+  color: #ff995c;
+  font: 14px var(--mono);
+}
+.ranking p {
+  margin: 10px 0;
+}
+.meta .receipt summary {
+  padding: 10px 0;
+  font-weight: 600;
+  color: #473226;
+}
+.meta .receipt[open] {
+  border-left: 2px solid var(--orange);
+  padding-left: 10px;
+}
+.meta .receipt p {
+  margin: 8px 0;
+}
+.issue:hover strong,
+.issue:focus-visible strong,
+.issue:hover > :nth-child(3),
+.issue:focus-visible > :nth-child(3) {
+  white-space: normal;
+}
+@media (max-width: 480px) {
+  .totals {
+    font-size: 11px;
+  }
+  .totals th {
+    letter-spacing: -0.04em;
+  }
+  .storage {
+    font-size: 9px;
+  }
+}

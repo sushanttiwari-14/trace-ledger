@@ -223,3 +223,41 @@ class Ledger(unittest.TestCase):
             .status_code,
             403,
         )
+
+    def test_distinct_caller_titles(self):
+        data = b"".join(
+            report(key).replace(
+                b"at org.sample.Bank.pay",
+                b"at org.sample.Util.check(U.kt:4)\n at org.sample." + caller,
+            )
+            for key, caller in [(1, b"Login.submit"), (2, b"Cart.pay")]
+        )
+        self.post(data)
+        issues = ledger.overview(self.db, 1)
+        self.assertIn("Login.submit", issues[1]["title"])
+        self.assertIn("Cart.pay", issues[2]["title"])
+
+    def test_impact_scopes(self):
+        with self.db:
+            ledger.ingest(self.db, BytesIO(report(1)), "a")
+            ledger.ingest(
+                self.db,
+                BytesIO(report(2).replace(b"yes", b"no") + report(3, user="")),
+                "b",
+            )
+        item = ledger.overview(self.db, 2)[1]
+        self.assertEqual(
+            [
+                item[k]
+                for k in (
+                    "reach",
+                    "people",
+                    "severe",
+                    "crashes",
+                    "lifetime_crashes",
+                    "total",
+                    "rank",
+                )
+            ],
+            [1, 1, 0, 1, 2, 3, 1],
+        )

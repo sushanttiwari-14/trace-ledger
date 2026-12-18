@@ -19,13 +19,13 @@
 <input type="search" placeholder="Search issues, functions, exceptions…" aria-label="Search title, exception or ID">
 <select id="status" aria-label="Status"><option value="">All statuses</option>{% for s, meaning in meanings.items() %}<option title="{{meaning}}">{{s}}</option>{% endfor %}</select>
 <select id="cause" aria-label="Exception"><option value="">All exceptions</option>{% for c in causes %}<option>{{c}}</option>{% endfor %}</select></div>
-<div class="line meta"><details class="receipt"><summary>{{r.added}} added · {{r.duplicates}} duplicates · {{r.invalid}} invalid</summary>
+<div class="line meta"><details class="receipt"><summary>Week {{w}} · {{r.added}} added · {{r.duplicates}} duplicates · {{r.invalid}} invalid</summary>
 <p>Week {{w}} · {{r.name}}</p>
 {% for reason,(count,line) in r.reasons.items() %}<p>{{reason}} · {{count}} · first at line {{line}}</p>{% endfor %}
 <p>Ranked by known users this week, then crash users and report count. Totals through week {{w}}.</p></details>
 <button id="clear">Clear</button></div>
 {% set start=[1,w-3]|max %}
-<div class="grid labels"><span>#</span><span>Function</span><span>Exception</span><span>Status</span><span>History (W{{start}}–{{w}})</span><span>Users</span></div>
+<div class="grid labels"><span>#</span><span>Function</span><span>Exception</span><span>Status</span><span>Reports (W{{start}}–{{w}})</span><span>Users</span></div>
 {% for item in issues %}
 {% set cause=item.cause.strip().split(' ')[0] %}
 <a class="grid issue" aria-describedby="tip-{{item.status}}" data-state="{{item.status}}" data-cause="{{cause}}" href="/issues/{{item.i}}?asof={{w}}" id="{{item.code}}" aria-current="{{'true' if item.i==a.i else 'false'}}">
