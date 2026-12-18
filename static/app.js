@@ -4,7 +4,39 @@ for (const b of all("[data-open]"))
   b.onclick = () => $("#" + b.dataset.open).showModal();
 for (const b of all("[data-close]"))
   b.onclick = () => b.closest("dialog").close();
+if (sessionStorage.getItem("reset-complete")) {
+  sessionStorage.removeItem("reset-complete");
+  $("#notice").textContent = "History cleared. Ready for your first week.";
+  setTimeout(() => {
+    if (!busy) $("#notice").textContent = "";
+  }, 3500);
+}
 if ($("#panel")) {
+  $("#panel").addEventListener("click", async (e) => {
+    const button = e.target.closest("[data-copy]");
+    if (!button) return;
+    const article = button.closest("article");
+    const isID = button.dataset.copy === "id";
+    const value = isID
+      ? article.dataset.code
+      : Array.from(
+          article.querySelectorAll(
+            'pre[aria-label="Selected stack trace"] > span',
+          ),
+          (line) => line.textContent,
+        ).join("\n");
+    button.disabled = true;
+    try {
+      await navigator.clipboard.writeText(value);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy blocked";
+    }
+    setTimeout(() => {
+      button.textContent = isID ? "Copy ID" : "Copy trace";
+      button.disabled = false;
+    }, 1600);
+  });
   const panel = $("#panel"),
     search = $("input[type=search]"),
     state = $("#status"),
@@ -64,6 +96,11 @@ if ($("#panel")) {
       );
       if (!row.hidden) visible.push(row);
     }
+    pending?.abort();
+    const noResults = !!$(".issue") && !visible.length;
+    panel.hidden = noResults;
+    $("#no-selection").hidden = !noResults;
+    if (noResults) document.body.classList.remove("inspect");
     $("#count").textContent = visible.length;
     $("#none").hidden = !!visible.length;
     $("#clear").hidden = !(state.value || cause.value || search.value);
@@ -100,6 +137,19 @@ if ($("#panel")) {
   });
   document.addEventListener("keydown", (e) => {
     if ($("dialog[open]")) return;
+    if (
+      e.key === "/" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey &&
+      !e.target.matches("input,select,textarea,[contenteditable]")
+    ) {
+      e.preventDefault();
+      document.body.classList.remove("inspect");
+      search.focus();
+      search.select();
+      return;
+    }
     if (e.key === "Escape" && mobile.matches) $("#return").click();
     if (
       !e.target.matches(".issue") ||
@@ -161,6 +211,7 @@ async function write(action, data) {
       }
       return;
     }
+    if (action === "reset") sessionStorage.setItem("reset-complete", "1");
     location.assign("/");
   } catch (e) {
     $("#reset")?.close();

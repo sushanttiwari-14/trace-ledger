@@ -1,5 +1,5 @@
 <article data-code="{{a.code}}">
-<div class="code">{{a.code}}</div>
+<div class="code">{{a.code}} <button class="copy" data-copy="id">Copy ID</button></div>
 <h2>{{a.title}}</h2>
 <div class="exception">{{a.cause}}</div>
 <table class="totals">
@@ -30,6 +30,7 @@
 <div class="diff {{'changed' if x!=y}}"><strong>{{label}} · {{'ignored' if loop.index>4 else 'shared' if x==y else 'changed'}}</strong><code>{{x or '–'}}</code><code>{{y or '–'}}</code></div>
 {% endfor %}<h3>Earlier trace</h3><pre tabindex="0">{{b.trace}}</pre></details>{% endif %}
 
+<div class="selection"><span>Selected · {{s.id}} · {{'Crashed' if s.crash else 'Caught'}}</span><button class="copy" data-copy="trace">Copy trace</button></div>
 <pre tabindex="0" aria-label="Selected stack trace">{% for line in s.trace.splitlines() %}<span class="{{'hit' if s.sig[2] and s.sig[2][0] in line}}" data-line="{{'%02d'|format(loop.index)}}">{{line}}</span>
 {% endfor %}</pre></div>
 <section class="receipt">
@@ -45,7 +46,7 @@
 <h2>Selected report · {{s.id}}</h2>
 <p>W{{s.w}} · {{s.time|replace(".000000Z","Z")}} · {{s.release}} · {{s.device}} · {{s.user or 'Unknown user'}} · {{'Crashed' if s.crash else 'Caught'}}</p>
 </section><h2 id="reports">Reports · {{offset+1}}–{{offset+rows|length}} of {{a.history[week] if week else a.total}}</h2>
-{% for row in rows %}<a class="event flex" href="?asof={{w}}&amp;week={{week}}&page={{page}}&key={{row.k}}#example"><b>{{row.id}}</b> W{{row.w}} · {{row.time|replace(".000000Z","Z")}} · {{row.release}} · {{row.device}} · {{row.user or 'Unknown user'}} · {{'Crashed' if row.crash else 'Caught'}}</a>{% endfor %}
+{% for row in rows %}<a class="event flex" {% if row.k==s.k %}aria-current="true"{% endif %} href="?asof={{w}}&amp;week={{week}}&page={{page}}&key={{row.k}}#example"><b>{{row.id}}</b> W{{row.w}} · {{row.time|replace(".000000Z","Z")}} · {{row.release}} · {{row.device}} · {{row.user or 'Unknown user'}} · {{'Crashed' if row.crash else 'Caught'}}</a>{% endfor %}
 {% if page>1 %}<a class="tab" href="?asof={{w}}&amp;week={{week}}&page={{page-1}}#reports">Previous</a>{% endif %}
 {% if offset+50<(a.history[week] if week else a.total) %}<a class="tab" href="?asof={{w}}&amp;week={{week}}&page={{page+1}}#reports">Next</a>{% endif %}
 </article>

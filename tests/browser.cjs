@@ -9,6 +9,9 @@ const { chromium } = require("playwright"),
   const click = (s) => p.click(s),
     wait = (s) => p.waitForSelector(s),
     url = process.argv[2];
+  await p
+    .context()
+    .grantPermissions(["clipboard-read", "clipboard-write"], { origin: url });
   await p.goto(url);
   async function reset() {
     await click(".storage");
@@ -80,6 +83,9 @@ const { chromium } = require("playwright"),
       await click(".receipt summary");
       await click(".receipt summary");
       await p.selectOption("#status", "Ongoing");
+      await p.locator("h1").click();
+      await p.keyboard.press("/");
+      assert.ok(await p.locator("input[type=search]:focus").count());
       await p.fill("[type=search]", "FeedAdapter");
       await click(".issue:visible");
       await wait(".trace summary");
@@ -88,6 +94,23 @@ const { chromium } = require("playwright"),
       await click(".trace summary");
       await p.locator(".event").nth(1).click();
       await p.waitForURL(/key=/);
+      await wait(".event[aria-current=true]");
+      const selected = await p.innerText(".event[aria-current=true] b");
+      assert.ok((await p.innerText(".selection")).includes(selected));
+      for (const type of ["id", "trace"]) {
+        const expected =
+          type === "id"
+            ? await p.getAttribute("article", "data-code")
+            : (
+                await p.locator("pre[aria-label] > span").allTextContents()
+              ).join("\n");
+        await click("[data-copy=" + type + "]");
+        await wait("[data-copy=" + type + ']:has-text("Copied")');
+        assert.equal(
+          await p.evaluate(() => navigator.clipboard.readText()),
+          expected,
+        );
+      }
       await click("#clear");
     }
     if (i === 3) {
@@ -167,6 +190,7 @@ const { chromium } = require("playwright"),
   await p.keyboard.press("ArrowDown");
   await wait(".issue:nth-of-type(2)[aria-current=true]");
   await reset();
+  await wait("#notice:has-text('History cleared')");
   await upload(1);
   assert.deepEqual(errors, []);
   await browser.close();

@@ -16,7 +16,7 @@
 <select aria-label="Review week" id="asof">{% for n in range(latest,0,-1) %}<option value="{{n}}" {{'selected' if n==w}}>Week {{'%02d'|format(n)}}</option>{% endfor %}</select>
 <button class="mobile" data-open="upload">Import +</button></div>
 <div class="filters">
-<input type="search" placeholder="Search issues, functions, exceptions…" aria-label="Search title, exception or ID">
+<input type="search" placeholder="Search issues, functions, exceptions…" aria-label="Search title, exception or ID" aria-keyshortcuts="/" title="Press / to search">
 <select id="status" aria-label="Status"><option value="">All statuses</option>{% for s, meaning in meanings.items() %}<option title="{{meaning}}">{{s}}</option>{% endfor %}</select>
 <select id="cause" aria-label="Exception"><option value="">All exceptions</option>{% for c in causes %}<option>{{c}}</option>{% endfor %}</select></div>
 <div class="line meta"><details class="receipt"><summary>Week {{w}} · {{r.added}} added · {{r.duplicates}} duplicates · {{r.invalid}} invalid</summary>
@@ -35,11 +35,11 @@
 <span class="history">{% for j in range(start,w+1) %}{% set n=item.history.get(j,0) %}<span title="Week {{j}} · {{n}} reports"><svg viewBox="0 0 20 24" preserveAspectRatio="none"><rect y="{{24-23*n/(item.history.values()|max)}}" width="20" height="{{23*n/(item.history.values()|max)}}"/></svg>{{'–' if j<item.born else n}}</span>{% endfor %}</span>
 <b>{{item.reach}}</b></a>
 {% endfor %}
-<p id="none" hidden>No matching issues. Clear filters or import another week.</p>
+<p id="none" hidden>{{'No issues match these filters in week ' ~ w ~ '. Try a shorter search or clear the filters.' if issues|length else 'No accepted reports yet. Import a weekly file with valid reports.'}}</p>
 </section>
 <aside aria-label="Issue inspector">
 <div class="line tools"><button class="mobile" id="return">← Issues</button><button data-open="upload" class="orange">Import week →</button></div>
-<div id="panel">{% if a %}{% include 'detail.html' %}{% else %}<h2>No activity yet</h2>{% endif %}</div>
+<p id="no-selection" hidden>Choose another status or clear your search to inspect an issue.</p><div id="panel">{% if a %}{% include 'detail.html' %}{% else %}<h2>No activity yet</h2>{% endif %}</div>
 </aside>
 </main>
 <dialog id="reset"><h2>Local storage · {{size|filesizeformat}}</h2><p>Reset permanently clears all {{latest}} weeks, reports, issue IDs and receipts.</p>
