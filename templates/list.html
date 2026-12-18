@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if w %}
+<section class="receipt">
+<div class="flex"><strong>Week {{w}}</strong><span>{{r.name}}</span><b>{{r.added}} added</b><span>{{r.duplicates}} duplicates</span><span>{{r.invalid}} invalid</span></div>
+{% if r.reasons %}<details><summary>Review skipped reports</summary>
+{% for reason,(count,line) in r.reasons.items() %}<p>{{reason}} · {{count}} · first at line {{line}}</p>{% endfor %}</details>{% endif %}
+</section>
+<div class="flex toolbar"><h1>Issues <small aria-live="polite" id="count"></small></h1>
+<input type="search" placeholder="Search title or ID" aria-label="Search title or ID">
+<select aria-label="Status"><option value="">All statuses</option>{% for s in ['New','Ongoing','Back','Quiet'] %}<option>{{s}}</option>{% endfor %}</select>
+<button id="clear">Clear</button></div>
+<p>Ranked by known users affected this week. Ties favor more crash users, then more reports.</p>
+{% set weeks=range([1,w-3]|max,w+1) %}
+<div class="grid labels"><span>Issue</span><span>Status</span><div class="history">Reports by week<div>{% for j in weeks %}<span>W{{j}}</span>{% endfor %}</div></div>
+{% for scope in ['This week','All time'] %}<div>{{scope}}<div class="pair"><span>Users</span><span>Reports</span></div></div>{% endfor %}</div>
+{% for item in issues %}
+<a class="grid issue" data-state="{{item.status}}" href="/issues/{{item.i}}" id="{{item.code}}">
+<div><strong>{{item.title}}</strong><small>{{item.code}} · {{item.cause}}</small></div>
+{{status(item)}}
+<div class="history"><div>{% for j in weeks %}<span>{{item.history.get(j,'–' if item.born>j else 0)}}</span>{% endfor %}</div></div>
+{% for scope,u,n in [('This week',item.reach,item.current),('All time',item.people,item.total)] %}
+<div class="pair"><small>{{scope}}</small><span>{{u}}<i> users</i></span><span>{{n}}<i> reports</i></span></div>
+{% endfor %}</a>
+{% endfor %}
+<p id="none" hidden>No issues found. Clear filters or import another week.</p>
+<dialog id="reset"><h2>Reset {{w}} weeks of history?</h2><p>This permanently clears all reports, issue IDs and receipts.</p>
+<button autofocus data-close>Cancel</button> <button id="erase">Reset history</button></dialog>
+<dialog id="upload">
+{% else %}<section class="start">
+{% endif %}
+<h1>Import {{'week ' ~ (w+1) if w else 'your first week'}}</h1>
+<p>Choose one weekly .txt export. Start with the oldest week.</p>
+<form id="import">
+<label class="drop"><svg width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 21V4m-7 7 7-7 7 7M5 19v8h22v-8"/></svg>
+<strong id="filename">Drop your file here or click to browse</strong>
+<input type="file" accept=".txt" required aria-label="Choose weekly file"></label>
+<div class="flex">{% if w %}<button type="button" data-close>Cancel</button>{% endif %}
+<button class="primary" disabled>Import week {{w+1}}</button></div>
+<div role="status" id="feedback"></div></form>
+{% if w %}</dialog>{% else %}
+<details><summary>How does Trace Ledger work?</summary><p>Related failures share a stable ID. Each import updates their status and ranks them by distinct affected users. Your data stays local until you reset history.</p></details></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% macro status(a) %}<span class="badge {{a.status}}">{{dict(New='+',Back='↩',Quiet='○',Ongoing='━')[a.status]}} {{a.status}}</span>{% endmacro %}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ a.title ~ ' · ' if a else '' }}Trace Ledger</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script></head>
+<body data-token="{{g.token}}">
+<header><nav><a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#005e59"/><path d="M6 10h20M6 16h6m3 0h8M9 22h6m3 0h8" stroke="white" stroke-width="2.5"/></svg>Trace Ledger</a>
+<small class="local">Stored on this computer</small>
+{% if w and not a %}<button data-open="upload" class="primary">＋ Import next week</button><button data-open="reset">Reset</button>{% endif %}
+</nav></header>
+<main><div role="status" id="notice"></div>
+{% block content %}{% endblock %}
+</main></body></html>
