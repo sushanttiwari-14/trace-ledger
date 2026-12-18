@@ -1,0 +1,20 @@
+[
+ ["profile","Error: failed to load profile","metro.Net.call"],
+ ["orders","Error: failed to load orders","metro.Net.call"],
+ ["profile","Error: failed to load profile","metro.Net.call"],
+ ["pay","NullPointerException","metro.Util.check","metro.Cart.pay"],
+ ["login","NullPointerException","metro.Util.check","metro.Login.submit"],
+ ["pay","NullPointerException","metro.Util.check","metro.Cart.pay"],
+ ["timeout","Error: timeout","metro.Client.fetch","metro.Cart.pay"],
+ ["timeout","Error: timeout","metro.Network.load","metro.Cart.pay"],
+ ["map","Error: timeout","metro.Map.fetch"],
+ ["map","Wrapper\n at metro.UI.refresh(UI.kt:2)\nCaused by: Error: timeout","metro.Map.fetch"],
+ ["fare","BadFare: invalid ticket 54321","metro.Fare.read","metro.Scanner.scan"],
+ ["fare","BadFare: invalid ticket 8888","metro.Fare.read","metro.Scanner.scan"],
+ ["auth","ApiError: HTTP 401 GET /rides/982","metro.Api.request"],
+ ["auth","ApiError: HTTP 401 GET /rides/612","metro.Api.request"],
+ ["down","ApiError: HTTP 503 GET /rides/612","metro.Api.request"],
+ ["cancel","ApiError: HTTP 401 DELETE /rides/612","metro.Api.request"],
+ ["ticket","Error: failed to load ticket","metro.Net.call"],
+ ["login","NullPointerException","metro.Util.check","metro.Login.submit"]
+]

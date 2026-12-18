@@ -11,6 +11,9 @@ def connect(path):
 
 
 def setup(db):
+    version = db.execute("pragma user_version").fetchone()[0]
+    if version > 1:
+        raise RuntimeError("This history needs a newer Trace Ledger version.")
     db.executescript(
         """
  create table if not exists state(token text);
@@ -25,6 +28,18 @@ def setup(db):
  create index if not exists examples on reports(example);
  """
     )
+
+    # Upgrade cached features without reassigning historical reports or IDs.
+    if version == 0:
+        with db:
+            for k, trace in db.execute(
+                "select k,trace from traces join signatures using(k)"
+            ):
+                db.execute(
+                    "update signatures set s=? where k=?",
+                    (json.dumps(signature(trace)), k),
+                )
+            db.execute("pragma user_version=1")
 
 
 def token(db):
