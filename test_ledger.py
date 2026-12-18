@@ -137,3 +137,31 @@ class Ledger(unittest.TestCase):
             ledger.reset(self.db)
         self.token = ledger.token(self.db)
         self.assertEqual(self.post(report(1)).status_code, 200)
+
+    def test_historical_inspector(self):
+        with self.db:
+            ledger.ingest(self.db, BytesIO(report(1)), "one.txt")
+            ledger.ingest(
+                self.db,
+                BytesIO((report(2) + report(3, "later")).replace(b"alpha", b"beta")),
+                "two.txt",
+            )
+        client = app.test_client()
+        first = client.get("/issues/1?asof=1").data
+        self.assertIn(b"one.txt", first)
+        self.assertNotIn(b"beta", first)
+        self.assertNotIn(b"Bank.later", first)
+        self.assertEqual(client.get("/issues/1?asof=1&key=2").status_code, 404)
+        self.assertEqual(client.get("/issues/2?asof=1").status_code, 404)
+        self.assertIn(b"beta", client.get("/issues/1").data)
+        panel = client.get("/issues/1?key=2", headers={"X-Panel": "1"}).data
+        self.assertIn(b"Compare traces", panel)
+        self.assertNotIn(b"<header>", panel)
+
+    def test_frequency(self):
+        from app import timeline
+
+        self.assertIsNone(timeline([]))
+        chart = timeline(["2025-01-01T01:15:00Z"] * 2 + ["2025-01-01T03:00:00Z"])
+        self.assertEqual(chart["bins"], [2, 0, 1])
+        self.assertEqual(chart["peak"], 2)

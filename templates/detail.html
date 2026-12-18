@@ -1,30 +1,38 @@
-{% extends 'base.html' %}
-{% block content %}
-<a href="/" id="return">← Issues</a>
-<div class="flex"><h1>{{a.title}}</h1>{{status(a)}}</div>
-<code>{{a.code}} · {{a.cause}}</code>
-<section class="receipt">
-<div class="flex"><span><strong>This week</strong>{{a.reach}} users · {{a.current}} reports</span> <span><strong>All time</strong>{{a.people}} users · {{a.total}} reports</span></div>
-<p>First {{a.first|replace('.000000Z','Z')}} · Last {{a.last|replace('.000000Z','Z')}}</p>Releases {{releases|join(' · ')}}
-</section>
-<h2>Reports by week</h2>
-<div class="flex"><a class="tab {{'active' if not week}}" href="?">All weeks</a>
-{% for j in range(1,w+1) %}
-{% if j in a.history %}<a class="tab {{'active' if week==j}}" href="?week={{j}}">W{{j}} · {{a.history[j]}}</a>
-{% else %}<span>W{{j}} · {{'–' if j<a.born else 0}}</span>{% endif %}{% endfor %}</div>
-<section id="example">
-<h2>Selected report · {{s.id}}</h2>
-<p>W{{s.w}} · {{s.time|replace(".000000Z","Z")}} · {{s.release}} · {{s.device}} · {{s.user or 'Unknown user'}} · {{'Crashed' if s.crash else 'Caught'}}</p>
-<strong>Why grouped?</strong> {{s.reason}}. {{'Matched ' ~ b.id ~ ' on the same root cause.' if b else 'This report started the issue.'}}
+<article data-code="{{a.code}}">
+<div class="code">{{a.code}}</div>
+<h2>{{a.title}}</h2>
+<div class="exception">{{a.cause}}</div>
+<p class="impact"><b>{{'{:,}'.format(a.reach)}}</b> users　│　<b>{{'{:,}'.format(a.current)}}</b> reports</p>
+{% if chart %}
+<figure aria-label="Report frequency in UTC">
+<div class="bars"><span class="axis">{{chart.peak}}<span>{{chart.peak//2}}</span>0</span>
+{% for n in chart.bins %}<svg viewBox="0 0 10 100" preserveAspectRatio="none" role="img" aria-label="{{chart.labels[loop.index0]}} UTC · {{n}} reports"><title>{{chart.labels[loop.index0]}} UTC · {{n}} reports</title><rect y="{{100-100*n/chart.peak}}" width="10" height="{{100*n/chart.peak}}"/></svg>{% endfor %}</div>
+<figcaption class="line">{{chart.labels[0]}}<span>{{chart.hours}}h · UTC</span>{% if chart.labels|length>1 %}{{chart.labels[-1]}}{% endif %}</figcaption></figure>
+{% else %}<p>No reports in week {{w}}. Showing an earlier example.</p>{% endif %}
+<div class="why"><strong>Why grouped?</strong><span>{{s.reason}}. {{'Matched ' ~ b.id ~ ' on the same root cause.' if b else 'This report started the issue.'}}</span></div>
+<div class="trace" id="example"><strong>Stack trace</strong> · W{{s.w}}<a href="#reports">Reports ↓</a>
 {% if b %}<details><summary>Compare traces</summary>
 <div class="diff"><b>Clue</b><b>Earlier · {{b.id}}</b><b>Selected · {{s.id}}</b></div>
 {% for label,x,y in [('Cause',b.sig[0],s.sig[0]),('Message template',b.sig[1],s.sig[1]),('Calls',b.sig[2]|join(' → '),s.sig[2]|join(' → ')),('Operation',b.sig[3],s.sig[3]),('Release',b.release,s.release),('First location',b.trace.split('at ',1)[-1].splitlines()|first,s.trace.split('at ',1)[-1].splitlines()|first)] %}
 <div class="diff {{'changed' if x!=y}}"><strong>{{label}} · {{'ignored' if loop.index>4 else 'shared' if x==y else 'changed'}}</strong><code>{{x or '–'}}</code><code>{{y or '–'}}</code></div>
 {% endfor %}<h3>Earlier trace</h3><pre tabindex="0">{{b.trace}}</pre></details>{% endif %}
-<h3>Example trace</h3><pre tabindex="0">{{s.trace}}</pre>
+
+<pre tabindex="0" aria-label="Selected stack trace">{% for line in s.trace.splitlines() %}<span class="{{'hit' if s.sig[2] and s.sig[2][0] in line}}" data-line="{{'%02d'|format(loop.index)}}">{{line}}</span>
+{% endfor %}</pre></div>
+<section class="receipt">
+<div class="flex"><span><strong>This week</strong>{{a.reach}} users · {{a.current}} reports</span> <span><strong>All time</strong>{{a.people}} users · {{a.total}} reports</span></div>
+<p>First {{a.first|replace('.000000Z','Z')}} · Last {{a.last|replace('.000000Z','Z')}}</p>Releases {{releases|join(' · ')}}
 </section>
-<h2 id="reports">Reports · {{offset+1}}–{{offset+rows|length}} of {{a.history[week] if week else a.total}}</h2>
-{% for row in rows %}<a class="event flex" href="?week={{week}}&page={{page}}&key={{row.k}}#example"><b>{{row.id}}</b> W{{row.w}} · {{row.time|replace(".000000Z","Z")}} · {{row.release}} · {{row.device}} · {{row.user or 'Unknown user'}} · {{'Crashed' if row.crash else 'Caught'}}</a>{% endfor %}
-{% if page>1 %}<a class="tab" href="?week={{week}}&page={{page-1}}#reports">Previous</a>{% endif %}
-{% if offset+50<(a.history[week] if week else a.total) %}<a class="tab" href="?week={{week}}&page={{page+1}}#reports">Next</a>{% endif %}
-{% endblock %}
+<h2>Reports by week</h2>
+<div class="flex"><a class="tab {{'active' if not week}}" href="?asof={{w}}&amp;">All weeks</a>
+{% for j in range(1,w+1) %}
+{% if j in a.history %}<a class="tab {{'active' if week==j}}" href="?asof={{w}}&amp;week={{j}}">W{{j}} · {{a.history[j]}}</a>
+{% else %}<span>W{{j}} · {{'–' if j<a.born else 0}}</span>{% endif %}{% endfor %}</div>
+<section>
+<h2>Selected report · {{s.id}}</h2>
+<p>W{{s.w}} · {{s.time|replace(".000000Z","Z")}} · {{s.release}} · {{s.device}} · {{s.user or 'Unknown user'}} · {{'Crashed' if s.crash else 'Caught'}}</p>
+</section><h2 id="reports">Reports · {{offset+1}}–{{offset+rows|length}} of {{a.history[week] if week else a.total}}</h2>
+{% for row in rows %}<a class="event flex" href="?asof={{w}}&amp;week={{week}}&page={{page}}&key={{row.k}}#example"><b>{{row.id}}</b> W{{row.w}} · {{row.time|replace(".000000Z","Z")}} · {{row.release}} · {{row.device}} · {{row.user or 'Unknown user'}} · {{'Crashed' if row.crash else 'Caught'}}</a>{% endfor %}
+{% if page>1 %}<a class="tab" href="?asof={{w}}&amp;week={{week}}&page={{page-1}}#reports">Previous</a>{% endif %}
+{% if offset+50<(a.history[week] if week else a.total) %}<a class="tab" href="?asof={{w}}&amp;week={{week}}&page={{page+1}}#reports">Next</a>{% endif %}
+</article>

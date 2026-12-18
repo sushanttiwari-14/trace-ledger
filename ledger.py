@@ -98,11 +98,13 @@ def overview(db, w):
  min(time) first,max(time) last,min(w) born,
  case when max(w)<:w then 'Quiet' when min(w)=:w then 'New'
  when max(w=:w-1) then 'Ongoing' else 'Back' end status
- from reports join issues using(i) group by i
+ from reports join issues using(i) where w<=:w group by i
  order by reach desc,severe desc,current desc,i""",
         dict(w=w),
     )
     result = {r["i"]: dict(r, code=f"ISS-{r['i']:06}", history={}) for r in rows}
-    for i, week, n in db.execute("select i,w,count(*) from reports group by i,w"):
+    for i, week, n in db.execute(
+        "select i,w,count(*) from reports where w<=? group by i,w", (w,)
+    ):
         result[i]["history"][week] = n
     return result

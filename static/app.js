@@ -4,48 +4,119 @@ for (const b of all("[data-open]"))
   b.onclick = () => $("#" + b.dataset.open).showModal();
 for (const b of all("[data-close]"))
   b.onclick = () => b.closest("dialog").close();
-if ($("#return")) {
-  const previous = document.referrer && new URL(document.referrer);
-  if (previous.origin === location.origin && previous.pathname === "/")
-    sessionStorage.setItem("list", previous.search);
-  $("#return").href =
-    "/" +
-    (sessionStorage.getItem("list") || "") +
-    "#" +
-    $("code").textContent.split(" ")[0];
-}
-if ($("#clear")) {
-  const search = $("[type=search]"),
-    state = $("select"),
-    params = new URLSearchParams(location.search);
+if ($("#panel")) {
+  const panel = $("#panel"),
+    search = $("input[type=search]"),
+    state = $("#status"),
+    cause = $("#cause");
+  const params = new URLSearchParams(location.search);
   search.value = params.get("q") || "";
   state.value = params.get("status") || "";
-  function filter() {
-    let count = 0;
-    for (const row of all(".issue")) {
-      row.hidden =
-        !!(state.value && row.dataset.state !== state.value) ||
-        !row.firstElementChild.textContent
-          .toLowerCase()
-          .includes(search.value.trim().toLowerCase());
-      if (!row.hidden) count++;
+  cause.value = params.get("cause") || "";
+  const mobile = matchMedia("(max-width:920px)");
+  let pending;
+  function filters(url) {
+    for (const [key, el] of Object.entries({
+      q: search,
+      status: state,
+      cause,
+    })) {
+      if (el.value) url.searchParams.set(key, el.value);
+      else url.searchParams.delete(key);
     }
-    $("#count").textContent = count;
-    $("#none").hidden = count > 0;
-    history.replaceState(
-      null,
-      "",
-      "?" +
-        new URLSearchParams({ q: search.value, status: state.value }) +
-        location.hash,
-    );
+    return url;
   }
-  search.oninput = state.onchange = filter;
+  async function select(url, open = true) {
+    pending?.abort();
+    pending = new AbortController();
+    try {
+      const response = await fetch(url, {
+        headers: { "X-Panel": "1" },
+        signal: pending.signal,
+      });
+      if (!response.ok) throw Error();
+      const html = await response.text();
+      panel.innerHTML = html;
+      const current = $("#panel article").dataset.code;
+      for (const el of all(".issue"))
+        el.setAttribute("aria-current", String(el.id === current));
+      history.replaceState(null, "", filters(url));
+      if (open) document.body.classList.add("inspect");
+      $("aside").scrollTop = 0;
+      if (url.hash)
+        document.getElementById(url.hash.slice(1))?.scrollIntoView();
+      if (open && mobile.matches) $("#return").focus({ preventScroll: true });
+    } catch (e) {
+      if (e.name !== "AbortError")
+        $("#notice").textContent =
+          "Could not load issue. Reload to refresh history.";
+    }
+  }
+  function filter() {
+    const visible = [];
+    for (const row of all(".issue")) {
+      row.hidden = !!(
+        (state.value && row.dataset.state !== state.value) ||
+        (cause.value && row.dataset.cause !== cause.value) ||
+        !row.textContent
+          .toLowerCase()
+          .includes(search.value.trim().toLowerCase())
+      );
+      if (!row.hidden) visible.push(row);
+    }
+    $("#count").textContent = visible.length;
+    $("#none").hidden = !!visible.length;
+    $("#clear").hidden = !(state.value || cause.value || search.value);
+    history.replaceState(null, "", filters(new URL(location.href)));
+    if ($(".issue[aria-current=true]")?.hidden && visible.length)
+      select(new URL(visible[0].href), false);
+  }
+  search.oninput = state.onchange = cause.onchange = filter;
   $("#clear").onclick = () => {
-    search.value = state.value = "";
+    search.value = state.value = cause.value = "";
     filter();
     search.focus();
   };
+  $("#asof").onchange = (e) => location.assign("/?asof=" + e.target.value);
+  $("#return").onclick = () => {
+    document.body.classList.remove("inspect");
+    $(".issue[aria-current=true]")?.focus();
+  };
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest(".issue,#panel a");
+    if (
+      !link ||
+      e.metaKey ||
+      e.ctrlKey ||
+      link.getAttribute("href").startsWith("#")
+    )
+      return;
+    e.preventDefault();
+    const url = new URL(link.href);
+    if (link.closest("#panel"))
+      url.pathname =
+        "/issues/" + Number($("#panel article").dataset.code.slice(4));
+    select(url);
+  });
+  document.addEventListener("keydown", (e) => {
+    if ($("dialog[open]")) return;
+    if (e.key === "Escape" && mobile.matches) $("#return").click();
+    if (
+      !e.target.matches(".issue") ||
+      !["ArrowUp", "ArrowDown"].includes(e.key)
+    )
+      return;
+    e.preventDefault();
+    const visible = [...all(".issue:not([hidden])")];
+    const next =
+      visible[visible.indexOf(e.target) + (e.key === "ArrowUp" ? -1 : 1)];
+    if (next) {
+      next.focus();
+      select(new URL(next.href), false);
+    }
+  });
+  if (location.pathname.startsWith("/issues/"))
+    document.body.classList.add("inspect");
   filter();
 }
 let busy = false;
@@ -108,7 +179,9 @@ if ($("#import")) {
     $("#filename").textContent = f
       ? f.name + " · " + Math.ceil(f.size / 1024) + " KB · Change"
       : "Choose one file";
-    $("form .primary").disabled = !f;
+    $("form .primary").hidden = $("form .primary").disabled = !f;
+    $(".choose").textContent = f ? "Change file" : "Choose file";
+    $("#feedback").textContent = "";
   };
   drop.ondragover = (e) => {
     e.preventDefault();

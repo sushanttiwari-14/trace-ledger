@@ -24,8 +24,8 @@ Open [Trace Ledger](http://127.0.0.1:8765). Flask renders HTML and Waitress serv
 1. Extract the [assignment ZIP](https://github.com/Inito-Team/hiring-assignments/raw/main/crash-report-categoriser/sample-data.zip). Place all five text files directly inside `data/` for the optional measurements below.
 2. Choose or drop `reports-week1.txt` and confirm. Review accepted, duplicate and invalid counts. Expand skipped reports for reasons and example line numbers.
 3. Open an issue. Select a week or browse all reports in pages of 50. Compare a matched report with its stored exemplar. A founder has no earlier match.
-4. Return to Issues. Import weeks 2, 3 and 4 individually in order. Search by ID or title and filter by status. New means first appearance, Ongoing means present in consecutive imports, Back means returning after a gap, and Quiet means absent now.
-5. Reset and confirm before testing another app. This clears all history but leaves the ID sequence advancing so an old link cannot point to a different issue.
+4. Select a row or use the up and down arrows to update the inspector. On narrow screens use the Issues button to return. Import weeks 2, 3 and 4 individually in order. Review a historical week using the week selector. Search by ID or title and filter by status or exception. The chart groups that import’s reports into equal UTC intervals. Hover a bar to see its count. New means first appearance, Ongoing means present in consecutive imports, Back means returning after a gap, and Quiet means absent now.
+5. Use Local Storage in the header to reset and confirm before testing another app. This clears all history but leaves the ID sequence advancing so an old link cannot point to a different issue.
 
 Data stays in `~/.trace-ledger/history.sqlite` unless LEDGER_DB overrides the path. Protect the local account. The database contains readable traces and reset is logical deletion. If a connection drops, reload and check the latest receipt before retrying. To correct an earlier import, reset and replay.
 
