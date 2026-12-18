@@ -3,8 +3,11 @@
 import re
 from datetime import datetime, timezone
 
+# Require call or source evidence. Prose such as "at noon" is not a frame.
 STACK = re.compile(
-    r"(?m)^[ \t]*(?:at\s+\S+|#\d+\s+\S+|\d+\s+\S+\s+0x|File \"|\S+@\S+:\d+)"
+    r"(?m)^[ \t]*(?:at[ \t]+(?:[^\s(]+[ \t]*\([^\n)]*\)|\S+:\d+|[\w$]+(?:\.[\w$<>]+)+[ \t]*$)"
+    r"|#\d+[ \t]+(?:pc\s+)?(?:0x)?[\da-fA-F]{4,}|\d+[ \t]+\S+[ \t]+0x"
+    r'|File "[^"\n]+", line \d+|\S+@\S+:\d+)'
 )
 
 
@@ -17,15 +20,16 @@ def parse(lines):
     if not match:
         return "Invalid header"
     fields = {}
-    while body:
-        key, sep, value = body[0].partition(":")
+    start = 0
+    for line in body:
+        key, sep, value = line.partition(":")
         if (
             not sep
             or not re.fullmatch(r"[\w-]+", key)
             or key.endswith(("Exception", "Error"))
         ):
             break
-        body.pop(0)
+        start += 1
         value = value.strip()
         if key in fields and fields[key] != value:
             return "Conflicting fields"
@@ -34,7 +38,12 @@ def parse(lines):
         if not fields.get(key):
             return "Missing " + key
     try:
-        stamp = datetime.fromisoformat(fields["time"].replace("Z", "+00:00"))
+        raw = fields["time"]
+        if not re.search(r"[Tt ]\d{2}:\d{2}", raw):
+            return "Invalid time"
+        stamp = datetime.fromisoformat(
+            raw.removesuffix("Z") + ("+00:00" if raw.endswith("Z") else "")
+        )
         if not stamp.tzinfo:
             return "Missing timezone"
         stamp = (
@@ -47,7 +56,7 @@ def parse(lines):
     flag = fields["crashed"].lower()
     if flag not in ("yes", "no"):
         return "Invalid crash flag"
-    trace = "\n".join(body).strip()
+    trace = "\n".join(body[start:]).strip()
     if not STACK.search(trace):
         return "Missing stack"
     return (

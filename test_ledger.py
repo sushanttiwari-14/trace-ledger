@@ -165,3 +165,61 @@ class Ledger(unittest.TestCase):
         chart = timeline(["2025-01-01T01:15:00Z"] * 2 + ["2025-01-01T03:00:00Z"])
         self.assertEqual(chart["bins"], [2, 0, 1])
         self.assertEqual(chart["peak"], 2)
+
+    def test_first_valid_wins(self):
+        good = report(1)
+        result = self.post(
+            good.replace(b"yes", b"bad") + good + report(1, "other")
+        ).json
+        self.assertEqual(
+            [result[k] for k in ("added", "duplicates", "invalid")], [1, 1, 1]
+        )
+        self.assertEqual(ledger.overview(self.db, 1)[1]["title"], "Bank.pay")
+
+    def test_empty_confirmation(self):
+        self.post(report(1))
+        self.token = ledger.token(self.db)
+        invalid = report(2).replace(b"yes", b"unknown")
+        self.assertEqual(self.post(invalid).status_code, 202)
+        self.assertEqual(ledger.token(self.db), self.token)
+        self.assertEqual(self.post(b"unreadable").status_code, 400)
+
+    def test_sort_precedence(self):
+        def caught(key, method, user):
+            return report(key, method, user).replace(b"yes", b"no")
+
+        data = (
+            caught(1, "caught", "a")
+            + caught(2, "caught", "a")
+            + report(3, "fatal")
+            + report(4, "repeat")
+            + report(5, "repeat")
+            + caught(6, "wide", "a")
+            + caught(7, "wide", "b")
+            + report(8, "anonymous", "")
+            + report(9, "tied")
+        )
+        self.post(data)
+        self.assertEqual(list(ledger.overview(self.db, 1)), [4, 3, 2, 6, 1, 5])
+
+    def test_legacy_reopen(self):
+        self.post(report(1))
+        with self.db:
+            self.db.execute("pragma user_version=0")
+            self.db.execute("update signatures set s='[]'")
+        ledger.setup(self.db)
+        with self.db:
+            ledger.ingest(self.db, BytesIO(report(2)), "new")
+        self.assertEqual(ledger.overview(self.db, 2)[1]["status"], "Ongoing")
+
+    def test_reject_foreign_origin(self):
+        self.assertEqual(
+            app.test_client()
+            .post(
+                "/api/reset",
+                base_url="http://" + HOST,
+                headers={"Origin": "http://example.org", "X-Revision": self.token},
+            )
+            .status_code,
+            403,
+        )
