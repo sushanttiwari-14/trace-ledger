@@ -1,0 +1,222 @@
+=== report r893233424 ===
+time: 2025-02-21T09:53:00Z
+release: 3.0
+user: u8
+device: Test emulator
+crashed: yes
+
+Error: failed to load limits
+ at bank.Net.request(Source.kt:74)
+
+=== report r949494214 ===
+time: 2025-02-21T09:47:00Z
+release: 3.0
+user: u2
+device: Test emulator
+crashed: yes
+
+HttpError: GET /items/10047?session=10047 HTTP 503
+ at shop.Rest.execute(Source.kt:68)
+
+=== report r531581090 ===
+time: 2025-02-21T09:57:00Z
+release: 3.0
+user: u3
+device: Test emulator
+crashed: no
+
+SecurityException: denied
+ at clinic.Record.read(Source.kt:78)
+ at clinic.Detail.show(Source.kt:78)
+
+=== report r929358085 ===
+time: 2025-02-21T09:48:00Z
+release: 3.0
+device: Test emulator
+crashed: no
+
+HttpError: DELETE /items/10048?session=10048 HTTP 404
+ at shop.Rest.execute(Source.kt:69)
+
+=== report r680494085 ===
+time: 2025-02-21T09:02:00Z
+release: 3.0
+user: u8
+device: Test emulator
+crashed: yes
+
+RouteError: no path
+ at nav.Graph.solve(Source.kt:83)
+ at nav.Planner.search(Source.kt:83)
+
+=== report r465559142 ===
+time: 2025-02-21T09:43:00Z
+release: 3.0
+user: u7
+device: Test emulator
+crashed: yes
+
+NetworkError: timeout
+ at shop.Stock.reserve(Source.kt:64)
+ at shop.Basket.submit(Source.kt:64)
+
+=== report r885440267 ===
+time: 2025-02-21T09:01:00Z
+release: 3.0
+user: u7
+device: Test emulator
+crashed: yes
+
+DecodeError: bad tile
+0   Atlas  0x10061 Atlas.Tile.decode + 82
+1   Atlas  0x2222 Atlas.Map.draw + 20
+
+=== report r792721413 ===
+time: 2025-02-21T09:49:00Z
+release: 3.0
+user: u4
+device: Test emulator
+crashed: yes
+
+IllegalStateException
+ at bank.Checks.validate(Source.kt:70)
+ at bank.Pin.verify(Source.kt:70)
+
+=== report r148724117 ===
+time: 2025-02-21T09:54:00Z
+release: 3.0
+device: Test emulator
+crashed: no
+
+Error: failed to load rates
+ at bank.Net.request(Source.kt:75)
+
+=== report r251254028 ===
+time: 2025-02-21T09:51:00Z
+release: 3.0
+user: u6
+device: Test emulator
+crashed: no
+
+FormatException: invalid balance 10051
+ at bank.v2.Balance.parse(Source.kt:72)
+ at bank.History.refresh(Source.kt:72)
+ at bank.Home.start(Source.kt:72)
+
+=== report r177167405 ===
+time: 2025-02-21T09:46:00Z
+release: 3.0
+user: u1
+device: Test emulator
+crashed: yes
+
+HttpError: GET /items/10046?session=10046 HTTP 404
+ at shop.Rest.execute(Source.kt:67)
+
+=== report r437413641 ===
+time: 2025-02-21T09:58:00Z
+release: 3.0
+user: u4
+device: Test emulator
+crashed: yes
+
+TypeError: invalid pulse
+at pulse (app.js:79:8)
+at chart (ui.js:30:7)
+
+=== report r862151813 ===
+time: 2025-02-21T09:56:00Z
+release: 3.0
+user: u2
+device: Test emulator
+crashed: yes
+
+ArithmeticException: overflow
+ at clinic.Dose.calculate(Source.kt:77)
+ at clinic.Editor.save(Source.kt:77)
+
+=== report r620611482 ===
+time: 2025-02-21T09:03:00Z
+release: 3.0
+user: u0
+device: Test emulator
+crashed: no
+
+IOError: missing voice
+File "voice.py", line 84, in speak
+
+=== report r443091887 ===
+time: 2025-02-21T09:50:00Z
+release: 3.0
+user: u5
+device: Test emulator
+crashed: yes
+
+FormatException: invalid balance 10050
+ at bank.v2.Balance.parse(Source.kt:71)
+ at bank.History.refresh(Source.kt:71)
+ at bank.Home.start(Source.kt:71)
+
+=== report r396185393 ===
+time: 2025-02-21T09:00:00Z
+release: 3.0
+device: Test emulator
+crashed: no
+
+DecodeError: bad tile
+0   Atlas  0x10060 Atlas.Tile.decode + 81
+1   Atlas  0x2222 Atlas.Map.draw + 20
+
+=== report r371327945 ===
+time: 2025-02-21T09:44:00Z
+release: 3.0
+user: u8
+device: Test emulator
+crashed: yes
+
+NetworkError: timeout
+ at shop.Card.authorize(Source.kt:65)
+ at shop.Basket.submit(Source.kt:65)
+
+=== report r579091545 ===
+time: 2025-02-21T09:55:00Z
+release: 3.0
+user: u1
+device: Test emulator
+crashed: yes
+
+ArithmeticException: overflow
+ at clinic.Dose.calculate(Source.kt:76)
+ at clinic.Editor.save(Source.kt:76)
+
+=== report r939938003 ===
+time: 2025-02-21T09:59:00Z
+release: 3.0
+user: u5
+device: Test emulator
+crashed: yes
+
+RangeError: negative interval
+sleep@health.js:80:5
+update@health.js:7:3
+
+=== report r523527261 ===
+time: 2025-02-21T09:52:00Z
+release: 3.0
+user: u7
+device: Test emulator
+crashed: yes
+
+ConnectionError: timeout
+ at bank.Transport.load(Source.kt:73)
+ at bank.Card.refresh(Source.kt:73)
+
+=== report r133419143 ===
+time: 2025-02-21T09:45:00Z
+release: 3.0
+user: u0
+device: Test emulator
+crashed: no
+
+HttpError: GET /items/10045?session=10045 HTTP 404
+ at shop.Rest.execute(Source.kt:66)

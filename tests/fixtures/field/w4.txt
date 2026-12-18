@@ -1,0 +1,282 @@
+=== report r499685945 ===
+time: 2025-02-28T09:22:00Z
+release: 4.0
+user: u1
+device: Test emulator
+crashed: yes
+
+RangeError: negative interval
+sleep@health.js:103:5
+update@health.js:7:3
+
+=== report r176015307 ===
+time: 2025-02-28T09:06:00Z
+release: 4.0
+device: Test emulator
+crashed: no
+
+NetworkError: timeout
+ at shop.Card.authorize(Source.kt:87)
+ at shop.Basket.submit(Source.kt:87)
+
+=== report r171427407 ===
+time: 2025-02-28T09:20:00Z
+release: 4.0
+user: u8
+device: Test emulator
+crashed: yes
+
+TypeError: invalid pulse
+at pulse (app.js:101:8)
+at chart (ui.js:30:7)
+
+=== report r596626840 ===
+time: 2025-02-28T09:24:00Z
+release: 4.0
+device: Test emulator
+crashed: no
+
+PermissionError: location disabled
+ at nav.Sensor.start(Source.kt:105)
+ at nav.Map.locate(Source.kt:105)
+
+=== report r948850204 ===
+time: 2025-02-28T09:16:00Z
+release: 4.0
+user: u4
+device: Test emulator
+crashed: yes
+
+ConnectionError: timeout
+ at bank.Transport.load(Source.kt:97)
+ at bank.Card.refresh(Source.kt:97)
+
+=== report r503388955 ===
+time: 2025-02-28T09:27:00Z
+release: 4.0
+user: u6
+device: Test emulator
+crashed: no
+
+CalibrationError: bad heading
+ at nav.Compass.read(Source.kt:108)
+ at nav.Hud.draw(Source.kt:108)
+
+=== report r558915634 ===
+time: 2025-02-28T09:25:00Z
+release: 4.0
+user: u4
+device: Test emulator
+crashed: yes
+
+WrapperException: job failed
+ at runtime.Queue.run(Q.java:8)
+Caused by: InnerException
+ at runtime.Job.call(J.java:4)
+Caused by: RouteError: no path
+ at nav.Graph.solve(Source.kt:106)
+ at nav.Planner.search(Source.kt:106)
+
+=== report r213407822 ===
+time: 2025-02-28T09:18:00Z
+release: 4.0
+device: Test emulator
+crashed: no
+
+WrapperException: job failed
+ at runtime.Queue.run(Q.java:8)
+Caused by: InnerException
+ at runtime.Job.call(J.java:4)
+Caused by: IndexError: index 10078 invalid
+ at clinic.Day.bind(Source.kt:99)
+ at clinic.Calendar.open(Source.kt:99)
+
+=== report r798392851 ===
+time: 2025-02-28T09:15:00Z
+release: 4.0
+user: u3
+device: Test emulator
+crashed: no
+
+ConnectionError: timeout
+ at bank.Transport.load(Source.kt:96)
+ at bank.Card.refresh(Source.kt:96)
+
+=== report r651809424 ===
+time: 2025-02-28T09:11:00Z
+release: 4.0
+user: u8
+device: Test emulator
+crashed: yes
+
+HttpError: DELETE /items/10071?session=10071 HTTP 404
+ at shop.Rest.execute(Source.kt:92)
+
+=== report r135855624 ===
+time: 2025-02-28T09:12:00Z
+release: 4.0
+device: Test emulator
+crashed: no
+
+IllegalStateException
+ at bank.Checks.validate(Source.kt:93)
+ at bank.Pin.verify(Source.kt:93)
+
+=== report r584186336 ===
+time: 2025-02-28T09:05:00Z
+release: 4.0
+user: u2
+device: Test emulator
+crashed: yes
+
+NetworkError: timeout
+ at shop.Card.authorize(Source.kt:86)
+ at shop.Basket.submit(Source.kt:86)
+
+=== report r209996586 ===
+time: 2025-02-28T09:13:00Z
+release: 4.0
+user: u1
+device: Test emulator
+crashed: yes
+
+IllegalStateException
+ at bank.Checks.validate(Source.kt:94)
+ at bank.Transfer.validateRecipient(Source.kt:94)
+
+=== report r777072733 ===
+time: 2025-02-28T09:10:00Z
+release: 4.0
+user: u7
+device: Test emulator
+crashed: yes
+
+HttpError: DELETE /items/10070?session=10070 HTTP 404
+ at shop.Rest.execute(Source.kt:91)
+
+=== report r789666196 ===
+time: 2025-02-28T09:28:00Z
+release: 4.0
+user: u7
+device: Test emulator
+crashed: yes
+
+CacheError: disk full
+ at nav.Cache.flush(Source.kt:109)
+
+=== report r332028587 ===
+time: 2025-02-28T09:08:00Z
+release: 4.0
+user: u5
+device: Test emulator
+crashed: yes
+
+HttpError: GET /items/10068?session=10068 HTTP 404
+ at shop.Rest.execute(Source.kt:89)
+
+=== report r980998716 ===
+time: 2025-02-28T09:19:00Z
+release: 4.0
+user: u7
+device: Test emulator
+crashed: yes
+
+SecurityException: denied
+ at clinic.Record.read(Source.kt:100)
+ at clinic.Detail.show(Source.kt:100)
+
+=== report r218797482 ===
+time: 2025-02-28T09:04:00Z
+release: 4.0
+user: u1
+device: Test emulator
+crashed: yes
+
+NetworkError: timeout
+ at shop.Stock.reserve(Source.kt:85)
+ at shop.Basket.submit(Source.kt:85)
+
+=== report r638318952 ===
+time: 2025-02-28T09:17:00Z
+release: 4.0
+user: u5
+device: Test emulator
+crashed: yes
+
+WrapperException: job failed
+ at runtime.Queue.run(Q.java:8)
+Caused by: InnerException
+ at runtime.Job.call(J.java:4)
+Caused by: ArithmeticException: overflow
+ at clinic.Dose.calculate(Source.kt:98)
+ at clinic.Editor.save(Source.kt:98)
+
+=== report r564826420 ===
+time: 2025-02-28T09:26:00Z
+release: 4.0
+user: u5
+device: Test emulator
+crashed: yes
+
+WrapperException: job failed
+ at runtime.Queue.run(Q.java:8)
+Caused by: InnerException
+ at runtime.Job.call(J.java:4)
+Caused by: RouteError: no path
+ at nav.Graph.solve(Source.kt:107)
+ at nav.Planner.search(Source.kt:107)
+
+=== report r983254702 ===
+time: 2025-02-28T09:21:00Z
+release: 4.0
+user: u0
+device: Test emulator
+crashed: no
+
+TypeError: invalid pulse
+at pulse (app.js:102:8)
+at chart (ui.js:30:7)
+
+=== report r264388742 ===
+time: 2025-02-28T09:09:00Z
+release: 4.0
+user: u6
+device: Test emulator
+crashed: no
+
+HttpError: GET /items/10069?session=10069 HTTP 503
+ at shop.Rest.execute(Source.kt:90)
+
+=== report r916182839 ===
+time: 2025-02-28T09:23:00Z
+release: 4.0
+user: u2
+device: Test emulator
+crashed: yes
+
+DecodeError: bad tile
+0   Atlas  0x10083 Atlas.Tile.decode + 104
+1   Atlas  0x2222 Atlas.Map.draw + 20
+
+=== report r694357463 ===
+time: 2025-02-28T09:07:00Z
+release: 4.0
+user: u4
+device: Test emulator
+crashed: yes
+
+BadInput: invalid amount
+ at shop.Tax.compute(Source.kt:88)
+ at shop.Invoice.render(Source.kt:88)
+
+=== report r701518665 ===
+time: 2025-02-28T09:14:00Z
+release: 4.0
+user: u2
+device: Test emulator
+crashed: yes
+
+FormatException: invalid balance 10074
+ at bank.v2.Balance.parse(Source.kt:95)
+ at bank.History.refresh(Source.kt:95)
+ at bank.Home.start(Source.kt:95)

@@ -1,0 +1,236 @@
+=== report r887348494 ===
+time: 2025-02-14T09:35:00Z
+release: 2.0
+user: u8
+device: Test emulator
+crashed: yes
+
+SecurityException: denied
+ at clinic.Record.read(Source.kt:56)
+ at clinic.Detail.show(Source.kt:56)
+
+=== report r219762718 ===
+time: 2025-02-14T09:28:00Z
+release: 2.0
+user: u1
+device: Test emulator
+crashed: yes
+
+FormatException: invalid balance 10028
+ at bank.v1.Book.decode(Source.kt:49)
+ at bank.History.refresh(Source.kt:49)
+ at bank.Home.start(Source.kt:49)
+
+=== report r351981378 ===
+time: 2025-02-14T09:32:00Z
+release: 2.0
+user: u5
+device: Test emulator
+crashed: yes
+
+Error: failed to load rates
+ at bank.Net.request(Source.kt:53)
+
+=== report r300264996 ===
+time: 2025-02-14T09:30:00Z
+release: 2.0
+device: Test emulator
+crashed: no
+
+Error: failed to load limits
+ at bank.Net.request(Source.kt:51)
+
+=== report r924992216 ===
+time: 2025-02-14T09:26:00Z
+release: 2.0
+user: u8
+device: Test emulator
+crashed: yes
+
+HttpError: GET /items/10026?session=10026 HTTP 503
+ at shop.Rest.execute(Source.kt:47)
+
+=== report r478612043 ===
+time: 2025-02-14T09:38:00Z
+release: 2.0
+user: u2
+device: Test emulator
+crashed: yes
+
+DecodeError: bad tile
+0   Atlas  0x10038 Atlas.Tile.decode + 59
+1   Atlas  0x2222 Atlas.Map.draw + 20
+
+=== report r111326169 ===
+time: 2025-02-14T09:37:00Z
+release: 2.0
+user: u1
+device: Test emulator
+crashed: yes
+
+TypeError: invalid pulse
+at pulse (app.js:58:8)
+at chart (ui.js:30:7)
+
+=== report r173832604 ===
+time: 2025-02-14T09:24:00Z
+release: 2.0
+device: Test emulator
+crashed: no
+
+BadInput: invalid amount
+ at shop.Tax.compute(Source.kt:45)
+
+=== report r124979745 ===
+time: 2025-02-14T09:23:00Z
+release: 2.0
+user: u5
+device: Test emulator
+crashed: yes
+
+NetworkError: timeout
+ at shop.Card.authorize(Source.kt:44)
+ at shop.Basket.submit(Source.kt:44)
+
+=== report r775408071 ===
+time: 2025-02-14T09:36:00Z
+release: 2.0
+device: Test emulator
+crashed: no
+
+SecurityException: denied
+ at clinic.Record.read(Source.kt:57)
+ at clinic.Detail.show(Source.kt:57)
+
+=== report r943023481 ===
+time: 2025-02-14T09:40:00Z
+release: 2.0
+user: u4
+device: Test emulator
+crashed: yes
+
+WrapperException: job failed
+ at runtime.Queue.run(Q.java:8)
+Caused by: InnerException
+ at runtime.Job.call(J.java:4)
+Caused by: RouteError: no path
+ at nav.Graph.solve(Source.kt:61)
+ at nav.Planner.search(Source.kt:61)
+
+=== report r295863642 ===
+time: 2025-02-14T09:42:00Z
+release: 2.0
+device: Test emulator
+crashed: no
+
+IOError: missing voice
+File "voice.py", line 63, in speak
+
+=== report r464167278 ===
+time: 2025-02-14T09:31:00Z
+release: 2.0
+user: u4
+device: Test emulator
+crashed: yes
+
+Error: failed to load limits
+ at bank.Net.request(Source.kt:52)
+
+=== report r571100101 ===
+time: 2025-02-14T09:34:00Z
+release: 2.0
+user: u7
+device: Test emulator
+crashed: yes
+
+WrapperException: job failed
+ at runtime.Queue.run(Q.java:8)
+Caused by: InnerException
+ at runtime.Job.call(J.java:4)
+Caused by: IndexError: index 10034 invalid
+ at clinic.Day.bind(Source.kt:55)
+ at clinic.Calendar.open(Source.kt:55)
+
+=== report r619647352 ===
+time: 2025-02-14T09:25:00Z
+release: 2.0
+user: u7
+device: Test emulator
+crashed: yes
+
+HttpError: GET /items/10025?session=10025 HTTP 503
+ at shop.Rest.execute(Source.kt:46)
+
+=== report r329587562 ===
+time: 2025-02-14T09:22:00Z
+release: 2.0
+user: u4
+device: Test emulator
+crashed: yes
+
+NetworkError: timeout
+ at shop.Stock.reserve(Source.kt:43)
+ at shop.Basket.submit(Source.kt:43)
+
+=== report r705414371 ===
+time: 2025-02-14T09:27:00Z
+release: 2.0
+user: u0
+device: Test emulator
+crashed: no
+
+IllegalStateException
+ at bank.Checks.validate(Source.kt:48)
+ at bank.Pin.verify(Source.kt:48)
+
+=== report r950851958 ===
+time: 2025-02-14T09:39:00Z
+release: 2.0
+user: u3
+device: Test emulator
+crashed: no
+
+PermissionError: location disabled
+ at nav.Sensor.start(Source.kt:60)
+ at nav.Map.locate(Source.kt:60)
+
+=== report r843776544 ===
+time: 2025-02-14T09:33:00Z
+release: 2.0
+user: u6
+device: Test emulator
+crashed: no
+
+WrapperException: job failed
+ at runtime.Queue.run(Q.java:8)
+Caused by: InnerException
+ at runtime.Job.call(J.java:4)
+Caused by: ArithmeticException: overflow
+ at clinic.Dose.calculate(Source.kt:54)
+ at clinic.Editor.save(Source.kt:54)
+
+=== report r934471331 ===
+time: 2025-02-14T09:41:00Z
+release: 2.0
+user: u5
+device: Test emulator
+crashed: yes
+
+WrapperException: job failed
+ at runtime.Queue.run(Q.java:8)
+Caused by: InnerException
+ at runtime.Job.call(J.java:4)
+Caused by: RouteError: no path
+ at nav.Graph.solve(Source.kt:62)
+ at nav.Planner.search(Source.kt:62)
+
+=== report r535928515 ===
+time: 2025-02-14T09:29:00Z
+release: 2.0
+user: u2
+device: Test emulator
+crashed: yes
+
+ConnectionError: timeout
+ at bank.Client.fetch(Source.kt:50)
+ at bank.Card.refresh(Source.kt:50)

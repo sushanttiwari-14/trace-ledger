@@ -1,0 +1,223 @@
+=== report r810578603 ===
+time: 2025-02-07T09:05:00Z
+release: 1.0
+user: u5
+device: Test emulator
+crashed: yes
+
+IllegalStateException
+ at bank.Checks.validate(Source.kt:26)
+ at bank.Pin.verify(Source.kt:26)
+
+=== report r316907365 ===
+time: 2025-02-07T09:15:00Z
+release: 1.0
+user: u6
+device: Test emulator
+crashed: no
+
+RangeError: negative interval
+sleep@health.js:36:5
+update@health.js:7:3
+
+=== report r506018465 ===
+time: 2025-02-07T09:09:00Z
+release: 1.0
+user: u0
+device: Test emulator
+crashed: no
+
+ConnectionError: timeout
+ at bank.Client.fetch(Source.kt:30)
+ at bank.Card.refresh(Source.kt:30)
+
+=== report r868053572 ===
+time: 2025-02-07T09:02:00Z
+release: 1.0
+user: u2
+device: Test emulator
+crashed: yes
+
+NetworkError: timeout
+ at shop.Card.authorize(Source.kt:23)
+ at shop.Basket.submit(Source.kt:23)
+
+=== report r881979115 ===
+time: 2025-02-07T09:07:00Z
+release: 1.0
+user: u7
+device: Test emulator
+crashed: yes
+
+IllegalStateException
+ at bank.Checks.validate(Source.kt:28)
+ at bank.Transfer.validateRecipient(Source.kt:28)
+
+=== report r513489653 ===
+time: 2025-02-07T09:06:00Z
+release: 1.0
+device: Test emulator
+crashed: no
+
+IllegalStateException
+ at bank.Checks.validate(Source.kt:27)
+ at bank.Pin.verify(Source.kt:27)
+
+=== report r975780732 ===
+time: 2025-02-07T09:03:00Z
+release: 1.0
+user: u3
+device: Test emulator
+crashed: no
+
+BadInput: invalid amount
+ at shop.Tax.compute(Source.kt:24)
+
+=== report r863626390 ===
+time: 2025-02-07T09:16:00Z
+release: 1.0
+user: u7
+device: Test emulator
+crashed: yes
+
+RangeError: negative interval
+sleep@health.js:37:5
+update@health.js:7:3
+
+=== report r396956990 ===
+time: 2025-02-07T09:08:00Z
+release: 1.0
+user: u8
+device: Test emulator
+crashed: yes
+
+FormatException: invalid balance 10008
+ at bank.v1.Book.decode(Source.kt:29)
+ at bank.History.refresh(Source.kt:29)
+ at bank.Home.start(Source.kt:29)
+
+=== report r240145030 ===
+time: 2025-02-07T09:01:00Z
+release: 1.0
+user: u1
+device: Test emulator
+crashed: yes
+
+NetworkError: timeout
+ at shop.Stock.reserve(Source.kt:22)
+ at shop.Basket.submit(Source.kt:22)
+
+=== report r304121578 ===
+time: 2025-02-07T09:20:00Z
+release: 1.0
+user: u2
+device: Test emulator
+crashed: yes
+
+CalibrationError: bad heading
+ at nav.Compass.read(Source.kt:41)
+ at nav.Hud.draw(Source.kt:41)
+
+=== report r310326358 ===
+time: 2025-02-07T09:10:00Z
+release: 1.0
+user: u1
+device: Test emulator
+crashed: yes
+
+Error: failed to load rates
+ at bank.Net.request(Source.kt:31)
+
+=== report r421524226 ===
+time: 2025-02-07T09:12:00Z
+release: 1.0
+device: Test emulator
+crashed: no
+
+ArithmeticException: overflow
+ at clinic.Dose.calculate(Source.kt:33)
+ at clinic.Editor.save(Source.kt:33)
+
+=== report r441182847 ===
+time: 2025-02-07T09:17:00Z
+release: 1.0
+user: u8
+device: Test emulator
+crashed: yes
+
+DecodeError: bad tile
+0   Atlas  0x10017 Atlas.Tile.decode + 38
+1   Atlas  0x2222 Atlas.Map.draw + 20
+
+=== report r220213017 ===
+time: 2025-02-07T09:19:00Z
+release: 1.0
+user: u1
+device: Test emulator
+crashed: yes
+
+IOError: missing voice
+File "voice.py", line 40, in speak
+
+=== report r330670235 ===
+time: 2025-02-07T09:13:00Z
+release: 1.0
+user: u4
+device: Test emulator
+crashed: yes
+
+IndexError: index 10013 invalid
+ at clinic.Day.bind(Source.kt:34)
+ at clinic.Calendar.open(Source.kt:34)
+
+=== report r186878710 ===
+time: 2025-02-07T09:11:00Z
+release: 1.0
+user: u2
+device: Test emulator
+crashed: yes
+
+Error: failed to load rates
+ at bank.Net.request(Source.kt:32)
+
+=== report r190892709 ===
+time: 2025-02-07T09:21:00Z
+release: 1.0
+user: u3
+device: Test emulator
+crashed: no
+
+CalibrationError: bad heading
+ at nav.Compass.read(Source.kt:42)
+ at nav.Hud.draw(Source.kt:42)
+
+=== report r191215931 ===
+time: 2025-02-07T09:04:00Z
+release: 1.0
+user: u4
+device: Test emulator
+crashed: yes
+
+HttpError: GET /items/10004?session=10004 HTTP 404
+ at shop.Rest.execute(Source.kt:25)
+
+=== report r293632788 ===
+time: 2025-02-07T09:14:00Z
+release: 1.0
+user: u5
+device: Test emulator
+crashed: yes
+
+TypeError: invalid pulse
+at pulse (app.js:35:8)
+at chart (ui.js:30:7)
+
+=== report r304731956 ===
+time: 2025-02-07T09:18:00Z
+release: 1.0
+device: Test emulator
+crashed: no
+
+RouteError: no path
+ at nav.Graph.solve(Source.kt:39)
+ at nav.Planner.search(Source.kt:39)
