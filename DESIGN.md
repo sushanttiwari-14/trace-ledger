@@ -1,27 +1,36 @@
 # Trace Ledger design
 
-## When do two failures belong together?
+## Which reports share a cause?
 
-A fixed stack depth forces a bad compromise. On the 500 development examples, outer exception plus first function made 426 wrong joins and missed 884 pairs. Four functions cut wrong joins to 72 but missed 1,642 pairs. Even all frames missed 2,130. The labelled data contains both shared helpers serving different features and one failure reached through multiple paths.
+A fixed stack depth makes two mistakes. Shared infrastructure hides distinct failures, while small changes in the call path split a single bug. On the supplied 500 labelled reports, outer exception plus first function made 426 wrong joins and missed 884 pairs. Using every function eliminated wrong joins but missed 2,130 pairs.
 
-I separate evidence into four parts. Take the deepest explicit cause, normalize changing values in its first message line, retain HTTP status and operation separately, and collect up to ten distinct functions in order from inner to outer. Exclude common platform and library prefixes when other calls exist. Ignoring line offsets and repeated calls reduces release and recursion noise. The fallback uses platform calls or a few original lines.
+I use the deepest explicit cause and the innermost stack with application calls, falling back to library frames or trace text. This lets an outer wrapper change without changing a useful inner path. I retain ten distinct functions in order, ignoring source offsets and repetition. Prefix filtering is approximate. Numeric values, UUIDs and query strings are noisy, but HTTP status, method, route and action-object phrases such as “load profile” can distinguish operations.
 
-Exact signatures reuse their first assignment. Otherwise require equal cause and operation. With identical calls, accept message similarity of at least 0.65 on the first 160 characters using Python SequenceMatcher. With equal messages, check for matching failing class and caller, a shared leading pair on short paths, or two shared functions and at least 0.65 ordered similarity for nonempty messages. For two message-free paths with callers, an identical first function also qualifies. That last rule risks merging failures in shared helpers. Normalizing numbers can erase meaningful non-HTTP codes.
+An exact signature reuses its issue. Otherwise candidates must share cause, operation and a call. Identical paths allow similar messages. Equal messages permit changes supported by shared leading calls, the failing class and caller, or two overlapping calls in a similar sequence. A short rename can retain one distinctive caller with the same nonempty message. For message-free paths a matching non-generic failure function with callers can suffice. A shared validator alone cannot.
 
-The first variant split database writes across insert and update, missing 137 pairs. Requiring agreement on class, direct caller and nonempty message for those variants recovered them. The resulting matcher joined 6,922 correct pairs with zero wrong or missed on this sample. All 14 labels of size five or smaller were intact and uncontaminated. These rules were tuned here. Replaying week one checks order sensitivity in one context, not transfer to other apps.
+I compared SequenceMatcher cutoffs on the first 160 message characters and on ordered calls with `python evaluate.py --sweep`.
+
+| Cutoff | Wrong pairs | Missed pairs |
+|---|---:|---:|
+| 0.50 | 0 | 0 |
+| 0.65 | 0 | 0 |
+| 0.75 | 0 | 28 |
+| 0.85 | 0 | 87 |
+
+I kept 0.65 as the stricter tested choice retaining all 6,922 pairs. The separate 18-report transit fixture exposed nine wrong and two missed pairs in the previous matcher. Operation checks, caller checks and wrapper handling reduced both to zero across 30 shuffles. Both datasets informed development. Similar operations, numeric error codes and obfuscated calls remain risks.
 
 ## Which issue comes first?
 
-Sort by this import's distinct known users, then distinct users with a crash, then reports, then ascending issue ID. Repeated crashes from one person cannot displace two affected people. Missing IDs count only toward volume, putting active anonymous issues ahead of quiet ones. The lifecycle test shows an anonymous new issue outranking an inactive known one. This favors reach over severity. We have no session denominators or evidence to price a crash against a caught error.
+Rank by distinct known users in the selected import, then distinct users experiencing a crash, then reports, then ascending ID. Lifetime volume buries new regressions. Crash count alone lets one device dominate. The ranking test puts two people with caught errors above a single repeat crasher. Reports without IDs count toward volume only, so anonymous active issues precede quiet ones. Reach can outweigh severity because there is no reliable cost or session denominator.
 
-## How does identity survive change?
+## How does identity survive releases?
 
-SQLite allocates a permanent number separate from the signature. Compare new variants only to founders with compatible cause and operation. A unique qualifying founder wins. Store the reason, exemplar and exact alias in the same transaction. Weak matches cannot gradually pull two old groups together. Ambiguity starts a new group, making order-dependent splits possible. The synthetic rename test retains identity through two stable callers and a wrapper. A complete rewrite without anchors may split.
+SQLite allocates permanent IDs independently of match keys. Preserve exact aliases and compare against the founder and up to two additional paths that agree directly with it. A single qualifying issue wins. Multiple candidates create a separate issue. This trades some order-dependent splits for protection against chains that merge old groups. A complete rename without anchors may still split. Store the matched example and rule for inspection.
 
-Compute status from import presence, independent of timestamps and release boundaries. Count lifetime users directly because weekly sets overlap. One writer checks a changing revision under lock. Concurrent retries cannot advance twice. The trade-off is a reload to recover a lost response.
+A transaction and revision check protect retries. Use import presence for lifecycle because releases overlap. Compute distinct lifetime users across reports because people recur. Tests exercise a return after a quiet week, rollback and competing writers.
 
-## What fails at 1,000×?
+## What breaks at 1,000×?
 
-A weekly upload would exceed 11 GB, hitting the 256 MiB request limit before matching starts. Four exports would approach 53 GB raw. Even locally an unindexed exemplar reference made reset exceed six seconds. Indexing it brought reset to 0.248 seconds. Rebuilding signature maps, scanning common cause buckets, aggregating distinct users and rendering every issue would become expensive.
+Uploads above 11 GB hit the 256 MiB limit first. Four weeks approach 53 GB raw. Hot caller lists, rebuilding signature indexes, scanning historical users and rendering every issue then dominate. A shared-validator stress case took 0.425 seconds for 1,000 callers. Excluding a generic leading function as a sole lookup key when callers exist reduced it to 0.006 seconds locally. Other common frames can still cause quadratic comparisons.
 
-Stage resumable chunks, move trace bodies to compressed storage, index signatures and distinctive caller postings, and materialize weekly counts and issue-user memberships. Page the issue list on the server. Publish a completed week atomically. Measure candidate recall before limiting popular buckets. Extra workers alone would still contend on SQLite's writer.
+Stage resumable chunks and publish completed weeks atomically. Compress traces separately, index distinctive callers on disk, materialize issue-user memberships and weekly counts, and page the list. Measure candidate recall before limiting common buckets. More workers alone would still contend for one SQLite writer.
