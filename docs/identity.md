@@ -27,3 +27,18 @@ An independent package-move regression test exposed a candidate lookup defect af
 The new labels distinguish machine-specific start failures behind a shared guard, database operations and two print producers. Some reports lose the very caller that distinguishes the machine, making those individual labels ambiguous from trace evidence alone. Other cases include recursive Dart scheduling, JavaScript rack operations, native painting and Python shift parsing. Each week adds one identical duplicate and one malformed block. The author knew earlier results, but generated labels from scenarios before running Foundry. These are synthetic tests with repeated templates and few independent faults.
 
 [First Foundry result](foundry-first.json) for 145 accepted reports and 14 faults yielded 22 issues, seven exact recoveries, seven fragmented faults and one contaminated issue. Of 709 gold pairs, 544 were recovered, 165 missed and one unrelated pair joined. Precision was 99.82%, recall 76.73% and F1 86.76%. Cross-release recovery was 365/509. Strict lifecycle hits were 39/53 gold and 39/68 predicted. All 100 permutations agreed on IDs and partitions. The unshuffled trial took 74 ms with 231,611 traced peak bytes. Reproduce with `python identity_eval.py tests/fixtures/foundry`.
+
+## Desktop release regression checks
+
+Matcher 37b023b was frozen before the external evaluation. Expedition and Foundry informed development in this round. Keep their first scores above for historical context. The current scores below measure regression coverage only.
+
+| Fixture | First F1 | Current F1 | Correct / wrong / missed pairs | Exact faults | Cross-release pairs | Strict hits / gold / predicted |
+|---|---:|---:|---|---|---|---|
+| [Expedition](expedition-regression.json) | 75.60% | 98.40% | 492 / 0 / 16 | 11/13 | 364/380 | 45 / 48 / 51 |
+| [Foundry](foundry-regression.json) | 86.76% | 96.20% | 658 / 1 / 51 | 10/14 | 479/509 | 45 / 53 / 61 |
+
+Both preserved the entire partition and numeric IDs in 100/100 permutations. Run the commands above from the current checkout for these results. Use 5839708 for the original Expedition matcher and 8f6b57c for the original Foundry matcher, with the respective fixtures and evaluator from this checkout.
+
+The first attempt to recognize Python source-file moves raised Expedition incorrect joins from 91 to 130. The JVM same-class rule was treating distinct Python functions in a module as renames. The revised matcher requires the same Python function when comparing two Python failure sites. A file move still needs a shared caller and descriptive message. Single-caller matches with completely renamed operations remain unsafe. Missing callers can make separate faults indistinguishable.
+
+Other changes require matching method, route, status and leading calls for shortened HTTP stacks. For a relocated helper, require the same local helper symbol and a non-generic caller with a descriptive message. For a rewritten failure site, two distinct ordered class and method symbols must survive relocation and the descriptive message must match without numeric placeholders. Generic dispatchers do not count toward this pair. These rules retain the cause and operation gates and the ambiguity policy.

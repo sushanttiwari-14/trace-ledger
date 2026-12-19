@@ -42,3 +42,19 @@ class Continuity(TestCase):
         a, b, c, d = new.splitlines()
         self.check(old, "\n".join([a, b, d, c]), False)
         self.check(old, new.replace("outside", "inside"), False)
+
+
+class RegressionBudgets(TestCase):
+    def test_weekly_pair_errors(self):
+        from field_eval import ROOT, run
+
+        for folder, wrong_limit, missed_limit in [
+            ("field", 0, 0),
+            ("holdout/exports", 0, 0),
+            ("expedition", 0, 16),
+            ("foundry", 1, 51),
+        ]:
+            with self.subTest(fixture=folder):
+                wrong, missed = run(ROOT.parent / folder)
+                self.assertLessEqual(wrong, wrong_limit)
+                self.assertLessEqual(missed, missed_limit)
