@@ -12,7 +12,7 @@ Review weekly mobile crash exports on your own machine. Trace Ledger ranks issue
 
 ## Reviewer quick start
 
-Tested on macOS 26.7 (Apple Silicon), Python 3.9.6 and Chrome. Install Python 3.9 or later with pip and SQLite, and Git. Use a current supported Python for a new environment. In Terminal, with access to this repository, run
+Tested on macOS 26.7 (Apple Silicon), Python 3.9.6 and Chrome. Responsive checks also ran in desktop Safari 27, Playwright Firefox and WebKit. Install Python 3.9 or later with pip and SQLite, and Git. Use a current supported Python for a new environment. In Terminal, with access to this repository, run
 
 ```sh
 git clone https://github.com/sushanttiwari-14/trace-ledger.git
@@ -84,7 +84,7 @@ One local run peaked at 42.4 MiB RSS with 16.9 ms warm overview p95 across 30 qu
 
 The fixture and labels were frozen in `452c5c4` before the matcher changes in `c9c8c9a`. To reproduce the first row, run the current field evaluator with the code from the fixture commit in a separate directory. The same author designed both the tests and matcher around known risks. Treat this result as regression evidence, not an unbiased estimate for new apps.
 
-### Optional Chrome regression suite
+### Optional browser regression suite
 
 Install Chrome and Node.js 22 or later, activate the Python environment and put the four exports in `data/`. Run these commands from the repository root.
 
@@ -92,6 +92,16 @@ Install Chrome and Node.js 22 or later, activate the Python environment and put 
 npm install --prefix tests --no-save playwright@1.66.1 axe-core@4.14.1
 python -m tests.browser
 ```
+
+Chrome is the default. To repeat the suite with Playwright’s Firefox and WebKit builds, run each separately.
+
+```sh
+tests/node_modules/.bin/playwright install firefox webkit
+BROWSER_ENGINE=firefox python -m tests.browser
+BROWSER_ENGINE=webkit python -m tests.browser
+```
+
+WebKit runs separately from the Safari app. The copy tests overwrite the clipboard with a test issue ID and trace. Chrome checks the clipboard contents directly. Firefox and WebKit verify the text passed to a successful clipboard write.
 
 The suite starts a temporary local server on an allocated port and uses a disposable database. It checks imports, ranking details, filters, tooltips, comparisons, pagination, keyboard navigation, accessibility, responsive layouts, historical snapshots, reset and re-import. It checks the first import, issue list, detail, comparison, reset and upload views at 33 viewport sizes from 280 to 3440 pixels wide, including landscape phones. The normal app needs no Node.js installation.
 
@@ -104,4 +114,4 @@ The suite starts a temporary local server on an allocated port and uses a dispos
 
 ## AI assistance
 
-OpenAI Codex used the supplied research, existing baselines and assignment to develop the matcher, implement the application, write and run tests, automate Chrome checks, record the demonstration and draft documentation. The labelled examples and authored regression cases informed rule selection. OpenAI image generation provided the decorative first-run artwork. The silent Chrome recording ends with actual evaluator output. No model runs during import or review.
+OpenAI Codex used the supplied research, existing baselines and assignment to develop the matcher, implement the application, write and run tests, automate browser checks, record the demonstration and draft documentation. The labelled examples and authored regression cases informed rule selection. OpenAI image generation provided the decorative first-run artwork. The silent Chrome recording ends with actual evaluator output. No model runs during import or review.

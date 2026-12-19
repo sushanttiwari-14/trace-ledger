@@ -1,4 +1,4 @@
-"""Serve a private temporary history for Chrome tests, never the user's data."""
+"""Serve a private temporary history for browser tests, never the user's data."""
 
 import subprocess
 import tempfile

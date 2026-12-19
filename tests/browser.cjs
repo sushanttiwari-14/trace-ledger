@@ -1,18 +1,36 @@
 const layout = require("./layout.cjs");
-const { chromium } = require("playwright"),
+const { chromium, firefox, webkit } = require("playwright"),
   assert = require("node:assert");
 (async () => {
-  const browser = await chromium.launch({ channel: "chrome" }),
+  const engine = process.env.BROWSER_ENGINE || "chrome";
+  const engines = new Map([
+    ["chrome", chromium],
+    ["firefox", firefox],
+    ["webkit", webkit],
+  ]);
+  assert.ok(
+    engines.has(engine),
+    "BROWSER_ENGINE must be chrome, firefox or webkit",
+  );
+  const browser = await engines
+      .get(engine)
+      .launch(
+        engine === "chrome"
+          ? { channel: "chrome" }
+          : { executablePath: process.env.BROWSER_PATH },
+      ),
     p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  p.setDefaultTimeout(7000);
+  console.log(engine, browser.version());
+  p.setDefaultTimeout(10000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   const click = (s) => p.click(s),
     wait = (s) => p.waitForSelector(s),
     url = process.argv[2];
-  await p
-    .context()
-    .grantPermissions(["clipboard-read", "clipboard-write"], { origin: url });
+  if (engine === "chrome")
+    await p
+      .context()
+      .grantPermissions(["clipboard-read", "clipboard-write"], { origin: url });
   await p.goto(url);
   async function reset() {
     await click(".storage");
@@ -100,6 +118,17 @@ const { chromium } = require("playwright"),
       await wait(".event[aria-current=true]");
       const selected = await p.innerText(".event[aria-current=true] b");
       assert.ok((await p.innerText(".selection")).includes(selected));
+      // Firefox and WebKit require user interaction for clipboard reads.
+      // Record successful native writes without prompting for paste access.
+      if (engine !== "chrome")
+        await p.evaluate(() => {
+          const clipboard = navigator.clipboard;
+          const write = clipboard.writeText.bind(clipboard);
+          clipboard.writeText = async (value) => {
+            await write(value);
+            window.lastCopy = value;
+          };
+        });
       for (const type of ["id", "trace"]) {
         const expected =
           type === "id"
@@ -110,7 +139,9 @@ const { chromium } = require("playwright"),
         await click("[data-copy=" + type + "]");
         await wait("[data-copy=" + type + ']:has-text("Copied")');
         assert.equal(
-          await p.evaluate(() => navigator.clipboard.readText()),
+          engine === "chrome"
+            ? await p.evaluate(() => navigator.clipboard.readText())
+            : await p.evaluate(() => window.lastCopy),
           expected,
         );
       }
