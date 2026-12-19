@@ -19,6 +19,8 @@ Import weekly files in sequence. Wait for the import receipt before closing. Cho
 
 Desktop uses `.trace-ledger/desktop.sqlite` under the current user's home directory. The source installation defaults to a separate `.trace-ledger/history.sqlite`. An explicitly configured `LEDGER_DB` overrides both defaults. Protect these files like the original reports. Other programs on the same computer can reach the loopback server while it runs. Avoid shared computers for sensitive exports.
 
+Version 1.1 rebuilds the signature index on first launch. It preserves existing assignments. Version 1.0 cannot reopen upgraded history. Quit the app and back up the database first if you might downgrade.
+
 To update, quit and replace the application or extracted folder. Removing the program leaves the history file in place. To start a new dataset, use **Local Storage → Reset history** in the workspace. This clears the currently selected database.
 
 ## Build and verify

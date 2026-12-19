@@ -14,9 +14,9 @@ Review weekly mobile crash exports on your own machine. Trace Ledger ranks issue
 
 ## Desktop download
 
-[Apple Silicon Mac](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.0.0/Trace-Ledger-macOS-arm64.zip) · [Windows x64](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.0.0/Trace-Ledger-Windows-x64.zip) · [Checksums](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.0.0/SHA256SUMS.txt)
+[Apple Silicon Mac](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.0/Trace-Ledger-macOS-arm64.zip) · [Windows x64](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.0/Trace-Ledger-Windows-x64.zip) · [Checksums](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.0/SHA256SUMS.txt)
 
-Extract the ZIP and open Trace Ledger. The included local server opens the workspace in your browser. Quit from the launcher. No separate Python installation is needed. Desktop history is separate from the source installation by default. The Mac build is ad hoc signed without notarization and Windows has no publisher signature. If your system blocks startup, use the source instructions below. [Desktop guide](docs/desktop.md)
+For upgrades, read the [history compatibility note](docs/desktop.md#local-data) first. Extract the ZIP and open Trace Ledger. The included local server opens the workspace in your browser. Quit from the launcher. No separate Python installation is needed. Desktop history is separate from the source installation by default. The Mac build is ad hoc signed without notarization and Windows has no publisher signature. If your system blocks startup, use the source instructions below. [Desktop guide](docs/desktop.md)
 
 The four official weeks yielded **24,410 accepted reports and 42 predicted issues**. Pairwise F1 was 100% on the 500 labelled reports. The separate [SlowOps evaluation](docs/slowops.md) exposed a weakness on deep, shared reporting paths. [Identity results](docs/identity.md) · [Experiments and parser coverage](docs/engineering.md)
 
@@ -105,9 +105,18 @@ After freezing the matcher in `eb574f4`, I generated and committed [four new syn
 
 Expedition scored 75.60% F1 at 5839708. A separate unit test exposed a candidate lookup gap for simultaneous package and method changes. After that fix, Foundry was authored and committed before scoring the second matcher. It recovered 544 of 709 pairs with one incorrect join. Seven of 14 faults fragmented. All 100 within-week shuffles preserved both membership and IDs. See [the first results and limitations](docs/identity.md). Neither fixture measures performance on private apps.
 
-Both sets now serve as regression checks. The desktop matcher scored 98.40% on Expedition and 96.20% on Foundry. On 214 real JetBrains slow-operation reports, the first external run scored 5.54% F1. A subsequent safeguard improved that sample to 25.97% with substantial over-grouping remaining. See [the external protocol](docs/slowops.md) for scope and reproduction.
+Both sets now serve as regression checks. Version 1.1 scored 98.40% on Expedition and 96.20% on Foundry.
 
-The frozen release was also compared with [628 Eclipse incidents](docs/final-evaluation.md). Pairwise agreement with pre-existing fingerprints was 9.47% F1, versus 9.29% for the previous release candidate. These fingerprints are proxy labels. They can disagree even on identical input stacks. Both external tests expose over-grouping risks on desktop telemetry.
+### External evaluation
+
+| Dataset | Reports | Previous F1 | Version 1.1 F1 |
+|---|---:|---:|---:|
+| JetBrains SlowOps, original | 214 | 25.97% | 75.85% |
+| JetBrains SlowOps, additional | 769 | 42.06% | 42.18% |
+| Eclipse fingerprint agreement, original | 628 | 9.47% | 53.26% |
+| Eclipse fingerprint agreement, additional | 640 | 9.50% | 39.70% |
+
+The original cohorts informed development. On the additional SlowOps records, precision rose from 36.58% to 96.52% while recall fell from 49.48% to 26.99%. Expect fewer unrelated joins and more fragmented issues on similar workloads. Eclipse keys measure agreement with another grouping system. Neither desktop dataset estimates mobile accuracy. [Failure analysis](docs/deep-paths.md) · [Disjoint evaluation](docs/validation.md)
 
 ### Optional browser regression suite
 
@@ -139,4 +148,4 @@ The suite starts a temporary local server on an allocated port and uses a dispos
 
 ## AI assistance
 
-OpenAI Codex used the supplied research, existing baselines and assignment to develop the matcher, implement the application, write and run tests, automate browser checks, record the demonstration and draft documentation. The labelled examples and authored regression cases informed rule selection. Codex also authored the separate synthetic holdout after the matcher was frozen. OpenAI image generation provided the decorative first-run artwork. The silent Chrome recording shows the earlier inspector and original evaluation results before the desktop release. No model runs during import or review.
+OpenAI Codex used the supplied research, existing baselines and assignment to develop the matcher, implement the application, write and run tests, automate browser checks, record the demonstration and draft documentation. The labelled examples and authored regression cases informed rule selection. Codex also authored the separate synthetic holdout after the matcher was frozen. OpenAI image generation provided the decorative first-run artwork. The silent Chrome recording shows the version 1.1 inspector and evaluation results. No model runs during import or review.
