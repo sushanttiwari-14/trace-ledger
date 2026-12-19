@@ -12,7 +12,13 @@ Review weekly mobile crash exports on your own machine. Trace Ledger ranks issue
 - Inspect the report that justified a match, compare call paths and browse every occurrence.
 - Revisit any import without rolling back later history.
 
-The four official weeks yielded **24,410 accepted reports and 42 predicted issues**. Pairwise F1 was 100% on the 500 labelled reports. On Foundry, a new synthetic test with 145 reports, F1 was 86.76%. [Evaluation details](docs/identity.md) · [Experiments and parser coverage](docs/engineering.md)
+## Desktop download
+
+[Apple Silicon Mac](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.0.0/Trace-Ledger-macOS-arm64.zip) · [Windows x64](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.0.0/Trace-Ledger-Windows-x64.zip) · [Checksums](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.0.0/SHA256SUMS.txt)
+
+Extract the ZIP and open Trace Ledger. The included local server opens the workspace in your browser. Quit from the launcher. No separate Python installation is needed. Desktop history is separate from the source installation by default. The Mac build is ad hoc signed without notarization and Windows has no publisher signature. If your system blocks startup, use the source instructions below. [Desktop guide](docs/desktop.md)
+
+The four official weeks yielded **24,410 accepted reports and 42 predicted issues**. Pairwise F1 was 100% on the 500 labelled reports. The separate [SlowOps evaluation](docs/slowops.md) exposed a weakness on deep, shared reporting paths. [Identity results](docs/identity.md) · [Experiments and parser coverage](docs/engineering.md)
 
 ## Reviewer quick start
 
@@ -37,7 +43,7 @@ For a quick walkthrough, drop [w1.txt](tests/fixtures/field/w1.txt) from the che
 
 1. Extract the [assignment ZIP](https://github.com/Inito-Team/hiring-assignments/raw/main/crash-report-categoriser/sample-data.zip). Place all five text files directly inside `data/` for the optional measurements below.
 2. Choose or drop `reports-week1.txt` and confirm. Review accepted, duplicate and invalid counts. Expand skipped reports for reasons and example line numbers.
-3. Open an issue. Select a week or browse all reports in pages of 50. Compare a matched report with its stored exemplar. A founder has no earlier match.
+3. Open an issue. Select a week or browse all reports in pages of 50. Expand **Compare traces** to see ordered shared calls and calls unique to each side of the alignment. The saved decision reflects import time. The comparison uses current normalization. A founder has no earlier match.
 4. Select a row or use the up and down arrows to update the inspector. On narrow screens use the Issues button to return. Import weeks 2, 3 and 4 individually in order. Review a historical week using the week selector. Press `/` to search by ID or title and filter by status or exception. Copy ID and Copy trace use the clipboard. The highlighted occurrence identifies the selected report. The chart groups that import’s reports into equal UTC intervals. Hover a bar to see its count. New means first appearance, Ongoing means present in consecutive imports, Back means returning after a gap, and Quiet means absent now.
 5. Use Local Storage in the header to reset and confirm before testing another app. This clears all history but leaves the ID sequence advancing so an old link cannot point to a different issue.
 
@@ -69,7 +75,7 @@ python identity_eval.py tests/fixtures/foundry
 python benchmark.py
 ```
 
-Unit tests use temporary databases. Two sample-dependent tests skip if their files are absent. The included [transit fixture](tests/fixtures/transit.json) exercises 18 synthetic reports across 11 issues and 30 orderings. The matcher tests require zero wrong or missed pairs. The stress command exercises high diversity, changing IDs and recursion without downloads. `evaluate.py` needs the supplied labelled sample. The macOS/Linux benchmark needs all five files and measures storage and matching separately from the browser.
+Unit tests use temporary databases. Two sample-dependent tests skip if their files are absent. The included [transit fixture](tests/fixtures/transit.json) exercises 18 synthetic reports across 11 issues and 30 orderings. The transit and official sample tests require zero wrong or missed pairs. Separate regression checks limit incorrect and missed pairs on each larger synthetic set. The stress command exercises high diversity, changing IDs and recursion without downloads. `evaluate.py` needs the supplied labelled sample. The macOS/Linux benchmark needs all five files and measures storage and matching separately from the browser.
 
 | Week | Added | Duplicate | Invalid | New | Ongoing | Back | Quiet | Disk import |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -95,9 +101,13 @@ The fixture and labels were frozen in `452c5c4` before the matcher changes in `c
 
 After freezing the matcher in `eb574f4`, I generated and committed [four new synthetic exports](tests/fixtures/holdout) before scoring. The first run grouped 346 reports from 48 simulated faults into 60 issues. It correctly joined 1,156 pairs, wrongly joined none and missed 71 (97.02% pairwise F1). Seven faults split. This set subsequently became a regression fixture. Ordered caller alignment now recovers all 1,227 pairs. The generator and matcher share an author, and the sample covers only three defect families.
 
-### Fresh synthetic evaluations
+### Historical synthetic evaluations
 
-Expedition scored 75.60% F1 at 5839708. A separate unit test exposed a candidate lookup gap for simultaneous package and method changes. After that fix, Foundry was authored and committed before scoring the final matcher. It recovered 544 of 709 pairs with one incorrect join. Seven of 14 faults fragmented. All 100 within-week shuffles preserved both membership and IDs. See [the first results and limitations](docs/identity.md). Neither fixture measures performance on private apps.
+Expedition scored 75.60% F1 at 5839708. A separate unit test exposed a candidate lookup gap for simultaneous package and method changes. After that fix, Foundry was authored and committed before scoring the second matcher. It recovered 544 of 709 pairs with one incorrect join. Seven of 14 faults fragmented. All 100 within-week shuffles preserved both membership and IDs. See [the first results and limitations](docs/identity.md). Neither fixture measures performance on private apps.
+
+Both sets now serve as regression checks. The desktop matcher scored 98.40% on Expedition and 96.20% on Foundry. On 214 real JetBrains slow-operation reports, the first external run scored 5.54% F1. A subsequent safeguard improved that sample to 25.97% with substantial over-grouping remaining. See [the external protocol](docs/slowops.md) for scope and reproduction.
+
+The frozen release was also compared with [628 Eclipse incidents](docs/final-evaluation.md). Pairwise agreement with pre-existing fingerprints was 9.47% F1, versus 9.29% for the previous release candidate. These fingerprints are proxy labels. They can disagree even on identical input stacks. Both external tests expose over-grouping risks on desktop telemetry.
 
 ### Optional browser regression suite
 
@@ -129,4 +139,4 @@ The suite starts a temporary local server on an allocated port and uses a dispos
 
 ## AI assistance
 
-OpenAI Codex used the supplied research, existing baselines and assignment to develop the matcher, implement the application, write and run tests, automate browser checks, record the demonstration and draft documentation. The labelled examples and authored regression cases informed rule selection. Codex also authored the separate synthetic holdout after the matcher was frozen. OpenAI image generation provided the decorative first-run artwork. The silent Chrome recording ends with actual evaluator output. No model runs during import or review.
+OpenAI Codex used the supplied research, existing baselines and assignment to develop the matcher, implement the application, write and run tests, automate browser checks, record the demonstration and draft documentation. The labelled examples and authored regression cases informed rule selection. Codex also authored the separate synthetic holdout after the matcher was frozen. OpenAI image generation provided the decorative first-run artwork. The silent Chrome recording shows the earlier inspector and original evaluation results before the desktop release. No model runs during import or review.
