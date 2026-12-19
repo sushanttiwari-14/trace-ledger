@@ -178,6 +178,14 @@ GENERIC = re.compile(
 )
 
 
+# A diagnostic sink observes failures from many independent features.
+# Without message or operation evidence only trust its complete stored path.
+DIAGNOSTIC = re.compile(
+    r"(?:^|\.)\w*(?:Logger|Reporter|CrashHandler|Metrics|Telemetry|Diagnostics|Monitor)\."
+    r"|\.(?:log|logError|reportError|recordException|captureException|assert\w*)$",
+    re.I,
+)
+
 DEFAULT_SIMILARITY = 0.65
 
 
@@ -266,6 +274,12 @@ def related(a, b, threshold=DEFAULT_SIMILARITY):
         return
     if f == g and m == n:
         return "Identical normalized signature"
+    if (
+        not operation
+        and (not m or not n)
+        and any(DIAGNOSTIC.search(top) or GENERIC.search(top) for top in (f[0], g[0]))
+    ):
+        return
     if f == g and SequenceMatcher(None, m[:160], n[:160]).ratio() >= threshold:
         return "Same call path and similar message"
     if m != n:
