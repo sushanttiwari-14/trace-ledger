@@ -1,0 +1,398 @@
+=== report f0005 ===
+time: 2025-02-08T01:22:00.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:13)
+    at floor.Lathe.start(Src.java:13)
+    at floor.Dispatch.run(Src.java:13)
+
+=== report f0006 ===
+time: 2025-02-08T01:22:01.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-1
+crashed: no
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:16)
+    at floor.Lathe.start(Src.java:16)
+    at floor.Dispatch.run(Src.java:16)
+
+=== report f0005 ===
+time: 2025-02-08T01:22:00.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:13)
+    at floor.Lathe.start(Src.java:13)
+    at floor.Dispatch.run(Src.java:13)
+
+=== report f0007 ===
+time: 2025-02-08T01:22:02.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-2
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:19)
+    at floor.Lathe.start(Src.java:19)
+    at floor.Dispatch.run(Src.java:19)
+
+=== report f0016 ===
+time: 2025-02-08T01:22:00.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:13)
+    at floor.Drill.start(Src.java:13)
+    at floor.Dispatch.run(Src.java:13)
+
+=== report f0017 ===
+time: 2025-02-08T01:22:01.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-1
+crashed: no
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:16)
+    at floor.Drill.start(Src.java:16)
+    at floor.Dispatch.run(Src.java:16)
+
+=== report f0018 ===
+time: 2025-02-08T01:22:02.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-2
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:19)
+    at floor.Drill.start(Src.java:19)
+    at floor.Dispatch.run(Src.java:19)
+
+=== report f0019 ===
+time: 2025-02-08T01:22:03.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: no
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:22)
+    at floor.Drill.start(Src.java:22)
+    at floor.Dispatch.run(Src.java:22)
+
+=== report f0037 ===
+time: 2025-02-08T01:22:00.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:13)
+    at floor.Mill.start(Src.java:13)
+    at floor.Dispatch.run(Src.java:13)
+
+=== report f0038 ===
+time: 2025-02-08T01:22:01.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-1
+crashed: no
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:16)
+    at floor.Mill.start(Src.java:16)
+    at floor.Dispatch.run(Src.java:16)
+
+=== report f0039 ===
+time: 2025-02-08T01:22:02.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-2
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: InterlockException: guard not engaged
+    at floor.Safety.check(Src.java:19)
+    at floor.Mill.start(Src.java:19)
+    at floor.Dispatch.run(Src.java:19)
+
+=== report f0044 ===
+time: 2025-02-08T01:22:00.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: ArithmeticException: division by zero
+    at oven.Probe.convert(Src.java:13)
+    at oven.Heater.read(Src.java:13)
+    at oven.Control.tick(Src.java:13)
+
+=== report f0045 ===
+time: 2025-02-08T01:22:01.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-1
+crashed: no
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: ArithmeticException: division by zero
+    at oven.Probe.convert(Src.java:16)
+    at oven.Heater.read(Src.java:16)
+    at oven.Control.tick(Src.java:16)
+
+=== report f0046 ===
+time: 2025-02-08T01:22:02.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-2
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: ArithmeticException: division by zero
+    at oven.Probe.convert(Src.java:19)
+    at oven.Heater.read(Src.java:19)
+    at oven.Control.tick(Src.java:19)
+
+=== report f0047 ===
+time: 2025-02-08T01:22:03.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: no
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: ArithmeticException: division by zero
+    at oven.Probe.convert(Src.java:22)
+    at oven.Heater.read(Src.java:22)
+    at oven.Control.tick(Src.java:22)
+
+=== report f0048 ===
+time: 2025-02-08T01:22:04.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-1
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: ArithmeticException: division by zero
+    at oven.Probe.convert(Src.java:25)
+
+=== report f0062 ===
+time: 2025-02-08T01:22:00.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: IOException: queue full
+    at print.Spool.add(Src.java:13)
+    at print.Manifest.emit(Src.java:13)
+
+=== report f0063 ===
+time: 2025-02-08T01:22:01.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-1
+crashed: no
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: IOException: queue full
+    at print.Spool.add(Src.java:16)
+    at print.Manifest.emit(Src.java:16)
+
+=== report f0064 ===
+time: 2025-02-08T01:22:02.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-2
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: IOException: queue full
+    at print.Spool.add(Src.java:19)
+    at print.Manifest.emit(Src.java:19)
+
+=== report f0065 ===
+time: 2025-02-08T01:22:03.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: no
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: IOException: queue full
+    at print.Spool.add(Src.java:22)
+    at print.Manifest.emit(Src.java:22)
+
+=== report f0076 ===
+time: 2025-02-08T01:22:00.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: SQLException: INSERT bins failed at row 812
+    at storage.Cursor.execute(Src.java:13)
+    at storage.Stock.commit(Src.java:13)
+
+=== report f0077 ===
+time: 2025-02-08T01:22:01.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-1
+crashed: no
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: SQLException: INSERT bins failed at row 813
+    at storage.Cursor.execute(Src.java:16)
+    at storage.Stock.commit(Src.java:16)
+
+=== report f0078 ===
+time: 2025-02-08T01:22:02.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-2
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: SQLException: INSERT bins failed at row 814
+    at storage.Cursor.execute(Src.java:19)
+    at storage.Stock.commit(Src.java:19)
+
+=== report f0079 ===
+time: 2025-02-08T01:22:03.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: no
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: SQLException: INSERT bins failed at row 815
+    at storage.Cursor.execute(Src.java:22)
+    at storage.Stock.commit(Src.java:22)
+
+=== report f0091 ===
+time: 2025-02-08T01:22:00.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: yes
+
+CompletionException: task failed
+    at jobs.Worker.await(Worker.java:89)
+Caused by: SQLException: DELETE bins failed at row 812
+    at storage.Cursor.execute(Src.java:13)
+    at storage.Stock.commit(Src.java:13)
+
+=== report f0098 ===
+time: 2025-02-08T01:22:00.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: yes
+
+TypeError: invalid pallet 812
+load@https://plant.example/rack.js:41:6
+commit@https://plant.example/store.js:2:4
+
+=== report f0099 ===
+time: 2025-02-08T01:22:01.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-1
+crashed: no
+
+TypeError: invalid pallet 813
+load@https://plant.example/rack.js:41:6
+commit@https://plant.example/store.js:2:4
+
+=== report f0100 ===
+time: 2025-02-08T01:22:02.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-2
+crashed: yes
+
+TypeError: invalid pallet 814
+load@https://plant.example/rack.js:41:6
+commit@https://plant.example/store.js:2:4
+
+=== report f0101 ===
+time: 2025-02-08T01:22:03.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: no
+
+TypeError: invalid pallet 815
+load@https://plant.example/rack.js:41:6
+commit@https://plant.example/store.js:2:4
+
+=== report f0118 ===
+time: 2025-02-08T01:22:00.001-03:00
+release: 2.1.1
+device: Console Ω
+crashed: yes
+
+SIGSEGV: invalid access
+0   Painter 0x0000ac31 Material.sample + 0
+1   Painter 0x0000ac77 Canvas.fill + 32
+
+=== report f0119 ===
+time: 2025-02-08T01:22:01.001-03:00
+release: 2.1.1
+device: Console Ω
+user: operator-1
+crashed: no
+
+SIGSEGV: invalid access
+0   Painter 0x0000ac31 Material.sample + 4
+1   Painter 0x0000ac77 Canvas.fill + 32
+
+=== report bad2 ===
+time: unknown
+release: 1
+device: Panel
+crashed: yes
+
+Failure
+

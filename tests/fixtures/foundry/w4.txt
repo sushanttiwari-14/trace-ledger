@@ -1,0 +1,524 @@
+=== report f0008 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:15)
+    at line.Lathe.start(Src.java:15)
+    at line.Automation.execute(Src.java:15)
+
+=== report f0009 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:18)
+    at line.Lathe.start(Src.java:18)
+    at line.Automation.execute(Src.java:18)
+
+=== report f0008 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:15)
+    at line.Lathe.start(Src.java:15)
+    at line.Automation.execute(Src.java:15)
+
+=== report f0010 ===
+time: 2025-02-22T01:22:02.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: yes
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:21)
+    at line.Lathe.start(Src.java:21)
+    at line.Automation.execute(Src.java:21)
+
+=== report f0011 ===
+time: 2025-02-22T01:22:03.001-03:00
+release: 3.2
+device: Console Ω
+crashed: no
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:24)
+    at line.Lathe.start(Src.java:24)
+    at line.Automation.execute(Src.java:24)
+
+=== report f0012 ===
+time: 2025-02-22T01:22:04.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: yes
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:27)
+
+=== report f0013 ===
+time: 2025-02-22T01:22:05.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: no
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:30)
+    at line.Lathe.start(Src.java:30)
+    at line.Automation.execute(Src.java:30)
+
+=== report f0024 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:15)
+    at line.Drill.start(Src.java:15)
+    at line.Automation.execute(Src.java:15)
+
+=== report f0028 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:15)
+    at line.Welder.start(Src.java:15)
+    at line.Automation.execute(Src.java:15)
+
+=== report f0029 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:18)
+    at line.Welder.start(Src.java:18)
+    at line.Automation.execute(Src.java:18)
+
+=== report f0030 ===
+time: 2025-02-22T01:22:02.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: yes
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:21)
+    at line.Welder.start(Src.java:21)
+    at line.Automation.execute(Src.java:21)
+
+=== report f0031 ===
+time: 2025-02-22T01:22:03.001-03:00
+release: 3.2
+device: Console Ω
+crashed: no
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:24)
+    at line.Welder.start(Src.java:24)
+    at line.Automation.execute(Src.java:24)
+
+=== report f0032 ===
+time: 2025-02-22T01:22:04.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: yes
+
+InterlockException: guard not engaged
+    at line.Safety.check(Src.java:27)
+
+=== report f0050 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+ArithmeticException: division by zero
+    at core.Thermometer.celsius(Src.java:15)
+    at core.Heater.read(Src.java:15)
+    at core.Control.tick(Src.java:15)
+
+=== report f0051 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+ArithmeticException: division by zero
+    at core.Thermometer.celsius(Src.java:18)
+    at core.Heater.read(Src.java:18)
+    at core.Control.tick(Src.java:18)
+
+=== report f0052 ===
+time: 2025-02-22T01:22:02.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: yes
+
+ArithmeticException: division by zero
+    at core.Thermometer.celsius(Src.java:21)
+    at core.Heater.read(Src.java:21)
+    at core.Control.tick(Src.java:21)
+
+=== report f0053 ===
+time: 2025-02-22T01:22:03.001-03:00
+release: 3.2
+device: Console Ω
+crashed: no
+
+ArithmeticException: division by zero
+    at core.Thermometer.celsius(Src.java:24)
+    at core.Heater.read(Src.java:24)
+    at core.Control.tick(Src.java:24)
+
+=== report f0061 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+IOException: queue full
+    at print.Spool.add(Src.java:15)
+    at print.Barcode.emit(Src.java:15)
+
+=== report f0071 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+IOException: queue full
+    at print.Spool.add(Src.java:15)
+    at print.Manifest.emit(Src.java:15)
+
+=== report f0072 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+IOException: queue full
+    at print.Spool.add(Src.java:18)
+    at print.Manifest.emit(Src.java:18)
+
+=== report f0073 ===
+time: 2025-02-22T01:22:02.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: yes
+
+IOException: queue full
+    at print.Spool.add(Src.java:21)
+    at print.Manifest.emit(Src.java:21)
+
+=== report f0084 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+SQLException: INSERT bins failed at row 836
+    at storage.Cursor.execute(Src.java:15)
+    at storage.Stock.commit(Src.java:15)
+
+=== report f0085 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+SQLException: INSERT bins failed at row 837
+    at storage.Cursor.execute(Src.java:18)
+    at storage.Stock.commit(Src.java:18)
+
+=== report f0086 ===
+time: 2025-02-22T01:22:02.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: yes
+
+SQLException: INSERT bins failed at row 838
+    at storage.Cursor.execute(Src.java:21)
+    at storage.Stock.commit(Src.java:21)
+
+=== report f0087 ===
+time: 2025-02-22T01:22:03.001-03:00
+release: 3.2
+device: Console Ω
+crashed: no
+
+SQLException: INSERT bins failed at row 839
+    at storage.Cursor.execute(Src.java:24)
+    at storage.Stock.commit(Src.java:24)
+
+=== report f0092 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+SQLException: DELETE bins failed at row 836
+    at storage.Cursor.execute(Src.java:15)
+    at storage.Stock.commit(Src.java:15)
+
+=== report f0093 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+SQLException: DELETE bins failed at row 837
+    at storage.Cursor.execute(Src.java:18)
+    at storage.Stock.commit(Src.java:18)
+
+=== report f0094 ===
+time: 2025-02-22T01:22:02.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: yes
+
+SQLException: DELETE bins failed at row 838
+    at storage.Cursor.execute(Src.java:21)
+    at storage.Stock.commit(Src.java:21)
+
+=== report f0095 ===
+time: 2025-02-22T01:22:03.001-03:00
+release: 3.2
+device: Console Ω
+crashed: no
+
+SQLException: DELETE bins failed at row 839
+    at storage.Cursor.execute(Src.java:24)
+    at storage.Stock.commit(Src.java:24)
+
+=== report f0096 ===
+time: 2025-02-22T01:22:04.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: yes
+
+SQLException: DELETE bins failed at row 840
+    at storage.Cursor.execute(Src.java:27)
+
+=== report f0105 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+TypeError: invalid pallet 836
+load@https://plant.example/rack.js:43:6
+commit@https://plant.example/store.js:2:4
+
+=== report f0106 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+TypeError: invalid pallet 837
+load@https://plant.example/rack.js:43:6
+commit@https://plant.example/store.js:2:4
+
+=== report f0110 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+TypeError: invalid pallet 836
+unload@https://plant.example/rack.js:43:6
+commit@https://plant.example/store.js:2:4
+
+=== report f0111 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+TypeError: invalid pallet 837
+unload@https://plant.example/rack.js:43:6
+commit@https://plant.example/store.js:2:4
+
+=== report f0112 ===
+time: 2025-02-22T01:22:02.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: yes
+
+TypeError: invalid pallet 838
+unload@https://plant.example/rack.js:43:6
+commit@https://plant.example/store.js:2:4
+
+=== report f0113 ===
+time: 2025-02-22T01:22:03.001-03:00
+release: 3.2
+device: Console Ω
+crashed: no
+
+TypeError: invalid pallet 839
+unload@https://plant.example/rack.js:43:6
+commit@https://plant.example/store.js:2:4
+
+=== report f0122 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+SIGSEGV: invalid access
+0   Painter 0x0000ac31 Material.sample + 0
+1   Painter 0x0000ac77 Canvas.fill + 32
+
+=== report f0123 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+SIGSEGV: invalid access
+0   Painter 0x0000ac31 Material.sample + 4
+1   Painter 0x0000ac77 Canvas.fill + 32
+
+=== report f0124 ===
+time: 2025-02-22T01:22:02.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: yes
+
+SIGSEGV: invalid access
+0   Painter 0x0000ac31 Material.sample + 8
+1   Painter 0x0000ac77 Canvas.fill + 32
+
+=== report f0131 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+StateError: cyclic dependency
+#0      Graph.visit (package:planner/graph.dart:15:8)
+#1      Plan.schedule (package:planner/plan.dart:99:2)
+
+=== report f0132 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+StateError: cyclic dependency
+#0      Graph.visit (package:planner/graph.dart:15:8)
+#0      Graph.visit (package:planner/graph.dart:15:8)
+#1      Plan.schedule (package:planner/plan.dart:99:2)
+
+=== report f0133 ===
+time: 2025-02-22T01:22:02.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: yes
+
+StateError: cyclic dependency
+#0      Graph.visit (package:planner/graph.dart:15:8)
+#0      Graph.visit (package:planner/graph.dart:15:8)
+#0      Graph.visit (package:planner/graph.dart:15:8)
+#1      Plan.schedule (package:planner/plan.dart:99:2)
+
+=== report f0139 ===
+time: 2025-02-22T01:22:00.001-03:00
+release: 3.2
+device: Console Ω
+crashed: yes
+
+ValueError: invalid shift
+  File "shift.py", line 5, in parse
+
+=== report f0140 ===
+time: 2025-02-22T01:22:01.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: no
+
+ValueError: invalid shift
+  File "shift.py", line 6, in parse
+
+=== report f0141 ===
+time: 2025-02-22T01:22:02.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: yes
+
+ValueError: invalid shift
+  File "shift.py", line 7, in parse
+
+=== report f0142 ===
+time: 2025-02-22T01:22:03.001-03:00
+release: 3.2
+device: Console Ω
+crashed: no
+
+ValueError: invalid shift
+  File "shift.py", line 8, in parse
+
+=== report f0143 ===
+time: 2025-02-22T01:22:04.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-1
+crashed: yes
+
+ValueError: invalid shift
+  File "shift.py", line 9, in parse
+
+=== report f0144 ===
+time: 2025-02-22T01:22:05.001-03:00
+release: 3.2
+device: Console Ω
+user: operator-2
+crashed: no
+
+ValueError: invalid shift
+  File "shift.py", line 10, in parse
+
+=== report bad4 ===
+time: unknown
+release: 1
+device: Panel
+crashed: yes
+
+Failure
+
