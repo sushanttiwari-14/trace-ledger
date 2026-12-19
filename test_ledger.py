@@ -212,6 +212,20 @@ class Ledger(unittest.TestCase):
             ledger.ingest(self.db, BytesIO(report(2)), "new")
         self.assertEqual(ledger.overview(self.db, 2)[1]["status"], "Ongoing")
 
+    def test_upgrade_discriminators_without_reassigning_history(self):
+        def coded(key, code):
+            return report(key).replace(b"failed 42", b"Error code " + code)
+
+        self.post(coded(1, b"1001"))
+        with self.db:
+            self.db.execute("pragma user_version=2")
+            self.db.execute("update signatures set s='[]'")
+        ledger.setup(self.db)
+        with self.db:
+            ledger.ingest(self.db, BytesIO(coded(2, b"1001") + coded(3, b"2002")), "next")
+        self.assertEqual(dict(self.db.execute("select id,i from reports")),
+                         {"1": 1, "2": 1, "3": 2})
+
     def test_reject_foreign_origin(self):
         self.assertEqual(
             app.test_client()

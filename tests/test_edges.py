@@ -64,3 +64,23 @@ class Edges(unittest.TestCase):
     def test_matching_domain_rename(self):
         t = "Error: timeout\nat shop.User{}(x)\nat shop.Profile.open(x)"
         self.pair(t.format("Client.fetch"), t.format("Service.load"), True)
+
+    def test_distinct_failure_contexts(self):
+        for left, right in [
+            ("Payment declined: card expired", "Payment declined: card stolen"),
+            ("Error code 1001", "Error code 2002"),
+            ("Cannot connect to billing", "Cannot connect to profile"),
+            ("fault_code=0xA1", "fault_code=0xB2"),
+        ]:
+            with self.subTest(left=left):
+                t = "Failure: {}\nat app.Network.request(Client.java:12)"
+                self.pair(t.format(left), t.format(right), False)
+
+    def test_changing_request_ids(self):
+        for message in [
+            "Payment declined: card expired",
+            "Cannot connect to billing",
+            "Error code 1001",
+        ]:
+            t = f"Failure: {message} request={{}}\nat app.Network.request(Client.java:12)"
+            self.pair(t.format(123), t.format(456), True)

@@ -70,12 +70,21 @@ def parse(lines):
     )
 
 
+def logical_lines(stream):
+    # Binary iteration handles LF. Split old Mac CR without doubling CRLF.
+    for chunk in stream:
+        if b"\r" not in chunk:
+            yield chunk
+        else:
+            yield from chunk.splitlines(keepends=True)
+
+
 def records(stream):
     block = []
-    for n, line in enumerate(stream, 1):
+    for n, line in enumerate(logical_lines(stream), 1):
         if n == 1:
             line = line.removeprefix(b"\xef\xbb\xbf")
-        if re.match(rb"^===\s*report\b", line):
+        if re.match(rb"^[ \t]*={2,}\s*report\b", line):
             if block:
                 yield start, parse(block)
             block = []

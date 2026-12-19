@@ -53,3 +53,14 @@ class Parser(unittest.TestCase):
 
     def test_empty(self):
         self.assertEqual(list(records(BytesIO(b""))), [])
+
+    def test_mixed_line_endings(self):
+        data = report(1).replace(b"\n", b"\r") + report(2).replace(b"\n", b"\r\n")
+        rows = list(records(BytesIO(data)))
+        self.assertEqual([(n, row[0]) for n, row in rows], [(1, "1"), (10, "2")])
+
+    def test_damaged_boundary_cannot_supply_missing_stack(self):
+        data = report(1).split(b" at ")[0] + report(2)[1:] + b"  " + report(3)
+        rows = [r for _, r in records(BytesIO(data))]
+        self.assertEqual(rows[:2], ["Missing stack", "Invalid header"])
+        self.assertEqual(rows[2][0], "3")

@@ -28,6 +28,18 @@ HTTP_STATUS = re.compile(
 DYNAMIC = re.compile(r"\?\S+|[\da-fA-F-]{16,}|0x[\da-fA-F]+|\d+")
 
 
+# Keep explicit failure discriminators separate from volatile request data.
+ERROR_CODE = re.compile(
+    r"\b(?:error|fault|result)[ _-]*code\s*[:=]?\s*(-?(?:0x[\da-f]+|[a-z]*\d+))\b",
+    re.I,
+)
+TARGET = re.compile(r"\bconnect(?:ing)? to\s+([a-z][\w.-]*)", re.I)
+REASON = re.compile(
+    r"\b(declined|denied|rejected|failed)\s*:\s*([a-z]+(?:[ -]+(?![a-z]+=)[a-z]+){0,2})\b",
+    re.I,
+)
+
+
 def normalize(headline):
     """Extract status before stripping query values, independent of word order."""
     cause, _, body = headline.partition(":")
@@ -45,12 +57,24 @@ def normalize(headline):
         body = HTTP_STATUS.sub(" ", body)
         return cause, DYNAMIC.sub("#", " ".join(body.split())), " ".join(operation)
     message = DYNAMIC.sub("#", body.strip())
+    code = ERROR_CODE.search(body.partition("?")[0])
+    target = TARGET.search(message)
+    reason = REASON.search(message)
+    hints = []
+    if code:
+        hints.append("code " + code[1].lower())
+    if target:
+        hints.append("connect " + target[1].lower().rstrip("."))
+    if reason:
+        hints.append(" ".join(reason.groups()).lower())
     action = re.search(
         r"\b(load|save|fetch|delete|read|write|parse|open|update|create|upload|download)\s+(?:the\s+)?([a-z][\w.-]*)",
         message,
         re.I,
     )
-    return cause, message, " ".join(action.groups()).lower() if action else ""
+    if action:
+        hints.append(" ".join(action.groups()).lower())
+    return cause, message, " | ".join(hints)
 
 
 def frame_name(line):

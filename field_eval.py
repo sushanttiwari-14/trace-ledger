@@ -11,16 +11,16 @@ from evaluate import pair_count, percent
 ROOT = Path(__file__).parent / "tests" / "fixtures" / "field"
 
 
-def run():
+def run(root=ROOT):
     with closing(ledger.connect(":memory:")) as db:
         ledger.setup(db)
         for week in range(1, 5):
-            path = ROOT / f"w{week}.txt"
+            path = root / f"w{week}.txt"
             with db, path.open("rb") as stream:
                 ledger.ingest(db, stream, path.name)
         observed = dict(db.execute("select id,i from reports"))
     # Labels are read only after the final commit.
-    truth = json.loads((ROOT / "labels.json").read_text())
+    truth = json.loads((root / "labels.json").read_text())
     if observed.keys() != truth.keys():
         raise ValueError(f"Coverage mismatch: {observed.keys() ^ truth.keys()}")
     groups = [observed[key] for key in truth]
@@ -50,4 +50,8 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", nargs="?", type=Path, default=ROOT)
+    run(parser.parse_args().directory)
