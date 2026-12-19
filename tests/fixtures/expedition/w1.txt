@@ -1,0 +1,331 @@
+=== report sample-1-0-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+
+IndexError: cell outside raster
+  File "tiles.py", line 71, in contour
+  File "pixels.py", line 5, in lookup
+
+=== report sample-1-0-1 ===
+time: 2025-06-06T14:11:01+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+user: crew-1
+
+IndexError: cell outside raster
+  File "tiles.py", line 71, in contour
+  File "pixels.py", line 5, in lookup
+
+=== report sample-1-0-2 ===
+time: 2025-06-06T14:11:02+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+user: crew-2
+
+IndexError: cell outside raster
+  File "tiles.py", line 71, in contour
+  File "pixels.py", line 5, in lookup
+
+=== report sample-1-1-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+
+IndexError: cell outside raster
+  File "tiles.py", line 79, in shade
+  File "pixels.py", line 5, in lookup
+
+=== report sample-1-1-1 ===
+time: 2025-06-06T14:11:01+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-1
+
+IndexError: cell outside raster
+  File "tiles.py", line 79, in shade
+  File "pixels.py", line 5, in lookup
+
+=== report sample-1-1-2 ===
+time: 2025-06-06T14:11:02+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-2
+
+IndexError: cell outside raster
+  File "tiles.py", line 79, in shade
+  File "pixels.py", line 5, in lookup
+
+=== report sample-1-1-3 ===
+time: 2025-06-06T14:11:03+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-3
+
+IndexError: cell outside raster
+  File "tiles.py", line 79, in shade
+  File "pixels.py", line 5, in lookup
+
+=== report sample-1-2-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+
+RangeError: berth capacity exceeded
+#0      Pier.allocate (package:harbor/pier.dart:33:6)
+#1      Arrival.run (package:harbor/events.dart:7:3)
+
+=== report sample-1-2-1 ===
+time: 2025-06-06T14:11:01+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+user: crew-1
+
+RangeError: berth capacity exceeded
+#0      Pier.allocate (package:harbor/pier.dart:33:6)
+#1      Arrival.run (package:harbor/events.dart:7:3)
+
+=== report sample-1-3-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+
+SignalError: invalid bearing
+0   Buoy 0x00001ac2 WindSensor.decode + 27
+1   Buoy 0x00001b04 WindPanel.plot + 12
+
+=== report sample-1-3-1 ===
+time: 2025-06-06T14:11:01+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-1
+
+SignalError: invalid bearing
+0   Buoy 0x00001ac2 WindSensor.decode + 27
+1   Buoy 0x00001b04 WindPanel.plot + 12
+
+=== report sample-1-3-2 ===
+time: 2025-06-06T14:11:02+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-2
+
+SignalError: invalid bearing
+0   Buoy 0x00001ac2 WindSensor.decode + 27
+1   Buoy 0x00001b04 WindPanel.plot + 12
+
+=== report sample-1-5-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+
+StateError: nutrient depleted
+    at lab.Culture.feed(Culture.kt:99)
+    at lab.Batch.run(Batch.kt:81)
+
+=== report sample-1-5-1 ===
+time: 2025-06-06T14:11:01+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-1
+
+RuntimeException: background worker
+    at jobs.Runner.loop(Runner.kt:33)
+Caused by: StateError: nutrient depleted
+    at lab.Culture.feed(Culture.kt:99)
+    at lab.Batch.run(Batch.kt:81)
+
+=== report sample-1-7-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+
+NetworkError: GET /charts/100 HTTP 409
+    at async request (https://sea.example/sdk.js:55:12)
+    at async retry (https://sea.example/sdk.js:98:4)
+
+=== report sample-1-7-1 ===
+time: 2025-06-06T14:11:01+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-1
+
+NetworkError: GET /charts/101 HTTP 409
+    at async request (https://sea.example/sdk.js:55:12)
+    at async retry (https://sea.example/sdk.js:98:4)
+
+=== report sample-1-7-2 ===
+time: 2025-06-06T14:11:02+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-2
+
+NetworkError: GET /charts/102 HTTP 409
+    at async request (https://sea.example/sdk.js:55:12)
+    at async retry (https://sea.example/sdk.js:98:4)
+
+=== report sample-1-7-3 ===
+time: 2025-06-06T14:11:03+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-3
+
+NetworkError: GET /charts/103 HTTP 409
+    at async request (https://sea.example/sdk.js:55:12)
+    at async retry (https://sea.example/sdk.js:98:4)
+
+=== report sample-1-8-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+
+NetworkError: PUT /charts/100 HTTP 409
+    at async request (https://sea.example/sdk.js:55:12)
+    at async retry (https://sea.example/sdk.js:98:4)
+
+=== report sample-1-8-1 ===
+time: 2025-06-06T14:11:01+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+user: crew-1
+
+NetworkError: PUT /charts/101 HTTP 409
+    at async request (https://sea.example/sdk.js:55:12)
+    at async retry (https://sea.example/sdk.js:98:4)
+
+=== report sample-1-9-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+
+NetworkError: GET /currents/100 HTTP 409
+    at async request (https://sea.example/sdk.js:55:12)
+    at async retry (https://sea.example/sdk.js:98:4)
+
+=== report sample-1-9-1 ===
+time: 2025-06-06T14:11:01+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-1
+
+NetworkError: GET /currents/101 HTTP 409
+    at async request (https://sea.example/sdk.js:55:12)
+    at async retry (https://sea.example/sdk.js:98:4)
+
+=== report sample-1-9-2 ===
+time: 2025-06-06T14:11:02+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-2
+
+NetworkError: GET /currents/102 HTTP 409
+    at async request (https://sea.example/sdk.js:55:12)
+    at async retry (https://sea.example/sdk.js:98:4)
+
+=== report sample-1-10-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+
+PermitException: Clearance denied: vessel expired
+    at port.Guard.check(Guard.kt:11)
+    at port.Dock.enter(Dock.kt:9)
+
+=== report sample-1-10-1 ===
+time: 2025-06-06T14:11:01+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+user: crew-1
+
+RuntimeException: background worker
+    at jobs.Runner.loop(Runner.kt:33)
+Caused by: PermitException: Clearance denied: vessel expired
+    at port.Guard.check(Guard.kt:11)
+    at port.Dock.enter(Dock.kt:9)
+
+=== report sample-1-10-2 ===
+time: 2025-06-06T14:11:02+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+user: crew-2
+
+PermitException: Clearance denied: vessel expired
+    at port.Guard.check(Guard.kt:11)
+    at port.Dock.enter(Dock.kt:9)
+
+=== report sample-1-10-3 ===
+time: 2025-06-06T14:11:03+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+user: crew-3
+
+PermitException: Clearance denied: vessel expired
+    at port.Guard.check(Guard.kt:11)
+    at port.Dock.enter(Dock.kt:9)
+
+=== report sample-1-11-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+
+PermitException: Clearance denied: pilot suspended
+    at port.Guard.check(Guard.kt:11)
+    at port.Dock.enter(Dock.kt:9)
+
+=== report sample-1-11-1 ===
+time: 2025-06-06T14:11:01+02:00
+release: 7.1
+device: Field unit β
+crashed: yes
+user: crew-1
+
+RuntimeException: background worker
+    at jobs.Runner.loop(Runner.kt:33)
+Caused by: PermitException: Clearance denied: pilot suspended
+    at port.Guard.check(Guard.kt:11)
+    at port.Dock.enter(Dock.kt:9)
+
+=== report sample-1-0-0 ===
+time: 2025-06-06T14:11:00+02:00
+release: 7.1
+device: Field unit β
+crashed: no
+
+IndexError: cell outside raster
+  File "tiles.py", line 71, in contour
+  File "pixels.py", line 5, in lookup
+
+=== report missing-1 ===
+release: 7.1
+
+BrokenError: failed
+    at Task.run(Task.java:7)
+

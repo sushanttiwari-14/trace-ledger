@@ -1,0 +1,349 @@
+=== report sample-4-0-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+
+IndexError: cell outside raster
+  File "elevation.py", line 222, in contour
+  File "pixels.py", line 19, in lookup
+
+=== report sample-4-0-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-1
+
+IndexError: cell outside raster
+  File "elevation.py", line 222, in contour
+  File "pixels.py", line 19, in lookup
+
+=== report sample-4-0-2 ===
+time: 2025-06-24T14:11:02+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-2
+
+IndexError: cell outside raster
+  File "elevation.py", line 222, in contour
+  File "pixels.py", line 19, in lookup
+
+=== report sample-4-1-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+
+IndexError: cell outside raster
+  File "tiles.py", line 80, in shade
+  File "pixels.py", line 7, in lookup
+
+=== report sample-4-1-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+user: crew-1
+
+IndexError: cell outside raster
+  File "tiles.py", line 80, in shade
+  File "pixels.py", line 7, in lookup
+
+=== report sample-4-1-2 ===
+time: 2025-06-24T14:11:02+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+user: crew-2
+
+IndexError: cell outside raster
+  File "tiles.py", line 80, in shade
+  File "pixels.py", line 7, in lookup
+
+=== report sample-4-1-3 ===
+time: 2025-06-24T14:11:03+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+user: crew-3
+
+IndexError: cell outside raster
+  File "tiles.py", line 80, in shade
+  File "pixels.py", line 7, in lookup
+
+=== report sample-4-2-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+
+RangeError: berth capacity exceeded
+#0      Marina.reserve (package:harbor/marina.dart:9:4)
+#1      Arrival.run (package:harbor/events.dart:18:3)
+
+=== report sample-4-2-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-1
+
+RangeError: berth capacity exceeded
+#0      Marina.reserve (package:harbor/marina.dart:9:4)
+#1      Arrival.run (package:harbor/events.dart:18:3)
+
+=== report sample-4-4-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+
+SignalError: invalid mass
+0   Buoy 0x00001ad2 Scale.decode + 55
+
+=== report sample-4-4-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-1
+
+SignalError: invalid mass
+0   Buoy 0x00001ad2 Scale.decode + 55
+
+=== report sample-4-4-2 ===
+time: 2025-06-24T14:11:02+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-2
+
+SignalError: invalid mass
+0   Buoy 0x00001ad2 Scale.decode + 55
+
+=== report sample-4-4-3 ===
+time: 2025-06-24T14:11:03+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-3
+
+SignalError: invalid mass
+0   Buoy 0x00001ad2 Scale.decode + 55
+
+=== report sample-4-5-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+
+StateError: nutrient depleted
+    at lab.Growth.dose(Growth.kt:51)
+    at lab.Batch.run(Batch.kt:87)
+
+=== report sample-4-5-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+user: crew-1
+
+RuntimeException: background worker
+    at jobs.Runner.loop(Runner.kt:33)
+Caused by: StateError: nutrient depleted
+    at lab.Growth.dose(Growth.kt:51)
+    at lab.Batch.run(Batch.kt:87)
+
+=== report sample-4-6-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+
+DiskError: archive unavailable
+    at lab.Archive.open(Unknown Source)
+
+=== report sample-4-6-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-1
+
+RuntimeException: background worker
+    at jobs.Runner.loop(Runner.kt:33)
+Caused by: DiskError: archive unavailable
+    at lab.Archive.open(Unknown Source)
+
+=== report sample-4-6-2 ===
+time: 2025-06-24T14:11:02+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-2
+
+DiskError: archive unavailable
+    at lab.Archive.open(Unknown Source)
+
+=== report sample-4-7-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+
+NetworkError: GET /charts/400 HTTP 409
+    at async request (https://sea.example/sdk.js:68:9)
+
+=== report sample-4-7-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+user: crew-1
+
+NetworkError: GET /charts/401 HTTP 409
+    at async request (https://sea.example/sdk.js:68:9)
+
+=== report sample-4-7-2 ===
+time: 2025-06-24T14:11:02+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+user: crew-2
+
+NetworkError: GET /charts/402 HTTP 409
+    at async request (https://sea.example/sdk.js:68:9)
+
+=== report sample-4-7-3 ===
+time: 2025-06-24T14:11:03+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+user: crew-3
+
+NetworkError: GET /charts/403 HTTP 409
+    at async request (https://sea.example/sdk.js:68:9)
+
+=== report sample-4-8-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+
+NetworkError: PUT /charts/400 HTTP 409
+    at async request (https://sea.example/sdk.js:68:9)
+
+=== report sample-4-8-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-1
+
+NetworkError: PUT /charts/401 HTTP 409
+    at async request (https://sea.example/sdk.js:68:9)
+
+=== report sample-4-9-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+
+NetworkError: GET /currents/400 HTTP 409
+    at async request (https://sea.example/sdk.js:68:9)
+
+=== report sample-4-9-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+user: crew-1
+
+NetworkError: GET /currents/401 HTTP 409
+    at async request (https://sea.example/sdk.js:68:9)
+
+=== report sample-4-9-2 ===
+time: 2025-06-24T14:11:02+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+user: crew-2
+
+NetworkError: GET /currents/402 HTTP 409
+    at async request (https://sea.example/sdk.js:68:9)
+
+=== report sample-4-11-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+
+PermitException: Clearance denied: pilot suspended
+    at port.Guard.check(Guard.kt:17)
+    at port.Dock.enter(Dock.kt:99)
+
+=== report sample-4-11-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: yes
+user: crew-1
+
+RuntimeException: background worker
+    at jobs.Runner.loop(Runner.kt:33)
+Caused by: PermitException: Clearance denied: pilot suspended
+    at port.Guard.check(Guard.kt:17)
+    at port.Dock.enter(Dock.kt:99)
+
+=== report sample-4-12-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+
+PermitException: Clearance denied: port closed
+    at port.Guard.check(Guard.kt:17)
+    at port.Dock.enter(Dock.kt:99)
+
+=== report sample-4-12-1 ===
+time: 2025-06-24T14:11:01+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-1
+
+RuntimeException: background worker
+    at jobs.Runner.loop(Runner.kt:33)
+Caused by: PermitException: Clearance denied: port closed
+    at port.Guard.check(Guard.kt:17)
+    at port.Dock.enter(Dock.kt:99)
+
+=== report sample-4-12-2 ===
+time: 2025-06-24T14:11:02+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+user: crew-2
+
+PermitException: Clearance denied: port closed
+    at port.Guard.check(Guard.kt:17)
+    at port.Dock.enter(Dock.kt:99)
+
+=== report sample-4-0-0 ===
+time: 2025-06-24T14:11:00+02:00
+release: 7.4
+device: Field unit β
+crashed: no
+
+IndexError: cell outside raster
+  File "elevation.py", line 222, in contour
+  File "pixels.py", line 19, in lookup
+
+=== report missing-4 ===
+release: 7.4
+
+BrokenError: failed
+    at Task.run(Task.java:7)
+
