@@ -1,5 +1,7 @@
 # Trace Ledger
 
+[![CI](https://github.com/sushanttiwari-14/trace-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/sushanttiwari-14/trace-ledger/actions/workflows/ci.yml)
+
 Review weekly mobile crash exports on your own machine. Trace Ledger ranks issues by current reach and lets you follow a stable ID from the weekly totals to the reports and matching evidence behind it.
 
 [Watch the Chrome walkthrough](demo.mp4) · [Read the design decisions](DESIGN.md)
@@ -10,9 +12,11 @@ Review weekly mobile crash exports on your own machine. Trace Ledger ranks issue
 - Inspect the report that justified a match, compare call paths and browse every occurrence.
 - Revisit any import without rolling back later history.
 
+The four official weeks yielded **24,410 accepted reports and 42 predicted issues**. Pairwise F1 was 100% on the 500 labelled reports. On Foundry, a new synthetic test with 145 reports, F1 was 86.76%. [Evaluation details](docs/identity.md) · [Experiments and parser coverage](docs/engineering.md)
+
 ## Reviewer quick start
 
-Tested on macOS 26.7 (Apple Silicon), Python 3.9.6 and Chrome. Responsive checks also ran in desktop Safari 27, Playwright Firefox and WebKit. Install Python 3.9 or later with pip and SQLite, and Git. Use a current supported Python for a new environment. In Terminal, with access to this repository, run
+CI covers Linux with Python 3.9, 3.12 and 3.14 and macOS with 3.14. Tested on macOS 26.7 (Apple Silicon), Python 3.9.6 and Chrome. Responsive checks also ran in desktop Safari 27, Playwright Firefox and WebKit. Install Python 3.9 or later with pip and SQLite, and Git. Use a current supported Python for a new environment. In Terminal, with access to this repository, run
 
 ```sh
 git clone https://github.com/sushanttiwari-14/trace-ledger.git
@@ -60,6 +64,8 @@ python field_eval.py
 python field_eval.py tests/fixtures/holdout/exports
 python evaluate.py --sweep
 python stress.py
+python experiments.py
+python identity_eval.py tests/fixtures/foundry
 python benchmark.py
 ```
 
@@ -67,12 +73,12 @@ Unit tests use temporary databases. Two sample-dependent tests skip if their fil
 
 | Week | Added | Duplicate | Invalid | New | Ongoing | Back | Quiet | Disk import |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 5525 | 54 | 19 | 37 | 0 | 0 | 0 | 0.448 s |
-| 2 | 6275 | 71 | 19 | 4 | 36 | 0 | 1 | 0.507 s |
-| 3 | 6272 | 52 | 19 | 1 | 37 | 1 | 3 | 0.523 s |
-| 4 | 6338 | 76 | 19 | 0 | 36 | 0 | 6 | 0.554 s |
+| 1 | 5525 | 54 | 19 | 37 | 0 | 0 | 0 | 1.283 s |
+| 2 | 6275 | 71 | 19 | 4 | 36 | 0 | 1 | 1.831 s |
+| 3 | 6272 | 52 | 19 | 1 | 37 | 1 | 3 | 1.647 s |
+| 4 | 6338 | 76 | 19 | 0 | 36 | 0 | 6 | 2.290 s |
 
-One local run peaked at 42.4 MiB RSS with 16.9 ms warm overview p95 across 30 queries. These statuses are predictions. Only 500 of the supplied reports have labels. Pairwise F1 rose from 90.21% to 100% on those reports, including when evaluated in the full week-one context. The hidden app datasets have no available scores.
+One local run peaked at 63.9 MiB RSS with 45.6 ms warm overview p95 across 30 queries. These statuses are predictions. Only 500 of the supplied reports have labels. Pairwise F1 rose from 90.21% to 100% on those reports, including when evaluated in the full week-one context. The hidden app datasets have no available scores.
 
 ### Additional evaluation without downloads
 
@@ -87,7 +93,11 @@ The fixture and labels were frozen in `452c5c4` before the matcher changes in `c
 
 ### First evaluation on held-out reports
 
-After freezing the matcher in `eb574f4`, I generated and committed [four new synthetic exports](tests/fixtures/holdout) before scoring. The first run grouped 346 reports from 48 simulated faults into 60 issues. It correctly joined 1,156 pairs, wrongly joined none and missed 71 (97.02% pairwise F1). Seven faults split. No tuning followed this evaluation. The generator and matcher share an author, and the sample covers only three defect families.
+After freezing the matcher in `eb574f4`, I generated and committed [four new synthetic exports](tests/fixtures/holdout) before scoring. The first run grouped 346 reports from 48 simulated faults into 60 issues. It correctly joined 1,156 pairs, wrongly joined none and missed 71 (97.02% pairwise F1). Seven faults split. This set subsequently became a regression fixture. Ordered caller alignment now recovers all 1,227 pairs. The generator and matcher share an author, and the sample covers only three defect families.
+
+### Fresh synthetic evaluations
+
+Expedition scored 75.60% F1 at 5839708. A separate unit test exposed a candidate lookup gap for simultaneous package and method changes. After that fix, Foundry was authored and committed before scoring the final matcher. It recovered 544 of 709 pairs with one incorrect join. Seven of 14 faults fragmented. All 100 within-week shuffles preserved both membership and IDs. See [the first results and limitations](docs/identity.md). Neither fixture measures performance on private apps.
 
 ### Optional browser regression suite
 
@@ -108,7 +118,7 @@ BROWSER_ENGINE=webkit python -m tests.browser
 
 WebKit runs separately from the Safari app. The copy tests overwrite the clipboard with a test issue ID and trace. Chrome checks the clipboard contents directly. Firefox and WebKit verify the text passed to a successful clipboard write.
 
-The suite starts a temporary local server on an allocated port and uses a disposable database. It checks imports, ranking details, filters, tooltips, comparisons, pagination, keyboard navigation, accessibility, responsive layouts, historical snapshots, reset and re-import. It checks the first import, issue list, detail, comparison, reset and upload views at 33 viewport sizes from 280 to 3440 pixels wide, including landscape phones. The normal app needs no Node.js installation.
+The suite starts a temporary local server on an allocated port and uses a disposable database. It checks imports, ranking details, filters, tooltips, comparisons, pagination, keyboard navigation, accessibility, responsive layouts, historical snapshots, reset and re-import. It checks the first import, issue list, detail, comparison, reset and upload views at 37 viewport sizes from 280 to 3440 pixels wide, including landscape phones. The normal app needs no Node.js installation.
 
 ## Assumptions and boundaries
 
