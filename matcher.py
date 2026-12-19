@@ -30,12 +30,12 @@ DYNAMIC = re.compile(r"\?\S+|[\da-fA-F-]{16,}|0x[\da-fA-F]+|\d+")
 
 # Keep explicit failure discriminators separate from volatile request data.
 ERROR_CODE = re.compile(
-    r"\b(?:error|fault|result)[ _-]*code\s*[:=]?\s*(-?(?:0x[\da-f]+|[a-z]*\d+))\b",
+    r"\b(?:error|fault|result)[ _-]*code\s*[:=]?\s*(-?(?:0x[\da-f]+|[a-z][\w-]*|\d+))\b",
     re.I,
 )
 TARGET = re.compile(r"\bconnect(?:ing)? to\s+([a-z][\w.-]*)", re.I)
 REASON = re.compile(
-    r"\b(declined|denied|rejected|failed)\s*:\s*([a-z]+(?:[ -]+(?![a-z]+=)[a-z]+){0,2})\b",
+    r"\b(declined|denied|rejected|failed|refused)\s*:\s*([a-z]+(?:[ -]+(?![a-z]+=)[a-z]+){0,2})\b",
     re.I,
 )
 
@@ -43,8 +43,10 @@ REASON = re.compile(
 def normalize(headline):
     """Extract status before stripping query values, independent of word order."""
     cause, _, body = headline.partition(":")
-    method = HTTP_METHOD.search(body)
     status = HTTP_STATUS.search(re.sub(r"\?\S+", "", body))
+    hints = []
+    body = re.sub(r"\?\S+", "", body)
+    method = HTTP_METHOD.search(body)
     if method or status:
         operation = []
         if status:
@@ -55,12 +57,16 @@ def normalize(headline):
             operation.extend((method[1], route))
             body = body[: method.start()] + " " + body[method.end() :]
         body = HTTP_STATUS.sub(" ", body)
-        return cause, DYNAMIC.sub("#", " ".join(body.split())), " ".join(operation)
+        hints.append(" ".join(operation))
+        body = " ".join(body.split())
     message = DYNAMIC.sub("#", body.strip())
     code = ERROR_CODE.search(body.partition("?")[0])
     target = TARGET.search(message)
     reason = REASON.search(message)
-    hints = []
+    for field, value in re.findall(
+        r"\b(service|operation|reason|sqlstate|enum)[:=]\s*([\w.-]+)", body, re.I
+    ):
+        hints.append(f"{field.lower()} {value.lower()}")
     if code:
         hints.append("code " + code[1].lower())
     if target:
@@ -80,9 +86,16 @@ def normalize(headline):
 def frame_name(line):
     """Keep available symbols and discard volatile locations on known formats."""
     line = line.strip()
-    if line.startswith(("at ", "at\t")):
-        name = line[3:].strip().split("(", 1)[0].strip()
-        return re.sub(r":\d+(?::\d+)?$", "", name)
+    if m := re.fullmatch(
+        r"at\s+(?:async\s+)?([^\s(]+)(?:\s+\[as [^\]]+\])?\s*\([^)]*\)", line
+    ):
+        return m[1]
+    if m := re.fullmatch(r"at\s+(?:async\s+)?(\S+?):\d+(?::\d+)?", line):
+        return m[1]
+    if m := re.fullmatch(r"at\s+([\w$]+(?:\.[\w$<>]+)+)", line):
+        return m[1]
+    if m := re.match(r"#\d+\s+(\S+)\s+\(\S+\.dart:\d+", line):
+        return m[1]
     if m := re.match(r"(\S+)@\S+:\d+", line):
         return m[1]
     if m := re.match(r'File "([^"]+)", line \d+(?:, in (\S+))?', line):
@@ -91,10 +104,22 @@ def frame_name(line):
         return m[1] + "." + m[2]
     if m := re.match(r"#\d+\s+(?:pc\s+)?(?:0x)?[\da-fA-F]+\s+(\S+)\s+\(([^+)]*)", line):
         return m[1].split("/")[-1] + "." + m[2]
+    if re.match(r"#\d+\s+(?:pc\s+)?(?:0x)?[\da-fA-F]{4,}\s+\S+", line):
+        return line  # Unsymbolicated PC is the only evidence available.
     return None
 
 
 def signature(trace):
+    if trace.startswith("Traceback (most recent call last):"):
+        lines = trace.splitlines()
+        trace = "\n".join([lines[-1], *reversed(lines[:-1])])
+    # Suppressed branches do not own the main exception.
+    trace = (
+        re.sub(
+            r"(?m)^(?P<indent>[ \t]+)Suppressed:.*(?:\n(?P=indent)[ \t]+.*)*", "", trace
+        ).strip()
+        or trace
+    )
     parts = [
         part for part in re.split(r"(?m)^[ \t]*Caused by:\s*", trace) if part.strip()
     ] or [trace]
@@ -118,6 +143,13 @@ def signature(trace):
     return cause, message, frames, operation
 
 
+METHOD_FAMILIES = (
+    {"load", "read", "fetch", "get"},
+    {"store", "write", "save", "persist"},
+    {"decode", "parse", "deserialize"},
+)
+
+
 def compatible_rename(left, right):
     """Require evidence of a shared operation beyond one common caller."""
 
@@ -129,16 +161,11 @@ def compatible_rename(left, right):
     b, y = words(right)
     if a == b:
         return False
-    families = (
-        {"load", "read", "fetch", "get"},
-        {"store", "write", "save", "persist"},
-        {"decode", "parse", "deserialize"},
-    )
     role = re.compile(
         r"(?:Client|Transport|Network|Service|Gateway|Repository|Store|Adapter)$"
     )
     return (
-        any(x in family and y in family for family in families)
+        any(x in family and y in family for family in METHOD_FAMILIES)
         and role.search(a) is not None
         and role.search(b) is not None
         and role.sub("", a) == role.sub("", b)
@@ -154,6 +181,30 @@ GENERIC = re.compile(
 DEFAULT_SIMILARITY = 0.65
 
 
+DISPATCH = re.compile(r"\.(?:run|invokeSuspend|dispatch|execute|resumeWith)$")
+
+
+def aligned(f, g, message):
+    """Allow inserted dispatch frames and package moves with corroboration."""
+    if not message or min(len(f), len(g)) < 2 or GENERIC.search(f[0]):
+        return False
+
+    def context(path):
+        return next((call for call in path[1:] if not DISPATCH.search(call)), "")
+
+    a, b = context(f), context(g)
+    if not a or not b or GENERIC.search(a) or GENERIC.search(b):
+        return False
+    if a.split(".")[-2:] != b.split(".")[-2:]:
+        return False
+    x, y = f[0].split("."), g[0].split(".")
+    if x[0] != y[0]:  # Unrelated application namespaces can share local names.
+        return False
+    if min(len(x), len(y)) < 2 or x[-2] != y[-2]:
+        return False
+    return x[-1] == y[-1] or any({x[-1], y[-1]} <= family for family in METHOD_FAMILIES)
+
+
 def related(a, b, threshold=DEFAULT_SIMILARITY):
     _, m, f, _ = a
     _, n, g, _ = b
@@ -163,6 +214,8 @@ def related(a, b, threshold=DEFAULT_SIMILARITY):
         return "Same call path and similar message"
     if m != n:
         return
+    if aligned(f, g, m):
+        return "Same message, compatible failure operation and aligned caller"
     short, long = sorted((f, g), key=len)
     if (
         m
@@ -215,8 +268,11 @@ def anchors(frames):
     # A generic top frame alone cannot qualify under related(). Keep it
     # for single-frame traces so similar messages still have a candidate.
     if len(frames) > 1 and GENERIC.search(frames[0]):
-        return frames[1:]
-    return frames
+        frames = frames[1:]
+    yield from frames
+    # A pair of local symbols can survive a package relocation.
+    if len(frames) >= 2:
+        yield tuple(".".join(x.split(".")[-2:]) for x in frames[:2])
 
 
 class Matcher:

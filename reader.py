@@ -3,12 +3,7 @@
 import re
 from datetime import datetime, timezone
 
-# Require call or source evidence. Prose such as "at noon" is not a frame.
-STACK = re.compile(
-    r"(?m)^[ \t]*(?:at[ \t]+(?:[^\s(]+[ \t]*\([^\n)]*\)|\S+:\d+|[\w$]+(?:\.[\w$<>]+)+[ \t]*$)"
-    r"|#\d+[ \t]+(?:pc\s+)?(?:0x)?[\da-fA-F]{4,}|\d+[ \t]+\S+[ \t]+0x"
-    r'|File "[^"\n]+", line \d+|\S+@\S+:\d+)'
-)
+from matcher import frame_name
 
 
 def parse(lines):
@@ -57,7 +52,7 @@ def parse(lines):
     if flag not in ("yes", "no"):
         return "Invalid crash flag"
     trace = "\n".join(body[start:]).strip()
-    if not STACK.search(trace):
+    if not any(frame_name(line) for line in trace.splitlines()):
         return "Missing stack"
     return (
         match[1],
@@ -81,10 +76,11 @@ def logical_lines(stream):
 
 def records(stream):
     block = []
+    start = 0
     for n, line in enumerate(logical_lines(stream), 1):
         if n == 1:
             line = line.removeprefix(b"\xef\xbb\xbf")
-        if re.match(rb"^[ \t]*={2,}\s*report\b", line):
+        if re.match(rb"^[ \t]*={1,}\s*report\b", line, re.I):
             if block:
                 yield start, parse(block)
             block = []

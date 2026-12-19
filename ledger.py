@@ -13,7 +13,7 @@ def connect(path):
 
 def setup(db):
     version = db.execute("pragma user_version").fetchone()[0]
-    if version > 3:
+    if version > 4:
         raise RuntimeError("This history needs a newer Trace Ledger version.")
     db.executescript(
         """
@@ -31,7 +31,7 @@ def setup(db):
     )
 
     # Upgrade cached features without reassigning historical reports or IDs.
-    if version < 3:
+    if version < 4:
         with db:
             for k, trace in db.execute(
                 "select k,trace from traces join signatures using(k)"
@@ -40,7 +40,7 @@ def setup(db):
                     "update signatures set s=? where k=?",
                     (json.dumps(signature(trace)), k),
                 )
-            db.execute("pragma user_version=3")
+            db.execute("pragma user_version=4")
 
 
 def token(db):
@@ -53,9 +53,9 @@ def reset(db):
     db.execute("update state set token=?", (uuid.uuid4().hex,))
 
 
-def weekly_order(counts):
-    """Prefer complete paths, then frequent evidence, then lexical ties."""
-    return sorted(counts, key=lambda s: (-len(s[2]), -counts[s], s))
+def weekly_order(first_ids):
+    """Prefer complete paths, then the smallest report ID."""
+    return sorted(first_ids, key=lambda s: (-len(s[2]), first_ids[s]))
 
 
 def ingest(db, stream, name):
@@ -76,7 +76,7 @@ def ingest(db, stream, name):
         "create temp table pending(id text primary key, bucket integer, stamp, release, user, device, crash, trace)"
     )
     buckets = {}
-    counts = Counter()
+    first_ids = {}
     for line, row in records(stream):
         reason = row if isinstance(row, str) else None
         if (
@@ -93,13 +93,13 @@ def ingest(db, stream, name):
             continue
         sig = signature(row[-1])
         bucket = buckets.setdefault(sig, len(buckets))
-        counts[sig] += 1
+        first_ids[sig] = min(first_ids.get(sig, row[0]), row[0])
         db.execute(
             "insert into pending values(?,?,?,?,?,?,?,?)", (row[0], bucket, *row[1:])
         )
 
     db.execute("create index temp.by_signature on pending(bucket,id)")
-    for s in weekly_order(counts):
+    for s in weekly_order(first_ids):
         for row in db.execute(
             "select id,stamp,release,user,device,crash,trace from pending where bucket=? order by id",
             (buckets[s],),
