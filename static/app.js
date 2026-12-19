@@ -41,6 +41,25 @@ if ($("#panel")) {
     search = $("input[type=search]"),
     state = $("#status"),
     cause = $("#cause");
+  // Keep the canonical ID for links, search and clipboard operations.
+  function issueLabel(code) {
+    return code.replace(/^ISS-0*(\d+)$/, "Issue $1");
+  }
+  function labelInspector() {
+    const article = panel.querySelector("article");
+    if (!article) return;
+    const code = article.dataset.code;
+    const heading = article.querySelector(".code");
+    heading.firstChild.textContent = issueLabel(code) + " ";
+    heading.title = code + " · This ID stays the same when the rank changes.";
+    heading.querySelector("button").title = "Copy " + code;
+  }
+  for (const row of all(".issue")) {
+    const label = row.querySelector("small");
+    label.textContent = issueLabel(row.id);
+    label.title = row.id;
+  }
+  labelInspector();
   function restoreFilters() {
     const params = new URLSearchParams(location.search);
     search.value = params.get("q") || "";
@@ -78,6 +97,7 @@ if ($("#panel")) {
       if (controller.signal.aborted) return;
       const top = $("aside").scrollTop;
       panel.innerHTML = html;
+      labelInspector();
       const current = $("#panel article").dataset.code;
       for (const el of all(".issue"))
         el.setAttribute("aria-current", String(el.id === current));
@@ -115,7 +135,7 @@ if ($("#panel")) {
       row.hidden = !!(
         (state.value && row.dataset.state !== state.value) ||
         (cause.value && row.dataset.cause !== cause.value) ||
-        !row.textContent
+        !(row.id + " " + row.textContent)
           .toLowerCase()
           .includes(search.value.trim().toLowerCase())
       );
