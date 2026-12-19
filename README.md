@@ -157,4 +157,4 @@ The suite starts a temporary local server on an allocated port and uses a dispos
 
 ## AI assistance
 
-I used OpenAI Codex to implement the application and grouping algorithm, generate synthetic test data, automate testing, and prepare the documentation and demo. The welcome artwork is AI-generated. Trace Ledger runs locally without AI at runtime.
+AI tools assisted with algorithm development, implementation, test generation, documentation and visual assets. All crash analysis and grouping run locally using deterministic logic, with no AI dependency at runtime.
