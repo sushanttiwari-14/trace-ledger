@@ -1,0 +1,130 @@
+{
+  "issues": 60,
+  "exact": 41,
+  "fragmented": 7,
+  "contaminated": 0,
+  "correct": 1156,
+  "wrong": 0,
+  "missed": 71,
+  "precision": 1.0,
+  "recall": 0.9421352893235534,
+  "f1": 0.9702056231640789,
+  "receipts": [
+    [
+      91,
+      0,
+      0
+    ],
+    [
+      79,
+      0,
+      0
+    ],
+    [
+      96,
+      0,
+      0
+    ],
+    [
+      80,
+      0,
+      0
+    ]
+  ],
+  "weekly": [
+    {
+      "expected": {
+        "New": 38
+      },
+      "actual": {
+        "New": 38
+      },
+      "false": {},
+      "missed": {},
+      "correct": 38
+    },
+    {
+      "expected": {
+        "Ongoing": 28,
+        "Quiet": 10,
+        "New": 8
+      },
+      "actual": {
+        "Ongoing": 28,
+        "Quiet": 10,
+        "New": 8
+      },
+      "false": {},
+      "missed": {},
+      "correct": 46
+    },
+    {
+      "expected": {
+        "Ongoing": 28,
+        "Quiet": 10,
+        "Back": 8,
+        "New": 2
+      },
+      "actual": {
+        "Ongoing": 26,
+        "Quiet": 16,
+        "Back": 4,
+        "New": 10
+      },
+      "false": {
+        "Quiet": 6,
+        "New": 8
+      },
+      "missed": {
+        "Ongoing": 2,
+        "Back": 4
+      },
+      "correct": 42
+    },
+    {
+      "expected": {
+        "Ongoing": 27,
+        "Quiet": 13,
+        "Back": 8
+      },
+      "actual": {
+        "Ongoing": 26,
+        "Quiet": 23,
+        "Back": 7,
+        "New": 4
+      },
+      "false": {
+        "Ongoing": 4,
+        "Quiet": 11,
+        "New": 4
+      },
+      "missed": {
+        "Ongoing": 5,
+        "Quiet": 1,
+        "Back": 1
+      },
+      "correct": 41
+    }
+  ],
+  "cross_release": [
+    839,
+    903
+  ],
+  "seconds": 0.32301674999999996,
+  "peak_python_bytes": 506239,
+  "expected_status_accuracy": 0.9277777777777778,
+  "actual_status_accuracy": 0.835,
+  "trials": 100,
+  "stable_ids": 0,
+  "stable_partitions": 7,
+  "issues_range": [
+    55,
+    59.0,
+    69
+  ],
+  "f1_range": [
+    0.934433347807208,
+    0.9697732997481109,
+    0.9834299917149959
+  ]
+}
