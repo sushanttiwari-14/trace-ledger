@@ -1,21 +1,14 @@
 @font-face {
-  font-family: "IBM Plex Sans";
-  src: url("fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 700;
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "IBM Plex Mono";
-  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
+  font-family: "Source Code Pro";
+  src: url("fonts/source-code-pro.woff2") format("woff2");
+  font-weight: 200 900;
   font-display: swap;
 }
 
@@ -26,8 +19,8 @@
   --paper: #faf6ef;
   --ink: #121110;
   --orange: #ff590c;
-  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Source Code Pro", "SFMono-Regular", Menlo, Consolas, monospace;
   --pad: 2.2vw;
 }
 body {
@@ -35,6 +28,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font: 16px/1.45 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
   overflow-wrap: anywhere;
 }
 [hidden] {
@@ -48,7 +42,7 @@ button,
 input,
 select,
 .choose {
-  font: 500 14px var(--sans);
+  font: 600 14px var(--sans);
   background: none;
   color: inherit;
   border: 1px solid;
@@ -94,7 +88,7 @@ header {
 .brand {
   font-size: clamp(23px, 2.25vw, 45px);
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.022em;
 }
 .brand svg {
   width: 1.48em;
@@ -131,7 +125,7 @@ footer {
 }
 .eyebrow span {
   color: var(--orange);
-  font: 2.7vw Arial;
+  font: 2.7vw var(--sans);
 }
 h1,
 h2,
@@ -142,13 +136,13 @@ figure {
 .start h1 {
   font-size: 6.35vw;
   line-height: 0.96;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.028em;
   margin: 2vw 0 1.2vw;
   font-weight: 700;
 }
 .start p {
   font-size: 2.12vw;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.022em;
   margin-bottom: 2.7vw;
 }
 .plates {
@@ -289,7 +283,7 @@ aside {
 }
 .ledger h1 {
   font-size: 4vw;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.028em;
 }
 sup {
   font-size: 0.36em;
@@ -347,7 +341,7 @@ sup {
 }
 .labels {
   text-transform: uppercase;
-  font: 600 clamp(10px, 0.88vw, 16px) var(--sans);
+  font: 700 clamp(10px, 0.88vw, 16px) var(--sans);
   letter-spacing: 0.045em;
   border-color: black;
   position: sticky;
@@ -371,7 +365,7 @@ sup {
 .issue strong,
 .issue b {
   font-size: 1.26em;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.028em;
 }
 small {
   display: block;
@@ -379,7 +373,7 @@ small {
   margin-top: 4px;
 }
 i {
-  font: 1.35em Arial;
+  font: 1.35em var(--sans);
   vertical-align: middle;
 }
 .Ongoing i,
@@ -439,7 +433,7 @@ aside {
 }
 article h2 {
   font-size: 2.6vw;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.022em;
   line-height: 1.1;
   margin: 0.25vw 0 0.7vw;
 }
@@ -796,13 +790,13 @@ article h2:not(:first-of-type) {
 }
 .start h1,
 .ledger h1 {
-  letter-spacing: -0.04em;
+  letter-spacing: -0.028em;
 }
 .start h1 {
   font-size: 6.5vw;
 }
 .brand {
-  letter-spacing: -0.035em;
+  letter-spacing: -0.022em;
 }
 .plates {
   background-position: 95.3% 55.3%;
@@ -818,7 +812,7 @@ article h2:not(:first-of-type) {
 .issue strong {
   font-size: 1.16em;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .issue > :nth-child(3) {
   font-size: 0.94em;
@@ -971,7 +965,7 @@ article .receipt strong {
     font-size: 11px;
   }
   .totals th {
-    letter-spacing: -0.04em;
+    letter-spacing: -0.028em;
   }
   .storage {
     font-size: 9px;
