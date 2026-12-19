@@ -1,0 +1,1203 @@
+=== report r_661fd0ad4ac9eedc ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: no
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Valve token expired
+    at Garden.Session.requireValid(Source.kt:20)
+    at Garden.ValveModel.sync(Source.kt:419)
+    at Garden.ValveScreen.refresh(Source.kt:468)
+
+=== report r_a18486dd952dd766 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: yes
+user: u_51
+
+CacheException: entry 59695 no longer resident
+    at Transit.ScheduleCache.read(Source.kt:111)
+    at Transit.ScheduleModel.sync(Source.kt:113)
+
+=== report r_2f838e16019debe6 ===
+time: 2026-02-19T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+user: u_26
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: CacheException: entry 57584 no longer resident
+    at Garden.WeatherCache.read(Source.kt:321)
+    at Garden.Scheduler.run(Source.kt:457)
+    at Garden.WeatherModel.sync(Source.kt:154)
+    at Garden.WeatherScreen.refresh(Source.kt:305)
+
+=== report r_73bd61dd8a877bf7 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: no
+user: u_20
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Schedule token expired
+    at Transit.Session.requireValid(Source.kt:61)
+    at Transit.Scheduler.run(Source.kt:161)
+    at Transit.ScheduleModel.sync(Source.kt:226)
+    at Transit.ScheduleScreen.refresh(Source.kt:61)
+
+=== report r_30241f276a5be6a4 ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 6
+crashed: yes
+user: u_2
+
+CacheException: entry 12466 no longer resident
+    at Museum.TicketCache.read(Source.kt:429)
+    at Museum.TicketModel.sync(Source.kt:450)
+    at Museum.TicketScreen.refresh(Source.kt:386)
+
+=== report r_9af0669f308cb487 ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: no
+user: u_11
+
+SessionException: Fare token expired
+    at Transit.Session.requireValid(Source.kt:472)
+    at Transit.FareModel.sync(Source.kt:3)
+    at Transit.FareScreen.refresh(Source.kt:238)
+
+=== report r_629dbed17a838814 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: yes
+
+IllegalArgumentException: invalid Weather unit 51188
+    at Garden.Format.decode(Source.kt:410)
+    at Garden.Scheduler.run(Source.kt:429)
+    at Garden.WeatherModel.sync(Source.kt:350)
+
+=== report r_64db0ec00bd5fe29 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: yes
+user: u_28
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Catalog unit 72393
+    at Museum.Format.decode(Source.kt:257)
+    at Museum.CatalogModel.sync(Source.kt:440)
+    at Museum.CatalogScreen.refresh(Source.kt:101)
+
+=== report r_f2f2cd649320a312 ===
+time: 2026-02-16T12:00:00Z
+release: 2.2
+device: Phone 6
+crashed: no
+user: u_30
+
+IllegalArgumentException: invalid Irrigation unit 42204
+    at Garden.Format.decode(Source.kt:216)
+    at Garden.Scheduler.run(Source.kt:403)
+    at Garden.IrrigationModel.sync(Source.kt:328)
+    at Garden.IrrigationScreen.refresh(Source.kt:432)
+
+=== report r_e15f99d1c8867998 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: no
+user: u_6
+
+SessionException: Encoder token expired
+    at Audio.Session.requireValid(Source.kt:106)
+    at Audio.Scheduler.run(Source.kt:19)
+    at Audio.EncoderModel.sync(Source.kt:272)
+    at Audio.EncoderScreen.refresh(Source.kt:406)
+
+=== report r_92ed58cb9ce2c854 ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: no
+
+IllegalArgumentException: invalid Podcast unit 17801
+    at Audio.Format.decode(Source.kt:99)
+    at Audio.PodcastModel.sync(Source.kt:23)
+
+=== report r_e630bde80e86cd2a ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: yes
+user: u_46
+
+SessionException: Transfer token expired
+    at Transit.Session.requireValid(Source.kt:365)
+    at Transit.Scheduler.run(Source.kt:1)
+    at Transit.TransferModel.sync(Source.kt:58)
+    at Transit.TransferScreen.refresh(Source.kt:168)
+
+=== report r_198c64dc7318dff0 ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: yes
+user: u_48
+
+CacheException: entry 92439 no longer resident
+    at Transit.TransferCache.read(Source.kt:331)
+    at Transit.Scheduler.run(Source.kt:152)
+    at Transit.TransferModel.sync(Source.kt:211)
+    at Transit.TransferScreen.refresh(Source.kt:138)
+
+=== report r_0d3cdc8f3477ee4f ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: no
+user: u_40
+
+IllegalArgumentException: invalid Catalog unit 68500
+    at Museum.Format.decode(Source.kt:242)
+    at Museum.Scheduler.run(Source.kt:326)
+    at Museum.CatalogModel.sync(Source.kt:283)
+    at Museum.CatalogScreen.refresh(Source.kt:496)
+
+=== report r_7116d217dc1884c8 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: no
+user: u_14
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Podcast unit 34832
+    at Audio.Format.decode(Source.kt:491)
+    at Audio.PodcastModel.sync(Source.kt:359)
+    at Audio.PodcastScreen.refresh(Source.kt:452)
+
+=== report r_154a309ab8e5a161 ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+user: u_2
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Weather token expired
+    at Garden.Session.requireValid(Source.kt:415)
+    at Garden.WeatherModel.sync(Source.kt:207)
+
+=== report r_3827233131733d00 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 6
+crashed: yes
+user: u_47
+
+CacheException: entry 46242 no longer resident
+    at Audio.EqualizerCache.read(Source.kt:29)
+    at Audio.EqualizerModel.sync(Source.kt:328)
+
+=== report r_d2652c7e6d06f6b5 ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: yes
+user: u_53
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Gallery unit 41758
+    at Museum.Format.decode(Source.kt:297)
+    at Museum.GalleryModel.sync(Source.kt:478)
+    at Museum.GalleryScreen.refresh(Source.kt:244)
+
+=== report r_32ac64136eeb75d5 ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+user: u_9
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Irrigation token expired
+    at Garden.Session.requireValid(Source.kt:261)
+    at Garden.IrrigationModel.sync(Source.kt:282)
+    at Garden.IrrigationScreen.refresh(Source.kt:40)
+
+=== report r_735e7c138910f1f9 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: no
+user: u_9
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Weather token expired
+    at Garden.Session.requireValid(Source.kt:281)
+    at Garden.WeatherModel.sync(Source.kt:23)
+    at Garden.WeatherScreen.refresh(Source.kt:327)
+
+=== report r_a996b72ad63367be ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 6
+crashed: yes
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: CacheException: entry 10169 no longer resident
+    at Garden.ValveCache.read(Source.kt:145)
+    at Garden.ValveModel.sync(Source.kt:199)
+    at Garden.ValveScreen.refresh(Source.kt:160)
+
+=== report r_9396a4e6dcac7e71 ===
+time: 2026-02-15T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+
+IllegalArgumentException: invalid Tour unit 83026
+    at Museum.Format.decode(Source.kt:399)
+    at Museum.TourModel.sync(Source.kt:45)
+    at Museum.TourScreen.refresh(Source.kt:6)
+
+=== report r_f37d8bf34f1489fb ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: no
+user: u_38
+
+SessionException: Ticket token expired
+    at Museum.Session.requireValid(Source.kt:310)
+    at Museum.TicketModel.sync(Source.kt:444)
+    at Museum.TicketScreen.refresh(Source.kt:253)
+
+=== report r_180596c4a2b14fe7 ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: yes
+
+IllegalArgumentException: invalid Fare unit 48593
+    at Transit.Format.decode(Source.kt:364)
+    at Transit.FareModel.sync(Source.kt:351)
+    at Transit.FareScreen.refresh(Source.kt:422)
+
+=== report r_0718a81953373e67 ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: no
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Transfer token expired
+    at Transit.Session.requireValid(Source.kt:180)
+    at Transit.TransferModel.sync(Source.kt:261)
+    at Transit.TransferScreen.refresh(Source.kt:112)
+
+=== report r_d2215ae6f6f1671e ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 4
+crashed: yes
+user: u_48
+
+CacheException: entry 90352 no longer resident
+    at Garden.WeatherCache.read(Source.kt:459)
+    at Garden.Scheduler.run(Source.kt:214)
+    at Garden.WeatherModel.sync(Source.kt:78)
+    at Garden.WeatherScreen.refresh(Source.kt:246)
+
+=== report r_becb6a8db3eaae68 ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: yes
+
+IllegalArgumentException: invalid Mixer unit 36873
+    at Audio.Format.decode(Source.kt:185)
+    at Audio.MixerModel.sync(Source.kt:23)
+    at Audio.MixerScreen.refresh(Source.kt:316)
+
+=== report r_41f4f0cfe325506d ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: yes
+user: u_32
+
+SessionException: Ticket token expired
+    at Museum.Session.requireValid(Source.kt:127)
+    at Museum.TicketModel.sync(Source.kt:278)
+    at Museum.TicketScreen.refresh(Source.kt:410)
+
+=== report r_00c38b77bb53032d ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: yes
+user: u_1
+
+CacheException: entry 71107 no longer resident
+    at Museum.TicketCache.read(Source.kt:150)
+    at Museum.TicketModel.sync(Source.kt:470)
+    at Museum.TicketScreen.refresh(Source.kt:163)
+
+=== report r_c383c26ab8fea7d0 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: yes
+user: u_4
+
+CacheException: entry 6576 no longer resident
+    at Museum.GalleryCache.read(Source.kt:416)
+    at Museum.GalleryModel.sync(Source.kt:52)
+    at Museum.GalleryScreen.refresh(Source.kt:440)
+
+=== report r_d510e4ceea7058a9 ===
+time: 2026-02-16T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: no
+user: u_4
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Schedule unit 16072
+    at Transit.Format.decode(Source.kt:205)
+    at Transit.ScheduleModel.sync(Source.kt:458)
+    at Transit.ScheduleScreen.refresh(Source.kt:133)
+
+=== report r_205ed045c6d929c2 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: yes
+user: u_29
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Weather unit 45302
+    at Garden.Format.decode(Source.kt:497)
+    at Garden.WeatherModel.sync(Source.kt:55)
+
+=== report r_99ac009a4da8bf74 ===
+time: 2026-02-19T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: no
+user: u_13
+
+SessionException: Encoder token expired
+    at Audio.Session.requireValid(Source.kt:102)
+    at Audio.EncoderModel.sync(Source.kt:163)
+    at Audio.EncoderScreen.refresh(Source.kt:26)
+
+=== report r_298503fe242b20d1 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: no
+
+SessionException: Weather token expired
+    at Garden.Session.requireValid(Source.kt:292)
+    at Garden.WeatherModel.sync(Source.kt:326)
+
+=== report r_ad94d73782135907 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 6
+crashed: yes
+user: u_36
+
+IllegalArgumentException: invalid Gallery unit 331
+    at Museum.Format.decode(Source.kt:315)
+    at Museum.GalleryModel.sync(Source.kt:151)
+    at Museum.GalleryScreen.refresh(Source.kt:396)
+
+=== report r_4b7bd76f05c90340 ===
+time: 2026-02-15T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: no
+user: u_26
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Transfer token expired
+    at Transit.Session.requireValid(Source.kt:349)
+    at Transit.TransferModel.sync(Source.kt:290)
+    at Transit.TransferScreen.refresh(Source.kt:425)
+
+=== report r_dbbb0990c195f4a9 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: no
+
+IllegalArgumentException: invalid Encoder unit 90230
+    at Audio.Format.decode(Source.kt:115)
+    at Audio.EncoderModel.sync(Source.kt:444)
+    at Audio.EncoderScreen.refresh(Source.kt:156)
+
+=== report r_deee352226dbfce7 ===
+time: 2026-02-16T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: no
+user: u_59
+
+CacheException: entry 92496 no longer resident
+    at Transit.ScheduleCache.read(Source.kt:336)
+    at Transit.ScheduleModel.sync(Source.kt:330)
+
+=== report r_7de149513a5cfc7f ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: no
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Catalog unit 19225
+    at Museum.Format.decode(Source.kt:348)
+    at Museum.CatalogModel.sync(Source.kt:192)
+    at Museum.CatalogScreen.refresh(Source.kt:59)
+
+=== report r_eee92d553e808a06 ===
+time: 2026-02-15T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: no
+user: u_34
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Fare token expired
+    at Transit.Session.requireValid(Source.kt:244)
+    at Transit.FareModel.sync(Source.kt:122)
+    at Transit.FareScreen.refresh(Source.kt:465)
+
+=== report r_ded6ad8e21e3f6c0 ===
+time: 2026-02-19T12:00:00Z
+release: 2.2
+device: Phone 4
+crashed: no
+user: u_23
+
+SessionException: Weather token expired
+    at Garden.Session.requireValid(Source.kt:398)
+    at Garden.WeatherModel.sync(Source.kt:17)
+
+=== report r_1bef9011b3ef4fba ===
+time: 2026-02-16T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: yes
+user: u_17
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: CacheException: entry 54266 no longer resident
+    at Museum.GalleryCache.read(Source.kt:2)
+    at Museum.GalleryModel.sync(Source.kt:48)
+    at Museum.GalleryScreen.refresh(Source.kt:44)
+
+=== report r_44d13bd31625b9b9 ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+user: u_7
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Catalog token expired
+    at Museum.Session.requireValid(Source.kt:237)
+    at Museum.CatalogModel.sync(Source.kt:366)
+    at Museum.CatalogScreen.refresh(Source.kt:285)
+
+=== report r_5276a9a3c5d83c62 ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: yes
+user: u_1
+
+CacheException: entry 83639 no longer resident
+    at Transit.FareCache.read(Source.kt:291)
+    at Transit.FareModel.sync(Source.kt:197)
+    at Transit.FareScreen.refresh(Source.kt:290)
+
+=== report r_d0145b7bc8d9e60f ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 4
+crashed: no
+
+IllegalArgumentException: invalid Equalizer unit 50552
+    at Audio.Format.decode(Source.kt:138)
+    at Audio.Scheduler.run(Source.kt:78)
+    at Audio.EqualizerModel.sync(Source.kt:395)
+    at Audio.EqualizerScreen.refresh(Source.kt:307)
+
+=== report r_e0781ae604e8e8c5 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: no
+user: u_45
+
+SessionException: Fare token expired
+    at Transit.Session.requireValid(Source.kt:21)
+    at Transit.FareModel.sync(Source.kt:486)
+    at Transit.FareScreen.refresh(Source.kt:248)
+
+=== report r_bc83a988e1599615 ===
+time: 2026-02-16T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+user: u_13
+
+CacheException: entry 92337 no longer resident
+    at Museum.GalleryCache.read(Source.kt:447)
+    at Museum.GalleryModel.sync(Source.kt:390)
+    at Museum.GalleryScreen.refresh(Source.kt:29)
+
+=== report r_b51f4ea557702dc6 ===
+time: 2026-02-19T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: no
+user: u_36
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Fare token expired
+    at Transit.Session.requireValid(Source.kt:38)
+    at Transit.FareModel.sync(Source.kt:473)
+    at Transit.FareScreen.refresh(Source.kt:335)
+
+=== report r_ebd6721c21794862 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: no
+user: u_22
+
+SessionException: Equalizer token expired
+    at Audio.Session.requireValid(Source.kt:376)
+    at Audio.EqualizerModel.sync(Source.kt:479)
+
+=== report r_ac23985bae258e93 ===
+time: 2026-02-15T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+user: u_25
+
+IllegalArgumentException: invalid Irrigation unit 20313
+    at Garden.Format.decode(Source.kt:207)
+    at Garden.IrrigationModel.sync(Source.kt:402)
+
+=== report r_10b79ea22204ff9a ===
+time: 2026-02-19T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: yes
+user: u_11
+
+CacheException: entry 27391 no longer resident
+    at Audio.EqualizerCache.read(Source.kt:132)
+    at Audio.EqualizerModel.sync(Source.kt:468)
+    at Audio.EqualizerScreen.refresh(Source.kt:224)
+
+=== report r_74776d7c74cc9f9d ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: yes
+user: u_7
+
+IllegalArgumentException: invalid Fare unit 67404
+    at Transit.Format.decode(Source.kt:279)
+    at Transit.FareModel.sync(Source.kt:423)
+    at Transit.FareScreen.refresh(Source.kt:445)
+
+=== report r_38fc4248a8f64198 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+
+CacheException: entry 66764 no longer resident
+    at Transit.ScheduleCache.read(Source.kt:35)
+    at Transit.ScheduleModel.sync(Source.kt:362)
+    at Transit.ScheduleScreen.refresh(Source.kt:94)
+
+=== report r_4b3afe6419b88620 ===
+time: 2026-02-19T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: no
+user: u_22
+
+IllegalArgumentException: invalid Weather unit 42580
+    at Garden.Format.decode(Source.kt:186)
+    at Garden.Scheduler.run(Source.kt:258)
+    at Garden.WeatherModel.sync(Source.kt:376)
+    at Garden.WeatherScreen.refresh(Source.kt:76)
+
+=== report r_695e95281ffae23b ===
+time: 2026-02-15T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: no
+user: u_40
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: CacheException: entry 49000 no longer resident
+    at Audio.EncoderCache.read(Source.kt:183)
+    at Audio.Scheduler.run(Source.kt:170)
+    at Audio.EncoderModel.sync(Source.kt:264)
+    at Audio.EncoderScreen.refresh(Source.kt:261)
+
+=== report r_8cb169b51cea0a35 ===
+time: 2026-02-15T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: yes
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: CacheException: entry 11645 no longer resident
+    at Garden.WeatherCache.read(Source.kt:101)
+    at Garden.Scheduler.run(Source.kt:196)
+    at Garden.WeatherModel.sync(Source.kt:466)
+    at Garden.WeatherScreen.refresh(Source.kt:319)
+
+=== report r_99e3b3a8be7c9902 ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: no
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Gallery token expired
+    at Museum.Session.requireValid(Source.kt:440)
+    at Museum.GalleryModel.sync(Source.kt:470)
+    at Museum.GalleryScreen.refresh(Source.kt:27)
+
+=== report r_ce1ae0cc27b8e95e ===
+time: 2026-02-19T12:00:00Z
+release: 2.2
+device: Phone 4
+crashed: yes
+user: u_35
+
+IllegalArgumentException: invalid Weather unit 72461
+    at Garden.Format.decode(Source.kt:484)
+    at Garden.WeatherModel.sync(Source.kt:139)
+    at Garden.WeatherScreen.refresh(Source.kt:29)
+
+=== report r_8a34960156e93fec ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+user: u_39
+
+CacheException: entry 8125 no longer resident
+    at Garden.ValveCache.read(Source.kt:328)
+    at Garden.ValveModel.sync(Source.kt:195)
+    at Garden.ValveScreen.refresh(Source.kt:273)
+
+=== report r_bd552c383ad3cf38 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 6
+crashed: yes
+user: u_59
+
+CacheException: entry 13266 no longer resident
+    at Transit.ScheduleCache.read(Source.kt:365)
+    at Transit.ScheduleModel.sync(Source.kt:305)
+    at Transit.ScheduleScreen.refresh(Source.kt:394)
+
+=== report r_417cb48ed84d1d69 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: yes
+user: u_44
+
+IllegalArgumentException: invalid Irrigation unit 33648
+    at Garden.Format.decode(Source.kt:315)
+    at Garden.IrrigationModel.sync(Source.kt:159)
+    at Garden.IrrigationScreen.refresh(Source.kt:227)
+
+=== report r_b1a06577a32b147c ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+
+SessionException: Valve token expired
+    at Garden.Session.requireValid(Source.kt:122)
+    at Garden.Scheduler.run(Source.kt:91)
+    at Garden.ValveModel.sync(Source.kt:180)
+    at Garden.ValveScreen.refresh(Source.kt:154)
+
+=== report r_3ba89f29ed0e5aae ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: no
+user: u_56
+
+SessionException: Irrigation token expired
+    at Garden.Session.requireValid(Source.kt:228)
+    at Garden.IrrigationModel.sync(Source.kt:258)
+
+=== report r_4e7d95bbdfbf0aaa ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: yes
+user: u_42
+
+SessionException: Encoder token expired
+    at Audio.Session.requireValid(Source.kt:344)
+    at Audio.EncoderModel.sync(Source.kt:347)
+    at Audio.EncoderScreen.refresh(Source.kt:451)
+
+=== report r_5a95f207d26f874d ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: no
+user: u_50
+
+IllegalArgumentException: invalid Catalog unit 53598
+    at Museum.Format.decode(Source.kt:262)
+    at Museum.CatalogModel.sync(Source.kt:273)
+    at Museum.CatalogScreen.refresh(Source.kt:135)
+
+=== report r_21136c1aec9a4c17 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: yes
+user: u_8
+
+IllegalArgumentException: invalid Transfer unit 72831
+    at Transit.Format.decode(Source.kt:327)
+    at Transit.TransferModel.sync(Source.kt:141)
+
+=== report r_d4700710e31f5cb8 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: yes
+user: u_23
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Equalizer unit 85433
+    at Audio.Format.decode(Source.kt:418)
+    at Audio.EqualizerModel.sync(Source.kt:93)
+    at Audio.EqualizerScreen.refresh(Source.kt:419)
+
+=== report r_186cddaa97d61860 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: no
+user: u_30
+
+SessionException: Valve token expired
+    at Garden.Session.requireValid(Source.kt:490)
+    at Garden.ValveModel.sync(Source.kt:200)
+    at Garden.ValveScreen.refresh(Source.kt:360)
+
+=== report r_4aacbbee73a6c5cb ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 6
+crashed: no
+user: u_23
+
+CacheException: entry 41215 no longer resident
+    at Museum.GalleryCache.read(Source.kt:110)
+    at Museum.GalleryModel.sync(Source.kt:181)
+    at Museum.GalleryScreen.refresh(Source.kt:204)
+
+=== report r_0d31d2a3fc19082e ===
+time: 2026-02-15T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: no
+user: u_13
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Tour token expired
+    at Museum.Session.requireValid(Source.kt:229)
+    at Museum.TourModel.sync(Source.kt:126)
+    at Museum.TourScreen.refresh(Source.kt:86)
+
+=== report r_437876937e57a6fb ===
+time: 2026-02-15T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: yes
+user: u_37
+
+SessionException: Catalog token expired
+    at Museum.Session.requireValid(Source.kt:83)
+    at Museum.CatalogModel.sync(Source.kt:207)
+    at Museum.CatalogScreen.refresh(Source.kt:89)
+
+=== report r_24f3966db3b7512b ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: yes
+user: u_30
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Transfer unit 6121
+    at Transit.Format.decode(Source.kt:451)
+    at Transit.TransferModel.sync(Source.kt:311)
+    at Transit.TransferScreen.refresh(Source.kt:301)
+
+=== report r_5c05aaff264538d2 ===
+time: 2026-02-16T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: no
+user: u_52
+
+SessionException: Soil token expired
+    at Garden.Session.requireValid(Source.kt:205)
+    at Garden.SoilModel.sync(Source.kt:256)
+    at Garden.SoilScreen.refresh(Source.kt:212)
+
+=== report r_89b9235ab3f14749 ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: yes
+user: u_45
+
+SessionException: Schedule token expired
+    at Transit.Session.requireValid(Source.kt:345)
+    at Transit.Scheduler.run(Source.kt:203)
+    at Transit.ScheduleModel.sync(Source.kt:144)
+    at Transit.ScheduleScreen.refresh(Source.kt:26)
+
+=== report r_1be4f503a9578cef ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: yes
+user: u_13
+
+IllegalArgumentException: invalid Equalizer unit 21920
+    at Audio.Format.decode(Source.kt:242)
+    at Audio.EqualizerModel.sync(Source.kt:348)
+    at Audio.EqualizerScreen.refresh(Source.kt:487)
+
+=== report r_d6b4be664f57508f ===
+time: 2026-02-16T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: yes
+user: u_44
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Encoder token expired
+    at Audio.Session.requireValid(Source.kt:429)
+    at Audio.Scheduler.run(Source.kt:131)
+    at Audio.EncoderModel.sync(Source.kt:189)
+    at Audio.EncoderScreen.refresh(Source.kt:453)
+
+=== report r_9601a90a2204959f ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+user: u_26
+
+IllegalArgumentException: invalid Gallery unit 23213
+    at Museum.Format.decode(Source.kt:272)
+    at Museum.GalleryModel.sync(Source.kt:179)
+    at Museum.GalleryScreen.refresh(Source.kt:440)
+
+=== report r_cf07634187da3259 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: no
+user: u_58
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: CacheException: entry 4135 no longer resident
+    at Transit.TransferCache.read(Source.kt:228)
+    at Transit.TransferModel.sync(Source.kt:465)
+    at Transit.TransferScreen.refresh(Source.kt:453)
+
+=== report r_345f82a4e8dad6a5 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: no
+user: u_12
+
+IllegalArgumentException: invalid Transfer unit 3341
+    at Transit.Format.decode(Source.kt:154)
+    at Transit.TransferModel.sync(Source.kt:451)
+    at Transit.TransferScreen.refresh(Source.kt:200)
+
+=== report r_2aff8f138a8ed5ed ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: no
+user: u_22
+
+SessionException: Ticket token expired
+    at Museum.Session.requireValid(Source.kt:237)
+    at Museum.TicketModel.sync(Source.kt:305)
+
+=== report r_5b824813abc8f0e3 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: yes
+user: u_30
+
+CacheException: entry 74087 no longer resident
+    at Garden.IrrigationCache.read(Source.kt:113)
+    at Garden.Scheduler.run(Source.kt:99)
+    at Garden.IrrigationModel.sync(Source.kt:444)
+    at Garden.IrrigationScreen.refresh(Source.kt:70)
+
+=== report r_3aa43bacc6aae69e ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: yes
+user: u_8
+
+SessionException: Valve token expired
+    at Garden.Session.requireValid(Source.kt:172)
+    at Garden.ValveModel.sync(Source.kt:299)
+    at Garden.ValveScreen.refresh(Source.kt:193)
+
+=== report r_44d515b0975c6b84 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: yes
+user: u_24
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: CacheException: entry 86642 no longer resident
+    at Audio.EqualizerCache.read(Source.kt:181)
+    at Audio.Scheduler.run(Source.kt:442)
+    at Audio.EqualizerModel.sync(Source.kt:463)
+
+=== report r_8af56cb7a1d828df ===
+time: 2026-02-16T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: yes
+user: u_21
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: CacheException: entry 11756 no longer resident
+    at Transit.FareCache.read(Source.kt:95)
+    at Transit.FareModel.sync(Source.kt:476)
+    at Transit.FareScreen.refresh(Source.kt:126)
+
+=== report r_bb461b0fbf29b7b4 ===
+time: 2026-02-16T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: yes
+user: u_25
+
+SessionException: Catalog token expired
+    at Museum.Session.requireValid(Source.kt:188)
+    at Museum.CatalogModel.sync(Source.kt:496)
+    at Museum.CatalogScreen.refresh(Source.kt:273)
+
+=== report r_5d21b92c8329e453 ===
+time: 2026-02-17T12:00:00Z
+release: 2.2
+device: Phone 7
+crashed: yes
+user: u_47
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Equalizer unit 73575
+    at Audio.Format.decode(Source.kt:146)
+    at Audio.Scheduler.run(Source.kt:63)
+    at Audio.EqualizerModel.sync(Source.kt:109)
+    at Audio.EqualizerScreen.refresh(Source.kt:301)
+
+=== report r_c9ee970477037908 ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: yes
+user: u_50
+
+SessionException: Transfer token expired
+    at Transit.Session.requireValid(Source.kt:267)
+    at Transit.TransferModel.sync(Source.kt:184)
+    at Transit.TransferScreen.refresh(Source.kt:435)
+
+=== report r_9865dcc2ffd94faa ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 4
+crashed: yes
+user: u_42
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Mixer unit 75994
+    at Audio.Format.decode(Source.kt:160)
+    at Audio.Scheduler.run(Source.kt:284)
+    at Audio.MixerModel.sync(Source.kt:36)
+    at Audio.MixerScreen.refresh(Source.kt:410)
+
+=== report r_a4f247a1d6c08b04 ===
+time: 2026-02-16T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: no
+user: u_8
+
+SessionException: Arrival token expired
+    at Transit.Session.requireValid(Source.kt:480)
+    at Transit.ArrivalModel.sync(Source.kt:393)
+    at Transit.ArrivalScreen.refresh(Source.kt:215)
+
+=== report r_48bb0fef2ecbb0ea ===
+time: 2026-02-21T12:00:00Z
+release: 2.2
+device: Phone 3
+crashed: yes
+user: u_13
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: CacheException: entry 15418 no longer resident
+    at Transit.ArrivalCache.read(Source.kt:192)
+    at Transit.ArrivalModel.sync(Source.kt:399)
+
+=== report r_534e2730fb2e2b78 ===
+time: 2026-02-18T12:00:00Z
+release: 2.2
+device: Phone 8
+crashed: yes
+user: u_23
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: IllegalArgumentException: invalid Ticket unit 39238
+    at Museum.Format.decode(Source.kt:437)
+    at Museum.TicketModel.sync(Source.kt:78)
+
+=== report r_5c48dfe34f79396e ===
+time: 2026-02-15T12:00:00Z
+release: 2.2
+device: Phone 1
+crashed: no
+user: u_55
+
+SessionException: Equalizer token expired
+    at Audio.Session.requireValid(Source.kt:1)
+    at Audio.EqualizerModel.sync(Source.kt:415)
+
+=== report r_ef5bc96fa395231c ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 5
+crashed: no
+
+SessionException: Ticket token expired
+    at Museum.Session.requireValid(Source.kt:298)
+    at Museum.TicketModel.sync(Source.kt:235)
+    at Museum.TicketScreen.refresh(Source.kt:61)
+
+=== report r_be10b3fb37f04be5 ===
+time: 2026-02-19T12:00:00Z
+release: 2.2
+device: Phone 6
+crashed: no
+user: u_42
+
+IllegalArgumentException: invalid Encoder unit 437
+    at Audio.Format.decode(Source.kt:150)
+    at Audio.EncoderModel.sync(Source.kt:219)
+    at Audio.EncoderScreen.refresh(Source.kt:8)
+
+=== report r_e684d3141f090060 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 6
+crashed: no
+user: u_20
+
+TaskException: worker stopped
+    at java.util.Task.run(Task.java:7)
+Caused by: SessionException: Irrigation token expired
+    at Garden.Session.requireValid(Source.kt:151)
+    at Garden.IrrigationModel.sync(Source.kt:154)
+    at Garden.IrrigationScreen.refresh(Source.kt:400)
+
+=== report r_83bdb255075c0414 ===
+time: 2026-02-20T12:00:00Z
+release: 2.2
+device: Phone 2
+crashed: no
+user: u_14
+
+CacheException: entry 40169 no longer resident
+    at Garden.WeatherCache.read(Source.kt:319)
+    at Garden.WeatherModel.sync(Source.kt:390)
