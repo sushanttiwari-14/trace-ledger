@@ -1,5 +1,6 @@
 import json, os, sqlite3
 from pathlib import Path
+from threading import Lock
 from flask import Flask, g, request, abort, render_template
 import ledger
 from matcher import signature
@@ -90,6 +91,25 @@ def timeline(times):
     return dict(bins=bins, labels=labels, peak=max(bins), hours=step // 3600)
 
 
+# One immutable-by-convention view. Revision and rows come from the same
+# read transaction. Even a late reader publishing an old view can only
+# cause a cache miss for a newer request.
+_view_lock = Lock()
+_last_view = (None, None)
+
+
+def current_view(db, week):
+    global _last_view
+    key = (app.config["DB"], g.token, week)
+    with _view_lock:
+        if _last_view[0] == key:
+            return _last_view[1]
+    result = ledger.overview(db, week)
+    with _view_lock:
+        _last_view = (key, result)
+    return result
+
+
 @app.get("/")
 @app.get("/issues/<int:i>")
 def index(i=None):
@@ -103,7 +123,7 @@ def index(i=None):
         if w
         else {}
     )
-    issues = ledger.overview(db, w)
+    issues = current_view(db, w)
     size = Path(app.config["DB"]).stat().st_size if latest else 0
     ctx = dict(
         r=receipt,

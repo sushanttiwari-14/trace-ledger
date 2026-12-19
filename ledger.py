@@ -163,17 +163,23 @@ def distinguish_titles(db, result):
     groups = defaultdict(list)
     for item in result.values():
         groups[item["title"]].append(item)
+    if all(len(items) == 1 for items in groups.values()):
+        return
+    founders = dict(
+        db.execute(
+            "select i,s from reports join signatures using(k) where example is null"
+        )
+    )
     for title, items in groups.items():
         if len(items) < 2:
             continue
         paths = {}
         for item in items:
-            row = db.execute(
-                "select s from reports join signatures using(k) where i=? and example is null",
-                (item["i"],),
-            ).fetchone()
-            calls = json.loads(row[0])[2]
+            _, message, calls, operation = json.loads(founders[item["i"]])
             paths[item["i"]] = [".".join(f.split(".")[-2:]) for f in calls[1:]]
+            # A shared helper can have the same caller across several features.
+            if operation or message:
+                paths[item["i"]].append((operation or message)[:48])
         frequencies = Counter(name for names in paths.values() for name in set(names))
         for item in items:
             choices = [name for name in paths[item["i"]] if frequencies[name] == 1]
