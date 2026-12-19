@@ -1,8 +1,11 @@
 """Online identity assignment. Candidate aliases must also agree with their founder."""
 
 import re
+from bisect import bisect_left
+from math import fsum, log
+from itertools import chain
 from difflib import SequenceMatcher
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 LIB = (
     "android.",
@@ -137,9 +140,14 @@ def signature(trace):
         app = [x for x in calls if not x.startswith(LIB)]
         if app:
             break
-    frames = tuple(dict.fromkeys(app or fallback))[:10] or tuple(
-        parts[-1].splitlines()[:5]
-    )
+    if cause == "Stack" and not message and not operation:
+        # Without an exception even framework calls and repeats can distinguish paths.
+        frames = tuple(calls or fallback)
+    elif not message and not operation and app and DIAGNOSTIC.search(app[0]):
+        frames = tuple(app)
+    else:
+        frames = tuple(dict.fromkeys(app or fallback))[:10]
+    frames = frames or tuple(parts[-1].splitlines()[:5])
     return cause, message, frames, operation
 
 
@@ -274,6 +282,8 @@ def related(a, b, threshold=DEFAULT_SIMILARITY):
         return
     if f == g and m == n:
         return "Identical normalized signature"
+    if cause == "Stack" and not (m or operation):
+        return
     if (
         not operation
         and (not m or not n)
@@ -373,6 +383,73 @@ def anchors(frames):
         )
 
 
+DIAGNOSTIC_MIN_DEPTH = 11
+DIAGNOSTIC_DICE = 0.80
+
+
+def diagnostic_path(sig):
+    cause, message, frames, operation = sig
+    return (
+        cause != "Stack"
+        and not message
+        and not operation
+        and len(frames) >= DIAGNOSTIC_MIN_DEPTH
+        and DIAGNOSTIC.search(frames[0]) is not None
+    )
+
+
+def lookup_keys(sig):
+    cause, message, frames, operation = sig
+    if cause == "Stack" and not (message or operation):
+        return ()
+    if diagnostic_path(sig):
+        return (("diagnostic", *frames[:2]),)
+    return anchors(frames)
+
+
+class DiagnosticWeights:
+    """One fixed corpus per week, with one vote per distinct path."""
+
+    def __init__(self, signatures):
+        self.calls = {}
+        frequency = Counter()
+        for sig in signatures:
+            if diagnostic_path(sig):
+                frames = sig[2]
+                if frames not in self.calls:
+                    self.calls[frames] = frozenset(frames)
+                    frequency.update(self.calls[frames])
+        count = len(self.calls)
+        self.weight = {
+            f: 1 + log((count + 1) / (df + 1)) for f, df in frequency.items()
+        }
+        self.mass = {
+            f: fsum(map(self.weight.get, calls)) for f, calls in self.calls.items()
+        }
+
+    def match(self, f, g):
+        if f not in self.calls or g not in self.calls or f[:2] != g[:2]:
+            return
+        shared = self.calls[f] & self.calls[g]
+        overlap = fsum(map(self.weight.get, shared))
+        if 2 * overlap < DIAGNOSTIC_DICE * (self.mass[f] + self.mass[g]):
+            return
+        # Reversed or reordered call paths can have identical bags of frames.
+        # Longest ordered subsequence over first occurrences, O(n log n).
+        positions = {call: i for i, call in enumerate(dict.fromkeys(f))}
+        tails = []
+        for call in dict.fromkeys(g):
+            if call in shared:
+                index = positions[call]
+                slot = bisect_left(tails, index)
+                if slot == len(tails):
+                    tails.append(index)
+                else:
+                    tails[slot] = index
+        if len(tails) >= max(3, DIAGNOSTIC_DICE * len(shared)):
+            return "Same diagnostic entry and shared calls in order, weighted by rarity"
+
+
 class Matcher:
     """Only compare paths sharing cause, operation and at least one call.
 
@@ -387,6 +464,10 @@ class Matcher:
         self.founders = {}
         self.variants = defaultdict(int)
         self.count = 0
+        self.diagnostics = DiagnosticWeights(())
+
+    def prepare_week(self, signatures):
+        self.diagnostics = DiagnosticWeights(chain(self.exact, signatures))
 
     def remember(self, s, i, key, founder):
         # Older databases can contain two founders that normalize identically.
@@ -400,20 +481,23 @@ class Matcher:
             return
         else:
             self.variants[i] += 1
-        for frame in anchors(s[2]):
+        for frame in lookup_keys(s):
             self.postings[s[0], s[3], frame].add((key, i, s))
 
     def assign(self, s, key):
         if s in self.exact:
             return (*self.exact[s], "Identical normalized signature")
         candidates = set()
-        for frame in anchors(s[2]):
+        for frame in lookup_keys(s):
             candidates.update(self.postings.get((s[0], s[3], frame), ()))
         hits = {}
         for k, i, t in sorted(candidates):
             if i in hits:
                 continue
-            why = related(s, t, self.threshold)
+            if diagnostic_path(s):
+                why = self.diagnostics.match(s[2], t[2])
+            else:
+                why = related(s, t, self.threshold)
             if why:
                 hits[i] = (k, why)
                 if len(hits) > 1:

@@ -13,7 +13,7 @@ def connect(path):
 
 def setup(db):
     version = db.execute("pragma user_version").fetchone()[0]
-    if version > 4:
+    if version > 5:
         raise RuntimeError("This history needs a newer Trace Ledger version.")
     db.executescript(
         """
@@ -31,16 +31,22 @@ def setup(db):
     )
 
     # Upgrade cached features without reassigning historical reports or IDs.
-    if version < 4:
+    if version < 5:
         with db:
-            for k, trace in db.execute(
-                "select k,trace from traces join signatures using(k)"
+            # Old ten-frame keys can expand into several paths. Revisit every
+            # occurrence so each previously accepted path retains its issue.
+            db.execute("delete from signatures")
+            seen = set()
+            for k, trace, example in db.execute(
+                "select k,trace,example from traces join reports using(k) order by k"
             ):
-                db.execute(
-                    "update signatures set s=? where k=?",
-                    (json.dumps(signature(trace)), k),
-                )
-            db.execute("pragma user_version=4")
+                sig = signature(trace)
+                if example is None or sig not in seen:
+                    db.execute(
+                        "insert into signatures values(?,?)", (k, json.dumps(sig))
+                    )
+                    seen.add(sig)
+            db.execute("pragma user_version=5")
 
 
 def token(db):
@@ -99,6 +105,7 @@ def ingest(db, stream, name):
         )
 
     db.execute("create index temp.by_signature on pending(bucket,id)")
+    engine.prepare_week(first_ids)
     for s in weekly_order(first_ids):
         for row in db.execute(
             "select id,stamp,release,user,device,crash,trace from pending where bucket=? order by id",
