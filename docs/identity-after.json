@@ -1,0 +1,115 @@
+{
+  "issues": 48,
+  "exact": 48,
+  "fragmented": 0,
+  "contaminated": 0,
+  "correct": 1227,
+  "wrong": 0,
+  "missed": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "receipts": [
+    [
+      91,
+      0,
+      0
+    ],
+    [
+      79,
+      0,
+      0
+    ],
+    [
+      96,
+      0,
+      0
+    ],
+    [
+      80,
+      0,
+      0
+    ]
+  ],
+  "weekly": [
+    {
+      "expected": {
+        "New": 38
+      },
+      "actual": {
+        "New": 38
+      },
+      "false": {},
+      "missed": {},
+      "correct": 38
+    },
+    {
+      "expected": {
+        "Ongoing": 28,
+        "Quiet": 10,
+        "New": 8
+      },
+      "actual": {
+        "Ongoing": 28,
+        "Quiet": 10,
+        "New": 8
+      },
+      "false": {},
+      "missed": {},
+      "correct": 46
+    },
+    {
+      "expected": {
+        "Quiet": 10,
+        "Ongoing": 28,
+        "Back": 8,
+        "New": 2
+      },
+      "actual": {
+        "Quiet": 10,
+        "Ongoing": 28,
+        "Back": 8,
+        "New": 2
+      },
+      "false": {},
+      "missed": {},
+      "correct": 48
+    },
+    {
+      "expected": {
+        "Back": 8,
+        "Ongoing": 27,
+        "Quiet": 13
+      },
+      "actual": {
+        "Back": 8,
+        "Ongoing": 27,
+        "Quiet": 13
+      },
+      "false": {},
+      "missed": {},
+      "correct": 48
+    }
+  ],
+  "cross_release": [
+    903,
+    903
+  ],
+  "seconds": 0.19001970899999998,
+  "peak_python_bytes": 567954,
+  "expected_status_accuracy": 1.0,
+  "actual_status_accuracy": 1.0,
+  "trials": 100,
+  "stable_ids": 100,
+  "stable_partitions": 100,
+  "issues_range": [
+    48,
+    48.0,
+    48
+  ],
+  "f1_range": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}
