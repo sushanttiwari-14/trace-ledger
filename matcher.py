@@ -272,7 +272,12 @@ def anchors(frames):
     yield from frames
     # A pair of local symbols can survive a package relocation.
     if len(frames) >= 2:
-        yield tuple(".".join(x.split(".")[-2:]) for x in frames[:2])
+        # Retrieve by class and caller. aligned() still verifies method
+        # compatibility, namespace, message and both caller symbols.
+        yield (
+            frames[0].rsplit(".", 2)[-2] if "." in frames[0] else frames[0],
+            ".".join(frames[1].split(".")[-2:]),
+        )
 
 
 class Matcher:
