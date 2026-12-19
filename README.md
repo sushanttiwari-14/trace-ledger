@@ -57,6 +57,7 @@ From the activated environment run
 ```sh
 python -m unittest -v
 python field_eval.py
+python field_eval.py tests/fixtures/holdout/exports
 python evaluate.py --sweep
 python stress.py
 python benchmark.py
@@ -83,6 +84,10 @@ One local run peaked at 42.4 MiB RSS with 16.9 ms warm overview p95 across 30 qu
 | Revised | 141 | 0 | 0 | 100% |
 
 The fixture and labels were frozen in `452c5c4` before the matcher changes in `c9c8c9a`. To reproduce the first row, run the current field evaluator with the code from the fixture commit in a separate directory. The same author designed both the tests and matcher around known risks. Treat this result as regression evidence, not an unbiased estimate for new apps.
+
+### First evaluation on held-out reports
+
+After freezing the matcher in `eb574f4`, I generated and committed [four new synthetic exports](tests/fixtures/holdout) before scoring. The first run grouped 346 reports from 48 simulated faults into 60 issues. It correctly joined 1,156 pairs, wrongly joined none and missed 71 (97.02% pairwise F1). Seven faults split. No tuning followed this evaluation. The generator and matcher share an author, and the sample covers only three defect families.
 
 ### Optional browser regression suite
 
@@ -114,4 +119,4 @@ The suite starts a temporary local server on an allocated port and uses a dispos
 
 ## AI assistance
 
-OpenAI Codex used the supplied research, existing baselines and assignment to develop the matcher, implement the application, write and run tests, automate browser checks, record the demonstration and draft documentation. The labelled examples and authored regression cases informed rule selection. OpenAI image generation provided the decorative first-run artwork. The silent Chrome recording ends with actual evaluator output. No model runs during import or review.
+OpenAI Codex used the supplied research, existing baselines and assignment to develop the matcher, implement the application, write and run tests, automate browser checks, record the demonstration and draft documentation. The labelled examples and authored regression cases informed rule selection. Codex also authored the separate synthetic holdout after the matcher was frozen. OpenAI image generation provided the decorative first-run artwork. The silent Chrome recording ends with actual evaluator output. No model runs during import or review.

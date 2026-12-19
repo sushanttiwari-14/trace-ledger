@@ -17,7 +17,9 @@ I compared SequenceMatcher cutoffs on the first 160 message characters and on or
 | 0.75 | 0 | 28 |
 | 0.85 | 0 | 87 |
 
-I kept 0.65 as the stricter tested choice retaining all 6,922 pairs. A second evaluation used 88 synthetic reports frozen before this revision. The earlier matcher lost status codes after URL queries and merged unrelated timeouts. Extracting status separately, checking rename evidence and retaining symbols across location changes raised pairwise F1 from 86.90% to 100% (141 correct pairs). These authored cases target known risks. Similar operations, numeric error codes and obfuscated calls remain risks.
+I kept 0.65 as the stricter tested choice retaining all 6,922 pairs. A second evaluation used 88 synthetic reports frozen before this revision. The earlier matcher lost status codes after URL queries and merged unrelated timeouts. Extracting status separately, checking rename evidence and retaining symbols across location changes raised pairwise F1 from 86.90% to 100% (141 correct pairs). These authored cases target known risks. Replacing all numbers merged distinct explicit error codes. I now retain named codes, connection targets and short rejection reasons outside HTTP handling. Tests vary request IDs independently.
+
+After freezing the rules, I generated a separate synthetic set. On 346 reports across 48 faults, the matcher made zero wrong joins and missed 71 pairs (97.02% F1). Five of seven split faults involved simultaneous method and caller changes. These results cover only three simulated defect families.
 
 ## Which issue comes first?
 
