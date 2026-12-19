@@ -545,6 +545,24 @@ pre span:before {
 .diff > :first-child {
   grid-column: 1/-1;
 }
+.call-path {
+  padding: 0;
+  list-style: none;
+}
+.call-path li {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  gap: 6px;
+  border-bottom: 1px solid #555;
+  padding: 8px 4px;
+}
+.call-path code,
+.diff code {
+  overflow-wrap: anywhere;
+}
+.diff small {
+  display: none;
+}
 .changed {
   background: #422f24;
 }
@@ -729,6 +747,14 @@ article h2:not(:first-of-type) {
   .why,
   .diff {
     display: block;
+  }
+  .call-path li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .diff small {
+    display: block;
+    color: #ffb980;
+    margin-top: 6px;
   }
   .diff code {
     display: block;

@@ -113,6 +113,8 @@ def current_view(db, week):
 @app.get("/")
 @app.get("/issues/<int:i>")
 def index(i=None):
+    from evidence import compare_paths
+
     db = g.db
     latest = db.execute("select count(*) from weeks").fetchone()[0]
     w = min(latest, max(1, request.args.get("asof", latest, type=int)))
@@ -163,6 +165,7 @@ def index(i=None):
         return dict(record, sig=signature(record["trace"]))
 
     selected = fetch(request.args.get("key", rows[0]["k"], type=int))
+    example = fetch(selected["example"])
     releases = [
         x[0]
         for x in db.execute(
@@ -183,7 +186,10 @@ def index(i=None):
         rows=rows,
         week=week,
         s=selected,
-        b=fetch(selected["example"]),
+        b=example,
+        path_rows=compare_paths(example["sig"][2], selected["sig"][2])
+        if example
+        else [],
         releases=releases,
         **ctx,
     )

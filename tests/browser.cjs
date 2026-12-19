@@ -111,6 +111,8 @@ const { chromium, firefox, webkit } = require("playwright"),
       await wait("#panel:not([aria-busy]) .trace summary");
       await click(".trace summary");
       await wait(".diff");
+      await wait(".call-path li code");
+      assert.match(await p.innerText(".why"), /at import/);
       await layout(p, "comparison");
       await click(".trace summary");
       await p.locator(".event").nth(1).click();

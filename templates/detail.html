@@ -20,15 +20,26 @@
 <div class="why"><strong>Why grouped?</strong><span>
 {% if s.reason=='Ambiguous candidates' %}Several issues matched, so this report started a separate issue.
 {% elif not b %}No earlier signature matched. This report started the issue.
-{% elif s.reason=='Identical normalized signature' %}Exact signature · Same exception, normalized message and call path as {{b.id }}.
-{% else %}Similarity · {{s.reason}}. One candidate issue via report {{b.id}}.
+{% elif s.reason=='Identical normalized signature' %}Exact signature at import · Matched report {{b.id}} after normalization.
+{% else %}Similarity at import · {{s.reason}}. One candidate issue via report {{b.id}}.
 {% endif %}</span></div>
 <div class="trace" id="example"><strong>Stack trace</strong> · W{{s.w}}<a href="#reports">Reports ↓</a>
 {% if b %}<details><summary>Compare traces</summary>
-<div class="diff"><b>Clue</b><b>Earlier · {{b.id}}</b><b>Selected · {{s.id}}</b></div>
-{% for label,x,y in [('Cause',b.sig[0],s.sig[0]),('Message template',b.sig[1],s.sig[1]),('Calls',b.sig[2]|join(' → '),s.sig[2]|join(' → ')),('Operation',b.sig[3],s.sig[3]),('Release',b.release,s.release),('First location',b.trace.split('at ',1)[-1].splitlines()|first,s.trace.split('at ',1)[-1].splitlines()|first)] %}
-<div class="diff {{'changed' if x!=y}}"><strong>{{label}} · {{'ignored' if loop.index>4 else 'shared' if x==y else 'changed'}}</strong><code>{{x or '–'}}</code><code>{{y or '–'}}</code></div>
-{% endfor %}<p>Grouping is an estimate. Release and line numbers do not decide the match.</p><h3>Earlier trace</h3><pre tabindex="0">{{b.trace}}</pre></details>{% endif %}
+<h3>Execution path</h3>
+<p>Calls are listed from the failure outward. Shared calls align in order. Other rows show which trace supplied the call at that position.</p>
+<ol class="call-path">
+{% for label,call in path_rows %}
+<li class="{{'changed' if label!='Shared'}}"><b>{{label}}</b><code>{{call}}</code></li>
+{% endfor %}
+</ol>
+<p>These details use current normalization. The decision above was saved at import. A match does not prove a common root cause.</p>
+<div class="diff"><b>Report</b><b>Earlier · {{b.id}}</b><b>Selected · {{s.id}}</b></div>
+{% for label,x,y in [('Cause',b.sig[0],s.sig[0]),('Message template',b.sig[1],s.sig[1]),('Operation',b.sig[3],s.sig[3]),('Release',b.release,s.release)] %}
+{% if x or y %}
+<div class="diff {{'changed' if x!=y}}"><strong>{{label}} · {{'ignored' if label=='Release' else 'shared' if x==y else 'different'}}</strong><code><small>Earlier</small>{{x or '–'}}</code><code><small>Selected</small>{{y or '–'}}</code></div>
+{% endif %}
+{% endfor %}
+<p>Source line numbers and release labels do not decide the match. The original traces retain those details.</p><h3>Earlier trace</h3><pre tabindex="0">{{b.trace}}</pre></details>{% endif %}
 
 <div class="selection"><span>Selected · {{s.id}} · {{'Crashed' if s.crash else 'Caught'}}</span><button class="copy" data-copy="trace">Copy trace</button></div>
 <pre tabindex="0" aria-label="Selected stack trace">{% for line in s.trace.splitlines() %}<span class="{{'hit' if s.sig[2] and s.sig[2][0] in line}}" data-line="{{'%02d'|format(loop.index)}}">{{line}}</span>
