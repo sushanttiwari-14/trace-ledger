@@ -2,27 +2,27 @@
 
 [![CI](https://github.com/sushanttiwari-14/trace-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/sushanttiwari-14/trace-ledger/actions/workflows/ci.yml)
 
-Review weekly mobile crash exports on your own machine. Trace Ledger ranks issues by current reach and lets you follow a stable ID from the weekly totals to the reports and matching evidence behind it.
+Trace Ledger groups weekly crash reports and caught errors into issues, ranks them by how many people they affect this week, and keeps each issue’s ID stable across imports. Reports stay on your machine.
 
-[Watch the Chrome walkthrough](demo.mp4) · [Read the design decisions](DESIGN.md)
+**[Watch the 2 min 29 sec demo in your browser](https://sushanttiwari-14.github.io/trace-ledger/)** · [Run locally](#reviewer-quick-start) · [Design decisions](DESIGN.md) · [Results](#results)
 
-![Week three ranked issues and selected report evidence](docs/dashboard.png)
+The four Inito exports produced **24,410 accepted reports across 42 predicted issues**. On the 500 labelled reports from week one, the matcher recovered all 6,922 matching pairs with no incorrect joins. Only those 500 reports have ground truth.
 
-- Review current reach beside cumulative users, crashes and caught errors.
-- Inspect the report that justified a match, compare call paths and browse every occurrence.
-- Revisit any import without rolling back later history.
-
-## Desktop download
-
-[Apple Silicon Mac](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.1/Trace-Ledger-macOS-arm64.zip) · [Windows x64](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.1/Trace-Ledger-Windows-x64.zip) · [Checksums](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.1/SHA256SUMS.txt)
-
-For upgrades, read the [history compatibility note](docs/desktop.md#local-data) first. Extract the ZIP and open Trace Ledger. The included local server opens the workspace in your browser. Quit from the launcher. No separate Python installation is needed. Desktop history is separate from the source installation by default. The Mac build is ad hoc signed without notarization and Windows has no publisher signature. If your system blocks startup, use the source instructions below. [Desktop guide](docs/desktop.md)
-
-The four official weeks yielded **24,410 accepted reports and 42 predicted issues**. Pairwise F1 was 100% on the 500 labelled reports. The separate [SlowOps evaluation](docs/slowops.md) exposed a weakness on deep, shared reporting paths. [Identity results](docs/identity.md) · [Experiments and parser coverage](docs/engineering.md)
+![Week three with ranked issues on the left and the selected issue’s impact, timeline and stack trace on the right](docs/dashboard.png)
 
 ## Reviewer quick start
 
-CI covers Linux with Python 3.9, 3.12 and 3.14 and macOS with 3.14. Tested on macOS 26.7 (Apple Silicon), Python 3.9.6 and Chrome. Responsive checks also ran in desktop Safari 27, Playwright Firefox and WebKit. Install Python 3.9 or later with pip and SQLite, and Git. Use a current supported Python for a new environment. In Terminal, with access to this repository, run
+### Download the desktop app
+
+[Apple Silicon Mac](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.1/Trace-Ledger-macOS-arm64.zip) · [Windows x64](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.1/Trace-Ledger-Windows-x64.zip) · [Checksums](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.1/SHA256SUMS.txt)
+
+Extract the ZIP and open **Trace Ledger**. The launcher opens the app in your browser and includes Python. Choose **Quit** in the launcher to stop it.
+
+The Mac build is ad hoc signed without notarization. The Windows build is unsigned. If launch is blocked, use the source instructions below. Before upgrading, check [history compatibility](docs/desktop.md#local-data).
+
+### Run from source
+
+On macOS or Linux, install Git and Python 3.9 or later with pip and SQLite. From a terminal, run
 
 ```sh
 git clone https://github.com/sushanttiwari-14/trace-ledger.git
@@ -37,45 +37,28 @@ Open [Trace Ledger](http://127.0.0.1:8765). Flask renders HTML and Waitress serv
 
 If the port is busy, run `LEDGER_PORT=8767 python app.py` and open the printed address. Use the exact 127.0.0.1 address so the write origin check succeeds.
 
-For a quick walkthrough, drop [w1.txt](tests/fixtures/field/w1.txt) from the checkout onto the page and confirm. Import w2, w3 and w4 from the same folder in order. Use **Local Storage → Reset history** before switching datasets. For the official exports, start with the instructions below instead.
+Developed on macOS 26.7 (Apple Silicon) with Python 3.9.6 and Chrome. CI covers Linux with Python 3.9, 3.12 and 3.14 and macOS with 3.14.
 
-## Review an export
+## Review the four weeks
 
-1. Extract the [assignment ZIP](https://github.com/Inito-Team/hiring-assignments/raw/main/crash-report-categoriser/sample-data.zip). Place all five text files directly inside `data/` for the optional measurements below.
-2. Choose or drop `reports-week1.txt` and confirm. Review accepted, duplicate and invalid counts. Expand skipped reports for reasons and example line numbers.
-3. Open an issue. Select a week or browse all reports in pages of 50. Expand **Compare traces** to see ordered shared calls and calls unique to each side of the alignment. The saved decision reflects import time. The comparison uses current normalization. A founder has no earlier match.
-4. Select a row or use the up and down arrows to update the inspector. On narrow screens use the Issues button to return. Import weeks 2, 3 and 4 individually in order. Review a historical week using the week selector. Press `/` to search by ID or title and filter by status or exception. Copy ID and Copy trace use the clipboard. The highlighted occurrence identifies the selected report. The chart groups that import’s reports into equal UTC intervals. Hover a bar to see its count. New means first appearance, Ongoing means present in consecutive imports, Back means returning after a gap, and Quiet means absent now.
-5. Use Local Storage in the header to reset and confirm before testing another app. This clears all history but leaves the ID sequence advancing so an old link cannot point to a different issue.
+1. **Get the reports.** Extract [Inito’s sample ZIP](https://github.com/Inito-Team/hiring-assignments/raw/main/crash-report-categoriser/sample-data.zip). For a smaller example, use [the included synthetic exports](tests/fixtures/field) in order from `w1.txt` to `w4.txt`.
+2. **Import week one.** Drop `reports-week1.txt` onto the page and confirm. Expect 5,525 added, 54 duplicates and 19 invalid reports. Expand the receipt to see why records were skipped.
+3. **Inspect an issue.** Compare weekly users with cumulative users. Choose a matched report and expand **Compare traces** to see which calls are shared or different. The first report in an issue has no earlier match.
+4. **Follow the same ID.** Import weeks 2, 3 and 4 individually, in order. Press `/` to search by title or ID. In week three, filter by **Back** to find the issue that returned after a gap. Use the week selector to revisit earlier snapshots.
+5. **Switch datasets.** Choose **Local Storage → Reset history** and confirm. This clears the current database. The ID sequence continues so old links cannot point to unrelated issues.
 
-Data stays in `~/.trace-ledger/history.sqlite` unless LEDGER_DB overrides the path. Protect the local account. The database contains readable traces and reset is logical deletion. If a connection drops, reload and check the latest receipt before retrying. To correct an earlier import, reset and replay.
+| Status | What it means for the selected week |
+|---|---|
+| New | First appearance |
+| Ongoing | Present this week and last week |
+| Back | Present again after at least one week away |
+| Quiet | Seen previously and absent this week |
 
-## Architecture
+**Ranking.** The issue affecting the most distinct known users this week comes first. Ties use users who crashed, then report count, then issue ID. An issue’s rank can change while its ID stays the same.
 
-```text
-Browser → Waitress / Flask → ledger.py → SQLite
-                              ├── reader.py   validate one record at a time
-                              └── matcher.py  assign IDs from trace evidence
-evaluate.py ───────────────────── matcher.py  score against separate labels
-```
+## Results
 
-The browser receives a ranked list and one inspector. Changing issues fetches just the inspector HTML. Import receipts, reports, decisions and signature aliases commit together. The first launch after a matcher upgrade refreshes legacy signature keys without changing historical memberships. Use a fresh database to reproduce grouping from scratch.
-
-## Verify
-
-From the activated environment run
-
-```sh
-python -m unittest -v
-python field_eval.py
-python field_eval.py tests/fixtures/holdout/exports
-python evaluate.py --sweep
-python stress.py
-python experiments.py
-python identity_eval.py tests/fixtures/foundry
-python benchmark.py
-```
-
-Unit tests use temporary databases. Two sample-dependent tests skip if their files are absent. The included [transit fixture](tests/fixtures/transit.json) exercises 18 synthetic reports across 11 issues and 30 orderings. The transit and official sample tests require zero wrong or missed pairs. Separate regression checks limit incorrect and missed pairs on each larger synthetic set. The stress command exercises high diversity, changing IDs and recursion without downloads. `evaluate.py` needs the supplied labelled sample. The macOS/Linux benchmark needs all five files and measures storage and matching separately from the browser.
+### Official weekly imports
 
 | Week | Added | Duplicate | Invalid | New | Ongoing | Back | Quiet | Disk import |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -84,28 +67,18 @@ Unit tests use temporary databases. Two sample-dependent tests skip if their fil
 | 3 | 6272 | 52 | 19 | 1 | 37 | 1 | 3 | 1.647 s |
 | 4 | 6338 | 76 | 19 | 0 | 36 | 0 | 6 | 2.290 s |
 
-One local run peaked at 63.9 MiB RSS with 45.6 ms warm overview p95 across 30 queries. These statuses are predictions. Only 500 of the supplied reports have labels. Pairwise F1 rose from 90.21% to 100% on those reports, including when evaluated in the full week-one context. The hidden app datasets have no available scores.
+The issue counts and statuses are predictions. One local run peaked at 63.9 MiB RSS. The 95th percentile for 30 warm overview queries was 45.6 ms. Import times vary by machine. Inito’s private datasets were unavailable.
 
-### Additional evaluation without downloads
+### Synthetic regression checks
 
-`python field_eval.py` imports [four fictional exports](tests/fixtures/field) into an empty SQLite database, checks coverage and reads the separate label file after all assignments. The 88 reports cover 23 faults across retail, finance, health and navigation. They include nested wrappers, repeated and unknown users, missing weeks, partial stacks, renamed calls, URL queries and several stack formats.
+| Fixture | Reports | First pairwise F1 | Current pairwise F1 |
+|---|---:|---:|---:|
+| [Field](tests/fixtures/field) | 88 | 86.90% | 100% |
+| [Four exports](tests/fixtures/holdout) | 346 | 97.02% | 100% |
+| [Expedition](tests/fixtures/expedition) | 116 | 75.60% | 98.40% |
+| [Foundry](tests/fixtures/foundry) | 145 | 86.76% | 96.20% |
 
-| Matcher | Correct pairs | Wrong joins | Missed pairs | Pairwise F1 |
-|---|---:|---:|---:|---:|
-| Before revision | 136 | 36 | 5 | 86.90% |
-| Revised | 141 | 0 | 0 | 100% |
-
-The fixture and labels were frozen in `452c5c4` before the matcher changes in `c9c8c9a`. To reproduce the first row, run the current field evaluator with the code from the fixture commit in a separate directory. The same author designed both the tests and matcher around known risks. Treat this result as regression evidence, not an unbiased estimate for new apps.
-
-### First evaluation on held-out reports
-
-After freezing the matcher in `eb574f4`, I generated and committed [four new synthetic exports](tests/fixtures/holdout) before scoring. The first run grouped 346 reports from 48 simulated faults into 60 issues. It correctly joined 1,156 pairs, wrongly joined none and missed 71 (97.02% pairwise F1). Seven faults split. This set subsequently became a regression fixture. Ordered caller alignment now recovers all 1,227 pairs. The generator and matcher share an author, and the sample covers only three defect families.
-
-### Historical synthetic evaluations
-
-Expedition scored 75.60% F1 at 5839708. A separate unit test exposed a candidate lookup gap for simultaneous package and method changes. After that fix, Foundry was authored and committed before scoring the second matcher. It recovered 544 of 709 pairs with one incorrect join. Seven of 14 faults fragmented. All 100 within-week shuffles preserved both membership and IDs. See [the first results and limitations](docs/identity.md). Neither fixture measures performance on private apps.
-
-Both sets now serve as regression checks. Version 1.1 scored 98.40% on Expedition and 96.20% on Foundry.
+These fixtures informed development. The [identity evaluation](docs/identity.md) records the original scores, split and mixed groups, lifecycle accuracy and 100 within-week shuffles. The [engineering notes](docs/engineering.md) compare matching rules and parser coverage.
 
 ### External evaluation
 
@@ -118,7 +91,41 @@ Both sets now serve as regression checks. Version 1.1 scored 98.40% on Expeditio
 
 The original cohorts informed development. On the additional SlowOps records, precision rose from 36.58% to 96.52% while recall fell from 49.48% to 26.99%. Expect fewer unrelated joins and more fragmented issues on similar workloads. Eclipse keys measure agreement with another grouping system. Neither desktop dataset estimates mobile accuracy. [Failure analysis](docs/deep-paths.md) · [Disjoint evaluation](docs/validation.md)
 
-### Optional browser regression suite
+## How it works
+
+```text
+Browser → Waitress / Flask → ledger.py → SQLite
+                              ├── reader.py   validate one record at a time
+                              └── matcher.py  assign IDs from trace evidence
+evaluate.py ───────────────────── matcher.py  score against separate labels
+```
+
+The browser receives a ranked list and one inspector. Changing issues fetches just the inspector HTML. Import receipts, reports, decisions and signature aliases commit together. The first launch after a matcher upgrade refreshes legacy signature keys without changing historical memberships. Use a fresh database to reproduce grouping from scratch.
+
+The source installation stores history in `~/.trace-ledger/history.sqlite`. Desktop uses `~/.trace-ledger/desktop.sqlite`. Set `LEDGER_DB` to choose a different path. Traces are readable on disk and reset is logical deletion. If an import is interrupted, reload and check the receipt before retrying.
+
+## Verify
+
+Run from the repository root with the virtual environment active. Tests use disposable databases. Two official-data tests skip when the sample files are absent.
+
+```sh
+python -m unittest -v
+python field_eval.py
+python field_eval.py tests/fixtures/holdout/exports
+python identity_eval.py tests/fixtures/foundry
+python experiments.py
+python stress.py
+```
+
+For the official evaluation, place all five extracted text files directly in `data/`. The labelled sample is for scoring only. The disk benchmark imports all four weeks into a temporary database on macOS or Linux.
+
+```sh
+python evaluate.py --sweep
+python benchmark.py
+```
+
+<details>
+<summary>Optional browser tests and accessibility checks</summary>
 
 Install Chrome and Node.js 22 or later, activate the Python environment and put the four exports in `data/`. Run these commands from the repository root.
 
@@ -138,6 +145,8 @@ BROWSER_ENGINE=webkit python -m tests.browser
 WebKit runs separately from the Safari app. The copy tests overwrite the clipboard with a test issue ID and trace. Chrome checks the clipboard contents directly. Firefox and WebKit verify the text passed to a successful clipboard write.
 
 The suite starts a temporary local server on an allocated port and uses a disposable database. It checks imports, ranking details, filters, tooltips, comparisons, pagination, keyboard navigation, accessibility, responsive layouts, historical snapshots, reset and re-import. It checks the first import, issue list, detail, comparison, reset and upload views at 37 viewport sizes from 280 to 3440 pixels wide, including landscape phones. The normal app needs no Node.js installation.
+
+</details>
 
 ## Assumptions and boundaries
 
