@@ -18,3 +18,18 @@ python identity_eval.py work/continuation/eclipse
 | Eclipse | 640 | 572 | `8a5407bf5f9acb56eb847187f0c2c4ec2b7354e7674c5836445cca5852c9e362` |
 
 Eclipse's alternate key differs here. Only the preselected primary fingerprint is scored. SlowOps activity is skewed across weeks (36, 65, 94 and 574 reports).
+
+## First comparison
+
+After protocol commit 381952b, we tested 3aab6bb and 5ca040e on the same inputs. The following scores count unordered pairs across the entire history.
+
+| Sample and revision | Groups | Exact | Split labels | Mixed groups | Correct | Extra | Missed | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SlowOps 3aab6bb | 80 | 29 | 20 | 20 | 5,239 | 9,082 | 5,350 | 36.58% | 49.48% | 42.06% |
+| SlowOps 5ca040e | 188 | 58 | 35 | 14 | 2,858 | 103 | 7,731 | 96.52% | 26.99% | 42.18% |
+| Eclipse 3aab6bb | 287 | 202 | 3 | 75 | 186 | 3,529 | 14 | 5.01% | 93.00% | 9.50% |
+| Eclipse 5ca040e | 492 | 444 | 6 | 32 | 183 | 539 | 17 | 25.35% | 91.50% | 39.70% |
+
+The 0.12 percentage point SlowOps F1 change masks a large trade-off. The revision removed 8,979 incorrect pairs but missed 2,381 more correct pairs. Exact category recovery doubled while fragmentation also increased. Pair metrics weight large categories quadratically. The Eclipse sample shows substantially better fingerprint agreement with three additional missed pairs. Its labels remain a proxy for developer judgement. These results were recorded after the matcher freeze and did not guide adjustments.
+
+Every run preserved partitions and numeric IDs across 100 of 100 shuffles, with unchanged F1. Strict [lifecycle recovery](identity.md), dividing exact identity-and-status hits by expected statuses, rose from 23.81% to 61.38% on SlowOps and 38.60% to 78.97% on Eclipse. Dividing by predicted statuses instead gives 31.25% to 34.42% and 72.41% to 90.91% respectively.
