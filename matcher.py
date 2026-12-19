@@ -205,18 +205,93 @@ def aligned(f, g, message):
     return x[-1] == y[-1] or any({x[-1], y[-1]} <= family for family in METHOD_FAMILIES)
 
 
+def local_symbol(frame):
+    """A class and method, excluding the package prefix."""
+    return ".".join(frame.rsplit(".", 2)[-2:])
+
+
+def caller_pair(path):
+    if len(path) < 3:
+        return None
+    pair = tuple(local_symbol(frame) for frame in path[1:3])
+    if len(set(pair)) < 2 or any(
+        "." not in call
+        or GENERIC.search(call)
+        or DISPATCH.search(call)
+        or len(call.partition(".")[0]) < 3
+        for call in pair
+    ):
+        return None
+    return pair
+
+
+def moved_path(f, g, message):
+    """Require corroboration beyond a shared library or dispatcher."""
+    if min(len(f), len(g)) < 2 or len(re.findall(r"[a-zA-Z]{3,}", message)) < 2:
+        return
+    if GENERIC.search(f[0]) or GENERIC.search(g[0]):
+        if (
+            local_symbol(f[0]) == local_symbol(g[0])
+            and local_symbol(f[1]) == local_symbol(g[1])
+            and "." in f[1]
+            and not GENERIC.search(f[1])
+            and not DISPATCH.search(f[1])
+        ):
+            return "Same helper, application caller and message across packages"
+        return
+    if f[1] == g[1] and not GENERIC.search(f[1]):
+        left, right = f[0].split("."), g[0].split(".")
+        if (
+            len(left) == len(right) == 3
+            and left[1] == right[1] == "py"
+            and left[2] == right[2]
+            and left[2] != "<module>"
+        ):
+            return "Same Python function, caller and message across source files"
+    pair = caller_pair(f)
+    if (
+        pair
+        and pair == caller_pair(g)
+        and "#" not in message
+        and all(left != right for left, right in zip(f[1:3], g[1:3]))
+        and all(len(frame.rsplit(".", 2)) == 3 for frame in (*f[:3], *g[:3]))
+    ):
+        return "Same message and two ordered class and method callers"
+
+
 def related(a, b, threshold=DEFAULT_SIMILARITY):
-    _, m, f, _ = a
-    _, n, g, _ = b
+    cause, m, f, operation = a
+    other, n, g, other_operation = b
+    if cause != other or operation != other_operation:
+        return
     if f == g and m == n:
         return "Identical normalized signature"
     if f == g and SequenceMatcher(None, m[:160], n[:160]).ratio() >= threshold:
         return "Same call path and similar message"
     if m != n:
         return
+    # Python source files are modules. Distinct functions in one module
+    # are not evidence of a JVM-style method rename.
+    if (
+        ".py." in f[0]
+        and ".py." in g[0]
+        and f[0].rsplit(".", 1)[-1] != g[0].rsplit(".", 1)[-1]
+    ):
+        return
+    if reason := moved_path(f, g, m):
+        return reason
     if aligned(f, g, m):
         return "Same message, compatible failure operation and aligned caller"
     short, long = sorted((f, g), key=len)
+    if (
+        len(short) < len(long)
+        and long[: len(short)] == short
+        and HTTP_STATUS.search(operation)
+        and HTTP_METHOD.search(operation)
+        and not GENERIC.search(short[0])
+        and not short[0].startswith(LIB)
+    ):
+        return "Same HTTP route, method, status and leading calls"
     if (
         m
         and len(short) < len(long)
@@ -265,6 +340,10 @@ def related(a, b, threshold=DEFAULT_SIMILARITY):
 
 
 def anchors(frames):
+    if pair := caller_pair(frames):
+        yield ("callers", *pair)
+    if len(frames) >= 2 and GENERIC.search(frames[0]):
+        yield ("helper", local_symbol(frames[0]), local_symbol(frames[1]))
     # A generic top frame alone cannot qualify under related(). Keep it
     # for single-frame traces so similar messages still have a candidate.
     if len(frames) > 1 and GENERIC.search(frames[0]):
