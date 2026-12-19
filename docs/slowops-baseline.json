@@ -1,0 +1,136 @@
+{
+  "issues": 2,
+  "exact": 1,
+  "fragmented": 0,
+  "contaminated": 1,
+  "correct": 643,
+  "wrong": 21935,
+  "missed": 0,
+  "precision": 0.028479050403047212,
+  "recall": 1.0,
+  "f1": 0.05538090521510702,
+  "receipts": [
+    [
+      68,
+      0,
+      0
+    ],
+    [
+      40,
+      0,
+      0
+    ],
+    [
+      43,
+      0,
+      0
+    ],
+    [
+      63,
+      0,
+      0
+    ]
+  ],
+  "weekly": [
+    {
+      "expected": {
+        "New": 30
+      },
+      "actual": {
+        "New": 1
+      },
+      "false": {
+        "New": 1
+      },
+      "missed": {
+        "New": 30
+      },
+      "correct": 0
+    },
+    {
+      "expected": {
+        "Ongoing": 12,
+        "Quiet": 18,
+        "New": 7
+      },
+      "actual": {
+        "Ongoing": 1,
+        "New": 1
+      },
+      "false": {
+        "Ongoing": 1
+      },
+      "missed": {
+        "Ongoing": 12,
+        "Quiet": 18,
+        "New": 6
+      },
+      "correct": 1
+    },
+    {
+      "expected": {
+        "Ongoing": 10,
+        "Quiet": 23,
+        "Back": 4,
+        "New": 3
+      },
+      "actual": {
+        "Ongoing": 1,
+        "Quiet": 1
+      },
+      "false": {
+        "Ongoing": 1
+      },
+      "missed": {
+        "Ongoing": 10,
+        "Quiet": 22,
+        "Back": 4,
+        "New": 3
+      },
+      "correct": 1
+    },
+    {
+      "expected": {
+        "Ongoing": 3,
+        "Quiet": 31,
+        "Back": 6,
+        "New": 29
+      },
+      "actual": {
+        "Ongoing": 1,
+        "Quiet": 1
+      },
+      "false": {
+        "Ongoing": 1
+      },
+      "missed": {
+        "Ongoing": 3,
+        "Quiet": 30,
+        "Back": 6,
+        "New": 29
+      },
+      "correct": 1
+    }
+  ],
+  "cross_release": [
+    0,
+    0
+  ],
+  "seconds": 0.23233345800000002,
+  "peak_python_bytes": 247613,
+  "expected_status_accuracy": 0.017045454545454544,
+  "actual_status_accuracy": 0.42857142857142855,
+  "trials": 100,
+  "stable_ids": 100,
+  "stable_partitions": 100,
+  "issues_range": [
+    2,
+    2.0,
+    2
+  ],
+  "f1_range": [
+    0.05538090521510702,
+    0.05538090521510702,
+    0.05538090521510702
+  ]
+}

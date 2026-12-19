@@ -12,3 +12,9 @@ python identity_eval.py work/slowops
 ```
 
 Use a new output directory each time. The download requires HTTPS range support.
+
+## First external result
+
+The [baseline](slowops-baseline.json) and [frozen revision](slowops-first.json) both collapsed 69 categories into two groups. All 214 reports were accepted. Of 22,578 predicted pairs, 643 were correct and 21,935 incorrect. No true pairs were missed. Precision was **2.85%**, recall **100%** and pairwise F1 **5.54%**. One category was recovered exactly, none fragmented and one group contained multiple categories. Strict lifecycle hits were 3/176 expected and 3/7 predicted. Every shuffle preserved memberships and IDs. The revised first run took 234 ms and peaked at 254,319 traced Python bytes.
+
+A single message-free exception and the same leading logger and assertion calls occur in 213 of 214 reports. Their shared site identifies instrumentation that *detects* slow operations. It cannot identify which downstream operation triggered the assertion. Across the sample, the first ten raw frames plus error distinguish 50 paths, and complete traces distinguish 154. This benchmark exposes severe over-grouping despite stable IDs and perfect recall. No thresholds were adjusted for these first results.
