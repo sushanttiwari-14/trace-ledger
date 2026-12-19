@@ -14,7 +14,7 @@ Review weekly mobile crash exports on your own machine. Trace Ledger ranks issue
 
 ## Desktop download
 
-[Apple Silicon Mac](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.0/Trace-Ledger-macOS-arm64.zip) · [Windows x64](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.0/Trace-Ledger-Windows-x64.zip) · [Checksums](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.0/SHA256SUMS.txt)
+[Apple Silicon Mac](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.1/Trace-Ledger-macOS-arm64.zip) · [Windows x64](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.1/Trace-Ledger-Windows-x64.zip) · [Checksums](https://github.com/sushanttiwari-14/trace-ledger/releases/download/v1.1.1/SHA256SUMS.txt)
 
 For upgrades, read the [history compatibility note](docs/desktop.md#local-data) first. Extract the ZIP and open Trace Ledger. The included local server opens the workspace in your browser. Quit from the launcher. No separate Python installation is needed. Desktop history is separate from the source installation by default. The Mac build is ad hoc signed without notarization and Windows has no publisher signature. If your system blocks startup, use the source instructions below. [Desktop guide](docs/desktop.md)
 
