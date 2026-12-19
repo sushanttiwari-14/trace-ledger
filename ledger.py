@@ -53,6 +53,11 @@ def reset(db):
     db.execute("update state set token=?", (uuid.uuid4().hex,))
 
 
+def weekly_order(counts):
+    """Prefer complete paths, then frequent evidence, then lexical ties."""
+    return sorted(counts, key=lambda s: (-len(s[2]), -counts[s], s))
+
+
 def ingest(db, stream, name):
     engine = Matcher()
     engine.count = db.execute(
@@ -66,39 +71,63 @@ def ingest(db, stream, name):
     w = db.execute("insert into weeks default values").lastrowid
     k = db.execute("select coalesce(max(k),0) from reports").fetchone()[0]
     stats = dict(name=name, w=w, added=0, duplicates=0, invalid=0, reasons={})
+    # Spill raw traces to SQLite. Only distinct signatures stay in Python.
+    db.execute(
+        "create temp table pending(id text primary key, bucket integer, stamp, release, user, device, crash, trace)"
+    )
+    buckets = {}
+    counts = Counter()
     for line, row in records(stream):
         reason = row if isinstance(row, str) else None
         if (
             not reason
-            and db.execute("select 1 from reports where id=?", (row[0],)).fetchone()
+            and db.execute(
+                "select 1 from reports where id=?1 union all select 1 from pending where id=?1",
+                (row[0],),
+            ).fetchone()
         ):
             reason = "Duplicate"
         if reason:
             stats["duplicates" if reason == "Duplicate" else "invalid"] += 1
             stats["reasons"].setdefault(reason, [0, line])[0] += 1
             continue
-        k += 1
-        s = signature(row[-1])
-        novel = s not in engine.exact
-        i, example, why = engine.assign(s, k)
-        if example is None:
-            title = ".".join(s[2][0].split(".")[-2:]) if s[2] else "Unknown location"
-            db.execute(
-                "insert into issues values(?,?,?)",
-                (
-                    i,
-                    title[:120],
-                    s[0].split(".")[-1][:90] + " " + s[3].split(" https")[0][:24],
-                ),
-            )
+        sig = signature(row[-1])
+        bucket = buckets.setdefault(sig, len(buckets))
+        counts[sig] += 1
         db.execute(
-            "insert into reports values(?,?,?,?,?,?,?,?,?,?,?)",
-            (k, *row[:-1], w, i, example, why),
+            "insert into pending values(?,?,?,?,?,?,?,?)", (row[0], bucket, *row[1:])
         )
-        db.execute("insert into traces values(?,?)", (k, row[-1]))
-        if novel:
-            db.execute("insert into signatures values(?,?)", (k, json.dumps(s)))
-        stats["added"] += 1
+
+    db.execute("create index temp.by_signature on pending(bucket,id)")
+    for s in weekly_order(counts):
+        for row in db.execute(
+            "select id,stamp,release,user,device,crash,trace from pending where bucket=? order by id",
+            (buckets[s],),
+        ):
+            k += 1
+            novel = s not in engine.exact
+            i, example, why = engine.assign(s, k)
+            if example is None:
+                title = (
+                    ".".join(s[2][0].split(".")[-2:]) if s[2] else "Unknown location"
+                )
+                db.execute(
+                    "insert into issues values(?,?,?)",
+                    (
+                        i,
+                        title[:120],
+                        s[0].split(".")[-1][:90] + " " + s[3].split(" https")[0][:24],
+                    ),
+                )
+            db.execute(
+                "insert into reports values(?,?,?,?,?,?,?,?,?,?,?)",
+                (k, *row[:-1], w, i, example, why),
+            )
+            db.execute("insert into traces values(?,?)", (k, row[-1]))
+            if novel:
+                db.execute("insert into signatures values(?,?)", (k, json.dumps(s)))
+            stats["added"] += 1
+    db.execute("drop table pending")
     if not stats["added"] and not stats["reasons"]:
         raise ValueError("Choose an extracted weekly report file.")
     db.execute("update weeks set receipt=? where w=?", (json.dumps(stats), w))
