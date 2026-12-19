@@ -157,4 +157,4 @@ The suite starts a temporary local server on an allocated port and uses a dispos
 
 ## AI assistance
 
-OpenAI Codex used the supplied research, existing baselines and assignment to develop the matcher, implement the application, write and run tests, automate browser checks, record the demonstration and draft documentation. The labelled examples and authored regression cases informed rule selection. Codex also authored the separate synthetic holdout after the matcher was frozen. OpenAI image generation provided the decorative first-run artwork. The silent Chrome recording shows the version 1.1 inspector and evaluation results. No model runs during import or review.
+I used OpenAI Codex to implement the application and grouping algorithm, generate synthetic test data, automate testing, and prepare the documentation and demo. The welcome artwork is AI-generated. Trace Ledger runs locally without AI at runtime.
