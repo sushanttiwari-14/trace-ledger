@@ -41,10 +41,15 @@ if ($("#panel")) {
     search = $("input[type=search]"),
     state = $("#status"),
     cause = $("#cause");
-  const params = new URLSearchParams(location.search);
-  search.value = params.get("q") || "";
-  state.value = params.get("status") || "";
-  cause.value = params.get("cause") || "";
+  function restoreFilters() {
+    const params = new URLSearchParams(location.search);
+    search.value = params.get("q") || "";
+    state.value = params.get("status") || "";
+    cause.value = params.get("cause") || "";
+    if (cause.selectedIndex < 0) cause.value = "";
+    if (state.selectedIndex < 0) state.value = "";
+  }
+  restoreFilters();
   const mobile = matchMedia("(max-width:920px)");
   let pending;
   function filters(url) {
@@ -58,33 +63,53 @@ if ($("#panel")) {
     }
     return url;
   }
-  async function select(url, open = true) {
+  async function select(url, open = true, restore = null) {
     pending?.abort();
-    pending = new AbortController();
+    const controller = new AbortController();
+    pending = controller;
+    panel.setAttribute("aria-busy", "true");
     try {
       const response = await fetch(url, {
         headers: { "X-Panel": "1" },
-        signal: pending.signal,
+        signal: controller.signal,
       });
       if (!response.ok) throw Error();
       const html = await response.text();
+      if (controller.signal.aborted) return;
+      const top = $("aside").scrollTop;
       panel.innerHTML = html;
       const current = $("#panel article").dataset.code;
       for (const el of all(".issue"))
         el.setAttribute("aria-current", String(el.id === current));
-      history.replaceState(null, "", filters(url));
+      if (open && !restore) {
+        history.replaceState(
+          {
+            ...history.state,
+            top,
+            list: $(".ledger").scrollTop,
+          },
+          "",
+        );
+        history.pushState({ inspect: true }, "", filters(url));
+      } else if (!restore)
+        history.replaceState(history.state, "", filters(url));
       if (open) document.body.classList.add("inspect");
       $("aside").scrollTop = 0;
-      if (url.hash)
+      if (restore) {
+        $("aside").scrollTop = restore.top || 0;
+        $(".ledger").scrollTop = restore.list || 0;
+      } else if (url.hash)
         document.getElementById(url.hash.slice(1))?.scrollIntoView();
       if (open && mobile.matches) $("#return").focus({ preventScroll: true });
     } catch (e) {
       if (e.name !== "AbortError")
         $("#notice").textContent =
           "Could not load issue. Reload to refresh history.";
+    } finally {
+      if (pending === controller) panel.removeAttribute("aria-busy");
     }
   }
-  function filter() {
+  function filter(restoring = false) {
     const visible = [];
     for (const row of all(".issue")) {
       row.hidden = !!(
@@ -101,10 +126,20 @@ if ($("#panel")) {
     panel.hidden = noResults;
     $("#no-selection").hidden = !noResults;
     if (noResults) document.body.classList.remove("inspect");
-    $("#count").textContent = visible.length;
+    const total = all(".issue").length;
+    $("#count").textContent =
+      visible.length === total ? total : visible.length + " / " + total;
     $("#none").hidden = !!visible.length;
     $("#clear").hidden = !(state.value || cause.value || search.value);
-    history.replaceState(null, "", filters(new URL(location.href)));
+    if (restoring === true) return;
+    history.replaceState(
+      {
+        ...history.state,
+        inspect: document.body.classList.contains("inspect"),
+      },
+      "",
+      filters(new URL(location.href)),
+    );
     if ($(".issue[aria-current=true]")?.hidden && visible.length)
       select(new URL(visible[0].href), false);
   }
@@ -114,9 +149,52 @@ if ($("#panel")) {
     filter();
     search.focus();
   };
-  $("#asof").onchange = (e) => location.assign("/?asof=" + e.target.value);
+  $("#asof").onchange = (e) =>
+    location.assign(
+      filters(new URL("/?asof=" + e.target.value, location.origin)),
+    );
+  window.addEventListener("popstate", (e) => {
+    if (!e.state) return;
+    restoreFilters();
+    filter(true);
+    document.body.classList.toggle("inspect", !!e.state.inspect);
+    select(new URL(location.href), e.state.inspect, e.state);
+  });
+  function inspectBar(bar) {
+    const bars = bar.closest(".bars");
+    bars.querySelector(".active")?.classList.remove("active");
+    bar.classList.add("active");
+    bars.parentNode.querySelector("output").textContent =
+      bar.getAttribute("aria-label");
+  }
+  panel.addEventListener("click", (e) => {
+    const bar = e.target.closest(".bars svg");
+    if (bar) inspectBar(bar);
+  });
+  panel.addEventListener("keydown", (e) => {
+    if (
+      !e.target.matches(".bars") ||
+      !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)
+    )
+      return;
+    e.preventDefault();
+    const bars = Array.from(e.target.querySelectorAll("svg"));
+    const i = bars.findIndex((b) => b.classList.contains("active"));
+    const next =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? bars.length - 1
+          : i + (e.key === "ArrowLeft" ? -1 : 1);
+    inspectBar(bars[Math.max(0, Math.min(next, bars.length - 1))]);
+  });
   $("#return").onclick = () => {
     document.body.classList.remove("inspect");
+    history.replaceState(
+      { inspect: false },
+      "",
+      filters(new URL("/?asof=" + $("#asof").value, location.origin)),
+    );
     $(".issue[aria-current=true]")?.focus();
   };
   document.addEventListener("click", (e) => {
@@ -173,6 +251,7 @@ let busy = false;
 async function write(action, data) {
   if (busy) return;
   busy = true;
+  $("#import").setAttribute("aria-busy", String(action === "import"));
   const feedback = action === "import" ? $("#feedback") : $("#notice");
   const show = (text) => {
     feedback.textContent = text;
@@ -196,7 +275,7 @@ async function write(action, data) {
       );
     if (res.status === 202) {
       const r = await res.json();
-      show("Week unchanged.");
+      show("Week unchanged. No new valid reports.");
       if (
         confirm(
           r.duplicates +
@@ -218,6 +297,7 @@ async function write(action, data) {
     show(e.message + " Check the latest receipt.");
   } finally {
     busy = false;
+    $("#import").removeAttribute("aria-busy");
     all("button,input").forEach((b) => (b.disabled = false));
   }
 }
@@ -238,7 +318,8 @@ if ($("#import")) {
       : "Choose one file";
     $("form .primary").hidden = $("form .primary").disabled = !f;
     $(".choose").textContent = f ? "Change file" : "Choose file";
-    $("#feedback").textContent = "";
+    $("#feedback").textContent =
+      f?.size === 0 ? "Empty file. Choose a weekly report export." : "";
   };
   drop.ondragover = (e) => {
     e.preventDefault();

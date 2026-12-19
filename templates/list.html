@@ -17,7 +17,7 @@
 <button class="mobile" data-open="upload">Import +</button></div>
 <div class="filters">
 <input type="search" placeholder="Search issues…" aria-label="Search title, exception or ID" aria-keyshortcuts="/" title="Press / to search">
-<select id="status" aria-label="Status"><option value="">All statuses</option>{% for s, meaning in meanings.items() %}<option title="{{meaning}}">{{s}}</option>{% endfor %}</select>
+<select id="status" aria-label="Status"><option value="">All statuses</option>{% for s, meaning in meanings.items() %}<option value="{{s}}" title="{{meaning}}">{{s}} ({{issues|selectattr("status","equalto",s)|list|length}})</option>{% endfor %}</select>
 <select id="cause" aria-label="Exception"><option value="">All exceptions</option>{% for c in causes %}<option>{{c}}</option>{% endfor %}</select></div>
 <div class="line meta"><details class="receipt"><summary>Week {{w}} · {{r.added}} added · {{r.duplicates}} duplicates · {{r.invalid}} invalid</summary>
 <p>Week {{w}} · {{r.name}}</p>
@@ -25,7 +25,7 @@
 <p>Ranked by known users this week, then crash users and report count. Totals through week {{w}}.</p></details>
 <button id="clear">Clear</button></div>
 {% set start=[1,w-3]|max %}
-<div class="grid labels"><span>#</span><span>Function</span><span>Exception</span><span>Status</span><span>Reports (W{{start}}–{{w}})</span><span>Users</span></div>
+<div class="grid labels"><span>#</span><span>Function</span><span>Exception</span><span>Status</span><span>Reports (W{{start}}–{{w}})</span><span title="Distinct known users this week">Users W{{w}}</span></div>
 {% for item in issues %}
 {% set cause=item.cause.strip().split(' ')[0] %}
 <a class="grid issue" aria-describedby="tip-{{item.status}}" data-state="{{item.status}}" data-cause="{{cause}}" href="/issues/{{item.i}}?asof={{w}}" id="{{item.code}}" aria-current="{{'true' if item.i==a.i else 'false'}}">

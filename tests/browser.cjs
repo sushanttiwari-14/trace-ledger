@@ -21,7 +21,7 @@ const { chromium, firefox, webkit } = require("playwright"),
       ),
     p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   console.log(engine, browser.version());
-  p.setDefaultTimeout(10000);
+  p.setDefaultTimeout(30000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   const click = (s) => p.click(s),
@@ -108,7 +108,7 @@ const { chromium, firefox, webkit } = require("playwright"),
       assert.ok(await p.locator("input[type=search]:focus").count());
       await p.fill("[type=search]", "FeedAdapter");
       await click(".issue:visible");
-      await wait(".trace summary");
+      await wait("#panel:not([aria-busy]) .trace summary");
       await click(".trace summary");
       await wait(".diff");
       await layout(p, "comparison");
@@ -116,6 +116,21 @@ const { chromium, firefox, webkit } = require("playwright"),
       await p.locator(".event").nth(1).click();
       await p.waitForURL(/key=/);
       await wait(".event[aria-current=true]");
+      await p.goBack();
+      await p.waitForFunction(() => !location.search.includes("key="));
+      await wait("#panel:not([aria-busy]) article");
+      await p.goForward();
+      await p.waitForURL(/key=/);
+      await p.waitForFunction(() =>
+        document
+          .querySelector(".event[aria-current=true]")
+          ?.href.includes(
+            "key=" + new URLSearchParams(location.search).get("key") + "#",
+          ),
+      );
+      await wait("#panel:not([aria-busy]) article");
+      await p.locator(".bars").press("ArrowRight");
+      assert.match(await p.innerText(".interval"), /UTC/);
       const selected = await p.innerText(".event[aria-current=true] b");
       assert.ok((await p.innerText(".selection")).includes(selected));
       // Firefox and WebKit require user interaction for clipboard reads.

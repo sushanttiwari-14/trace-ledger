@@ -1315,3 +1315,30 @@ dialog #filename {
     font-size: 76px;
   }
 }
+.bars svg.active {
+  fill: #262626;
+  background: #ffdfc6;
+}
+.interval {
+  font: 12px var(--mono);
+}
+#import[aria-busy="true"] #feedback::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.5em;
+  border: 2px solid;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #import[aria-busy="true"] #feedback::before {
+    animation: spin 0.8s linear infinite;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

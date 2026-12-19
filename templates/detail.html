@@ -5,7 +5,7 @@
 <table class="totals">
 <caption>Impact through week {{w}}</caption>
 <thead><tr><th scope="col">Period</th><th scope="col">Users</th><th scope="col">Reports</th><th scope="col">Crashes</th><th scope="col">Caught</th></tr></thead>
-<tbody>{% for period,users,total,crashes in [('Week ' ~ w,a.reach,a.current,a.crashes),('All time',a.people,a.total,a.lifetime_crashes)] %}
+<tbody>{% for period,users,total,crashes in [('Week ' ~ w,a.reach,a.current,a.crashes),('To date',a.people,a.total,a.lifetime_crashes)] %}
 <tr><th scope="row">{{period}}</th>{% for n in (users,total,crashes,total-crashes) %}<td>{{'{:,}'.format(n)}}</td>{% endfor %}</tr>
 {% endfor %}</tbody></table>
 <details class="ranking"><summary>Why ranked #{{a.rank}}?</summary>
@@ -13,22 +13,22 @@
 <p>Unknown users count toward reports only. Each known user counts once per period.</p></details>
 {% if chart %}
 <figure aria-label="Report frequency in UTC">
-<div class="bars"><span class="axis">{{chart.peak}}<span>{{chart.peak//2}}</span>0</span>
+<div class="bars" role="group" tabindex="0" aria-label="Week {{w}} · {{a.current}} reports · {{chart.hours}} hour intervals in UTC. Use left and right arrows to inspect."><span class="axis">{{chart.peak}}<span>{{chart.peak//2}}</span>0</span>
 {% for n in chart.bins %}<svg viewBox="0 0 10 100" preserveAspectRatio="none" role="img" aria-label="{{chart.labels[loop.index0]}} UTC · {{n}} reports"><title>{{chart.labels[loop.index0]}} UTC · {{n}} reports</title><rect y="{{100-100*n/chart.peak}}" width="10" height="{{100*n/chart.peak}}"/></svg>{% endfor %}</div>
-<figcaption class="line">{{chart.labels[0]}}<span>{{chart.hours}}h · UTC</span>{% if chart.labels|length>1 %}{{chart.labels[-1]}}{% endif %}</figcaption></figure>
+<figcaption class="line">{{chart.labels[0]}}<span>{{chart.hours}}h · UTC</span>{% if chart.labels|length>1 %}{{chart.labels[-1]}}{% endif %}</figcaption><output class="interval"></output></figure>
 {% else %}<p>No reports in week {{w}}. Showing an earlier example.</p>{% endif %}
 <div class="why"><strong>Why grouped?</strong><span>
 {% if s.reason=='Ambiguous candidates' %}Several issues matched, so this report started a separate issue.
 {% elif not b %}No earlier signature matched. This report started the issue.
-{% elif s.reason=='Identical normalized signature' %}Same root cause, normalized message and call path as {{b.id }}.
-{% else %}{{s.reason}}. Only one issue qualified, through report {{b.id}}.
+{% elif s.reason=='Identical normalized signature' %}Exact signature · Same exception, normalized message and call path as {{b.id }}.
+{% else %}Similarity · {{s.reason}}. One candidate issue via report {{b.id}}.
 {% endif %}</span></div>
 <div class="trace" id="example"><strong>Stack trace</strong> · W{{s.w}}<a href="#reports">Reports ↓</a>
 {% if b %}<details><summary>Compare traces</summary>
 <div class="diff"><b>Clue</b><b>Earlier · {{b.id}}</b><b>Selected · {{s.id}}</b></div>
 {% for label,x,y in [('Cause',b.sig[0],s.sig[0]),('Message template',b.sig[1],s.sig[1]),('Calls',b.sig[2]|join(' → '),s.sig[2]|join(' → ')),('Operation',b.sig[3],s.sig[3]),('Release',b.release,s.release),('First location',b.trace.split('at ',1)[-1].splitlines()|first,s.trace.split('at ',1)[-1].splitlines()|first)] %}
 <div class="diff {{'changed' if x!=y}}"><strong>{{label}} · {{'ignored' if loop.index>4 else 'shared' if x==y else 'changed'}}</strong><code>{{x or '–'}}</code><code>{{y or '–'}}</code></div>
-{% endfor %}<h3>Earlier trace</h3><pre tabindex="0">{{b.trace}}</pre></details>{% endif %}
+{% endfor %}<p>Grouping is an estimate. Release and line numbers do not decide the match.</p><h3>Earlier trace</h3><pre tabindex="0">{{b.trace}}</pre></details>{% endif %}
 
 <div class="selection"><span>Selected · {{s.id}} · {{'Crashed' if s.crash else 'Caught'}}</span><button class="copy" data-copy="trace">Copy trace</button></div>
 <pre tabindex="0" aria-label="Selected stack trace">{% for line in s.trace.splitlines() %}<span class="{{'hit' if s.sig[2] and s.sig[2][0] in line}}" data-line="{{'%02d'|format(loop.index)}}">{{line}}</span>
